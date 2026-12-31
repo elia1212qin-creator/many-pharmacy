@@ -12,7 +12,7 @@
   <style>
     :root {
       --teal:#0d9488; --teal-dark:#0f766e; --ink:#0f172a; --muted:#64748b;
-      --border:#e2e8f0; --success:#16a34a; --danger:#dc2626; --wa:#22c55e;
+      --border:#e2e8f0; --success:#16a34a; --danger:#dc2626;
     }
     * { box-sizing:border-box; margin:0; padding:0; font-family:'Heebo',sans-serif; }
     html { scroll-behavior:smooth; }
@@ -26,8 +26,8 @@
     }
     .hidden { display:none !important; }
 
-    .lang-switch { display:inline-flex; align-items:center; gap:4px; background:#f1f5f9; border:1px solid var(--border); border-radius:999px; padding:3px; }
-    .lang-btn { border:none; background:transparent; color:#334155; font-size:12px; font-weight:800; padding:5px 10px; border-radius:999px; cursor:pointer; }
+    .lang-switch { display:inline-flex; align-items:center; gap:3px; background:#f1f5f9; border:1px solid var(--border); border-radius:999px; padding:2px; }
+    .lang-btn { border:none; background:transparent; color:#334155; font-size:12px; font-weight:800; padding:4px 9px; border-radius:999px; cursor:pointer; }
     .lang-btn.active { background:var(--teal); color:#fff; }
 
     .toast-stack { position:fixed; top:14px; left:14px; right:14px; z-index:9999; display:flex; flex-direction:column; gap:8px; max-width:440px; margin:0 auto; pointer-events:none; }
@@ -35,30 +35,38 @@
     .toast.broadcast { border-inline-start-color:#fbbf24; }
     .toast button { background:none; border:none; color:#94a3b8; font-size:18px; cursor:pointer; }
 
+    /* LANDING */
     .landing-shell { max-width:1140px; margin:0 auto; background:rgba(255,255,255,0.88); backdrop-filter:blur(22px); border:1px solid rgba(255,255,255,0.95); border-radius:32px; box-shadow:0 30px 80px -24px rgba(13,148,136,0.28); padding: clamp(20px, 4vw, 48px); }
-    .top-nav { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom: clamp(24px, 4vw, 46px); }
+    .top-nav { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom: clamp(24px, 4vw, 46px); }
     .logo-wrap { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
     .logo-txt { font-size:22px; font-weight:900; letter-spacing:-0.4px; color:var(--ink); text-decoration:none; }
     .live-pill { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:800; background:#dcfce7; color:#166534; }
     .live-pill.closed { background:#fee2e2; color:#991b1b; }
     .live-dot { width:7px; height:7px; border-radius:50%; background:currentColor; }
-    .nav-links { display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-size:14px; font-weight:600; color:#334155; }
+    .nav-links { display:flex; align-items:center; gap:12px; flex-wrap:wrap; font-size:14px; font-weight:600; color:#334155; }
     .nav-links a, .nav-links button { background:none; border:none; color:inherit; font:inherit; cursor:pointer; text-decoration:none; }
     .nav-links a:hover, .nav-links button:hover { color:var(--teal); }
-    .nav-cta { font-weight:800 !important; color:var(--ink) !important; border-bottom:2px solid var(--teal) !important; padding-bottom:2px; }
+    .btn-call-top { background:#f0fdfa !important; color:var(--teal-dark) !important; border:1px solid #99f6e4 !important; padding:6px 11px !important; border-radius:999px !important; font-size:12px !important; font-weight:800 !important; }
+    .btn-chip { background:#e6f5f3; color:var(--teal-dark); border:1px solid #99f6e4; padding:6px 11px; border-radius:999px; font-size:12px; font-weight:700; cursor:pointer; }
+    .btn-chip.active { background:var(--teal); color:#fff; border-color:var(--teal); }
+    .btn-chip.enabled { background:#dcfce7; color:#166534; border-color:#86efac; }
+
+    .avatar-btn {
+      width:38px; height:38px; border-radius:50%; border:2px solid var(--teal); padding:0;
+      overflow:hidden; cursor:pointer; background:#f0fdfa; display:inline-flex; align-items:center; justify-content:center;
+      box-shadow:0 6px 16px rgba(13,148,136,0.22);
+    }
+    .avatar-btn img { width:100%; height:100%; object-fit:cover; }
+    .avatar-fallback { font-size:14px; font-weight:900; color:var(--teal-dark); }
 
     .hero-grid { display:grid; grid-template-columns:1.05fr 0.95fr; gap:36px; align-items:center; }
     @media (max-width:860px) { .hero-grid { grid-template-columns:1fr; gap:34px; } }
     .asterisk { display:inline-block; font-size:34px; font-weight:900; color:var(--ink); line-height:1; margin-bottom:10px; }
     .hero-title { font-size: clamp(36px, 5.8vw, 62px); font-weight:900; line-height:1.04; letter-spacing:-1.2px; color:var(--ink); margin-bottom:16px; }
-    .hero-sub { font-size:16px; color:var(--muted); line-height:1.72; max-width:480px; margin-bottom:24px; }
+    .hero-sub { font-size:16px; color:var(--muted); line-height:1.72; max-width:480px; margin-bottom:26px; }
     .hero-btn-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
-    .btn-order-now { background:linear-gradient(135deg, #14b8a6, #0d9488); color:#fff; border:none; padding:14px 30px; border-radius:999px; font-size:15px; font-weight:800; cursor:pointer; box-shadow:0 14px 28px -10px rgba(13,148,136,0.65); }
-    .btn-ghost { background:rgba(255,255,255,0.88); color:var(--ink); border:1px solid var(--border); padding:13px 20px; border-radius:999px; font-size:14px; font-weight:700; cursor:pointer; }
-    .quick-dock { margin-top:22px; display:flex; flex-wrap:wrap; gap:10px; }
-    .dock-btn { text-decoration:none; padding:10px 16px; border-radius:14px; font-size:13px; font-weight:800; display:inline-flex; align-items:center; gap:7px; border:1px solid var(--border); background:#fff; color:var(--ink); }
-    .dock-wa { background:var(--wa); color:#fff; border-color:transparent; }
-    .dock-call { background:#f0fdfa; color:var(--teal-dark); border-color:#99f6e4; }
+    .btn-order-now { background:linear-gradient(135deg, #14b8a6, #0d9488); color:#fff; border:none; padding:14px 32px; border-radius:999px; font-size:15px; font-weight:800; cursor:pointer; box-shadow:0 14px 28px -10px rgba(13,148,136,0.65); }
+    .btn-ghost { background:rgba(255,255,255,0.9); color:var(--ink); border:1px solid var(--border); padding:13px 22px; border-radius:999px; font-size:14px; font-weight:700; cursor:pointer; }
 
     .visual-stage { position:relative; min-height:350px; display:flex; align-items:center; justify-content:center; }
     .bottle-main { width:170px; border-radius:36px; background:linear-gradient(160deg,#ccfbf1 0%,#5eead4 55%,#14b8a6 100%); padding:18px 14px 26px; box-shadow:0 28px 50px -18px rgba(15,118,110,0.45); transform:rotate(-24deg); position:relative; z-index:2; border:2px solid rgba(255,255,255,0.7); }
@@ -118,18 +126,15 @@
     .app-shell { max-width:780px; margin:0 auto; padding-bottom:84px; }
     .app-header { background:rgba(255,255,255,0.92); backdrop-filter:blur(12px); border:1px solid var(--border); border-radius:20px; padding:14px 18px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; }
     .card { background:#fff; border:1px solid var(--border); border-radius:20px; padding:clamp(18px,4vw,24px); box-shadow:0 14px 36px -18px rgba(15,23,42,0.14); margin-bottom:14px; }
-    .btn-chip { background:#e6f5f3; color:var(--teal-dark); border:1px solid #99f6e4; padding:7px 12px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer; }
-    .btn-chip.active { background:var(--teal); color:#fff; border-color:var(--teal); }
-    .btn-chip.enabled { background:#dcfce7; color:#166534; border-color:#86efac; }
-    .btn-google { background:#fff; color:#0f172a; border:1.5px solid #cbd5e1; padding:10px 16px; border-radius:12px; font-size:14px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:8px; }
-    .user-pill { display:inline-flex; align-items:center; gap:8px; background:#f0fdfa; border:1px solid #99f6e4; padding:6px 12px; border-radius:999px; font-size:12px; font-weight:800; color:var(--teal-dark); }
     .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
     @media (max-width:540px) { .grid-2 { grid-template-columns:1fr; gap:0; } }
     .field { margin-bottom:14px; }
     .field label { display:block; font-size:13px; font-weight:700; margin-bottom:5px; }
     .req { color:var(--danger); }
     .input, .textarea { width:100%; padding:12px 14px; border:1.5px solid var(--border); border-radius:12px; font-size:15px; outline:none; background:#f8fafc; }
-    .input:read-only { background:#eef2f6; color:#334155; }
+    .btn-primary { width:100%; padding:14px; border:none; border-radius:12px; background:linear-gradient(135deg,#14b8a6,#0d9488); color:#fff; font-size:16px; font-weight:800; cursor:pointer; }
+    .btn-google { width:100%; padding:12px; border-radius:12px; background:#fff; color:#0f172a; border:1.5px solid #cbd5e1; font-size:14px; font-weight:800; cursor:pointer; margin-top:10px; }
+    .btn-danger-outline { background:#fff; color:var(--danger); border:1.5px solid #fecaca; padding:9px 14px; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer; }
     .toggle-group { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
     .toggle-option { border:2px solid var(--border); border-radius:14px; padding:12px; text-align:center; cursor:pointer; background:#f8fafc; }
     .toggle-option input { display:none; }
@@ -139,7 +144,6 @@
     .file-preview { margin-top:10px; display:none; align-items:center; justify-content:space-between; background:#fff; border:1px solid var(--border); border-radius:10px; padding:10px; }
     .file-preview img { max-height:54px; border-radius:8px; }
     .btn-remove { background:#fee2e2; color:var(--danger); border:none; border-radius:8px; padding:6px 10px; cursor:pointer; font-weight:700; }
-    .btn-primary { width:100%; padding:14px; border:none; border-radius:12px; background:linear-gradient(135deg,#14b8a6,#0d9488); color:#fff; font-size:16px; font-weight:800; cursor:pointer; }
     .order-history-item { border:1.5px solid var(--border); border-radius:16px; padding:14px 16px; margin-bottom:10px; background:#f8fafc; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
     .order-banner { background:linear-gradient(135deg,#0f766e,#0284c7); color:#fff; border-radius:14px; padding:16px 18px; margin-bottom:14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
     .status-badge { background:rgba(255,255,255,0.22); padding:6px 14px; border-radius:99px; font-size:13px; font-weight:700; }
@@ -159,6 +163,9 @@
     .alert-error { background:#fee2e2; color:#991b1b; }
     .alert-info { background:#e0f2fe; color:#075985; }
     .alert-ok { background:#dcfce7; color:#166534; }
+    .avatar-editor { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+    .avatar-preview { width:72px; height:72px; border-radius:50%; border:2px solid var(--teal); overflow:hidden; background:#f0fdfa; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:900; color:var(--teal-dark); }
+    .avatar-preview img { width:100%; height:100%; object-fit:cover; }
   </style>
 </head>
 <body>
@@ -170,19 +177,20 @@
       <div class="logo-wrap">
         <a class="logo-txt" id="lpLogo" href="#top">בית מרקחת מני</a>
         <span class="live-pill" id="liveOpenPill"><span class="live-dot"></span><span id="liveOpenText">פתוח כעת</span></span>
+        <a class="btn-call-top" id="topCallLink" href="tel:0500000000" data-i18n="callNow">📞 חייג עכשיו</a>
       </div>
       <div class="nav-links">
         <a href="#care" data-i18n="navCare">מה אצלנו</a>
         <a href="#directions" data-i18n="navDirections">איך מגיעים</a>
         <a href="#faq" data-i18n="navFaq">שאלות ותשובות</a>
-        <button id="navMyOrdersBtn" data-i18n="myOrders">ההזמנות שלי</button>
         <div class="lang-switch">
           <button type="button" class="lang-btn active" data-lang="he">עב</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="fr">FR</button>
         </div>
         <button class="btn-chip" id="enableNotifBtn" data-i18n="notifBtn">🔔 התראות</button>
-        <button class="nav-cta" id="topOrderBtn" data-i18n="orderNow">להזמנה עכשיו</button>
+        <button class="btn-chip" id="topAuthBtn" data-i18n="loginBtn">התחברות לחשבון</button>
+        <button class="avatar-btn hidden" id="topAvatarBtn" title="החשבון שלי"><span class="avatar-fallback" id="topAvatarFallback">👤</span></button>
       </div>
     </nav>
 
@@ -195,12 +203,6 @@
         </p>
         <div class="hero-btn-row">
           <button class="btn-order-now" id="heroOrderBtn" data-i18n="orderNow">להזמנה עכשיו</button>
-          <button class="btn-ghost" id="heroAccountBtn" data-i18n="googleSignIn">התחברות עם Google</button>
-        </div>
-        <div class="quick-dock">
-          <a class="dock-btn dock-wa" id="dockWaLink" href="#" target="_blank" data-i18n="waPharmacist">💬 וואטסאפ לרוקח</a>
-          <a class="dock-btn dock-call" id="dockCallLink" href="tel:0500000000" data-i18n="callNow">📞 חייג עכשיו</a>
-          <a class="dock-btn" id="dockWazeLink" href="#" target="_blank">🧭 Waze</a>
         </div>
       </div>
 
@@ -247,7 +249,7 @@
       <div class="faq-list">
         <details class="faq"><summary data-i18n="q1">איך מעבירים מרשם להזמנה?</summary><p data-i18n="a1">לוחצים על "להזמנה עכשיו", ממלאים פרטים ומצרפים תמונה ברורה או קובץ PDF של המרשם.</p></details>
         <details class="faq"><summary data-i18n="q2">כמה עולה משלוח ואיך מאשרים אותו?</summary><p data-i18n="a2">עלות המשלוח נקבעת לפי האזור והפריטים. הרוקח מעדכן אותך בצ'אט החי לפני שיוצאים לדרך.</p></details>
-        <details class="faq"><summary data-i18n="q3">אפשר לדבר עם רוקח לפני שמזמינים?</summary><p data-i18n="a3">כן! אפשר ללחוץ על כפתור הוואטסאפ או החיוג למעלה ולהתייעץ ישירות עם הצוות.</p></details>
+        <details class="faq"><summary data-i18n="q3">אפשר לדבר עם רוקח לפני שמזמינים?</summary><p data-i18n="a3">כן! אפשר ללחוץ על כפתור החיוג למעלה ולהתייעץ ישירות עם הצוות.</p></details>
         <details class="faq"><summary data-i18n="q4">מה קורה אם שלחתי הזמנה כשהחנות סגורה?</summary><p data-i18n="a4">ההזמנה נשמרת במערכת ומקבלת עדיפות ראשונה ברגע שהדלתות נפתחות.</p></details>
       </div>
     </div>
@@ -261,11 +263,9 @@
   <!-- APP SHELL -->
   <section class="app-shell hidden" id="appShell">
     <header class="app-header">
-      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
         <button class="btn-chip" id="backToLandingBtn" data-i18n="backLanding">← דף נחיתה</button>
-        <span class="user-pill hidden" id="userPill"></span>
-        <button class="btn-google" id="googleLoginBtn" type="button">G <span data-i18n="googleSignIn">התחברות עם Google</span></button>
-        <button class="btn-chip hidden" id="googleLogoutBtn" type="button" data-i18n="signOut">יציאה</button>
+        <button class="avatar-btn hidden" id="appAvatarBtn" title="החשבון שלי"><span class="avatar-fallback" id="appAvatarFallback">👤</span></button>
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
         <div class="lang-switch">
@@ -273,56 +273,74 @@
           <button type="button" class="lang-btn" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="fr">FR</button>
         </div>
-        <button class="btn-chip active" id="switchToOrderBtn" data-i18n="newOrderTab">הזמנה חדשה</button>
-        <button class="btn-chip" id="switchToHistoryBtn" data-i18n="myOrders">ההזמנות שלי</button>
-        <button class="btn-chip" id="switchToProfileBtn" data-i18n="profileTab">החשבון שלי</button>
-        <button class="btn-chip" id="switchToTrackBtn" data-i18n="trackTab">מעקב</button>
+        <button class="btn-chip" id="tabOrderBtn" data-i18n="newOrderTab">הזמנה חדשה</button>
+        <button class="btn-chip" id="tabHistoryBtn" data-i18n="myOrders">ההזמנות שלי</button>
+        <button class="btn-chip" id="tabProfileBtn" data-i18n="profileTab">החשבון שלי</button>
       </div>
     </header>
 
+    <!-- AUTH VIEW -->
+    <div class="card hidden" id="authSection">
+      <h2 style="font-size:20px; font-weight:800; margin-bottom:6px;" data-i18n="loginTitle">התחברות / יצירת חשבון</h2>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;" data-i18n="loginSub">התחבר כדי לשמור פרטים, כתובת ברירת מחדל והיסטוריית הזמנות.</p>
+      <div id="authAlert"></div>
+      <form id="localAuthForm">
+        <div class="grid-2">
+          <div class="field"><label><span data-i18n="firstName">שם פרטי</span> <span class="req">*</span></label><input type="text" id="authFirstName" class="input" required /></div>
+          <div class="field"><label><span data-i18n="lastName">שם משפחה</span> <span class="req">*</span></label><input type="text" id="authLastName" class="input" required /></div>
+        </div>
+        <div class="field"><label><span data-i18n="email">אימייל</span> <span class="req">*</span></label><input type="email" id="authEmail" class="input" required /></div>
+        <div class="field"><label><span data-i18n="phone">טלפון</span> <span class="req">*</span></label><input type="tel" id="authPhone" class="input" required /></div>
+        <div class="field"><label data-i18n="defaultAddress">כתובת ברירת מחדל למשלוח</label><input type="text" id="authAddress" class="input" /></div>
+        <button type="submit" class="btn-primary" data-i18n="continueAccount">המשך לחשבון</button>
+      </form>
+      <button type="button" class="btn-google" id="googleSignInBtn">G <span data-i18n="googleSignIn">התחברות עם Google</span></button>
+    </div>
+
     <!-- PROFILE VIEW -->
     <div class="card hidden" id="profileSection">
-      <h2 style="font-size:19px; font-weight:800; margin-bottom:6px;" data-i18n="profileTitle">פרטי החשבון והכתובת</h2>
-      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;" data-i18n="profileSub">השם יילקח אוטומטית להזמנות, והכתובת תשמש כברירת מחדל למשלוח.</p>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+        <h2 style="font-size:20px; font-weight:800;" data-i18n="profileTab">החשבון שלי</h2>
+        <button type="button" class="btn-danger-outline" id="logoutAccountBtn" data-i18n="logout">התנתק</button>
+      </div>
       <div id="profileAlert"></div>
+      <div class="avatar-editor">
+        <div class="avatar-preview" id="profileAvatarPreview">👤</div>
+        <div>
+          <label class="btn-chip" style="cursor:pointer;">
+            <input type="file" id="avatarFileInput" accept="image/*" class="hidden" />
+            <span data-i18n="changeAvatar">ערוך תמונת פרופיל</span>
+          </label>
+          <div style="font-size:12px; color:var(--muted); margin-top:6px;" id="profileEmailLabel"></div>
+        </div>
+      </div>
       <form id="profileForm">
         <div class="grid-2">
           <div class="field"><label data-i18n="firstName">שם פרטי</label><input type="text" id="profFirstName" class="input" required /></div>
           <div class="field"><label data-i18n="lastName">שם משפחה</label><input type="text" id="profLastName" class="input" required /></div>
         </div>
-        <div class="field"><label data-i18n="phone">טלפון (וואטסאפ)</label><input type="tel" id="profPhone" class="input" required /></div>
-        <div class="field"><label data-i18n="defaultAddress">כתובת ברירת מחדל למשלוח</label><input type="text" id="profAddress" class="input" placeholder="רחוב, מספר בית, דירה, עיר" /></div>
+        <div class="field"><label data-i18n="phone">טלפון</label><input type="tel" id="profPhone" class="input" required /></div>
+        <div class="field"><label data-i18n="defaultAddress">כתובת ברירת מחדל למשלוח</label><input type="text" id="profAddress" class="input" /></div>
         <button type="submit" class="btn-primary" data-i18n="saveProfile">שמור פרופיל</button>
       </form>
     </div>
 
     <!-- HISTORY VIEW -->
     <div class="card hidden" id="historySection">
-      <h2 style="font-size:19px; font-weight:800; margin-bottom:12px;" data-i18n="myOrders">ההזמנות שלי</h2>
+      <h2 style="font-size:20px; font-weight:800; margin-bottom:12px;" data-i18n="myOrders">ההזמנות שלי</h2>
       <div id="historyList"></div>
     </div>
 
-    <!-- TRACK VIEW -->
-    <div class="card hidden" id="trackSection">
-      <h2 style="font-size:19px; font-weight:800; margin-bottom:6px;" data-i18n="trackOrder">מעקב הזמנה</h2>
-      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;" data-i18n="trackHint">הזן מספר הזמנה (לדוגמה: MN-4821)</p>
-      <div id="trackAlert"></div>
-      <div style="display:flex; gap:8px;">
-        <input type="text" id="trackInput" class="input" placeholder="MN-XXXX" />
-        <button class="btn-primary" style="width:auto; padding:0 22px;" id="findOrderBtn" data-i18n="findBtn">חפש</button>
-      </div>
-    </div>
-
     <!-- ORDER FORM VIEW -->
-    <div class="card" id="orderFormSection">
-      <h2 style="font-size:19px; font-weight:800; margin-bottom:6px;" data-i18n="newOrderTab">הזמנה חדשה</h2>
-      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;" id="orderAuthHint"></p>
+    <div class="card hidden" id="orderFormSection">
+      <h2 style="font-size:20px; font-weight:800; margin-bottom:6px;" data-i18n="newOrderTab">הזמנה חדשה</h2>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;" data-i18n="orderPrefilledHint">הפרטים שלך מולאו מהחשבון. ניתן לשנות כתובת למשלוח להזמנה זו.</p>
       <form id="orderForm">
         <div class="grid-2">
           <div class="field"><label><span data-i18n="firstName">שם פרטי</span> <span class="req">*</span></label><input type="text" id="firstName" class="input" required /></div>
           <div class="field"><label><span data-i18n="lastName">שם משפחה</span> <span class="req">*</span></label><input type="text" id="lastName" class="input" required /></div>
         </div>
-        <div class="field"><label><span data-i18n="phone">טלפון (וואטסאפ)</span> <span class="req">*</span></label><input type="tel" id="phone" class="input" required placeholder="05X-XXXXXXX" /></div>
+        <div class="field"><label><span data-i18n="phone">טלפון</span> <span class="req">*</span></label><input type="tel" id="phone" class="input" required /></div>
         <div class="field">
           <label><span data-i18n="deliveryMethod">אופן קבלה</span> <span class="req">*</span></label>
           <div class="toggle-group">
@@ -331,13 +349,10 @@
           </div>
         </div>
         <div class="field hidden" id="addressField">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-            <label style="margin:0;"><span data-i18n="addressField">כתובת למשלוח</span> <span class="req">*</span></label>
-            <button type="button" class="btn-chip hidden" id="useDefaultAddrBtn" data-i18n="useDefaultAddr">השתמש בכתובת החשבון</button>
-          </div>
+          <label><span data-i18n="addressField">כתובת למשלוח</span> <span class="req">*</span></label>
           <input type="text" id="address" class="input" />
           <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); margin-top:6px; font-weight:600;">
-            <input type="checkbox" id="saveAddrToProfile" checked /> <span data-i18n="saveAddrCheck">שמור כתובת זו כברירת מחדל בחשבון</span>
+            <input type="checkbox" id="saveAddrToProfile" checked /> <span data-i18n="saveAddrCheck">עדכן כתובת זו כברירת מחדל בחשבון</span>
           </label>
         </div>
         <div class="field">
@@ -356,17 +371,14 @@
           </div>
         </div>
         <div class="field"><label data-i18n="notesLabel">פירוט תרופות / הערות</label><textarea id="notes" class="textarea"></textarea></div>
-        <button type="submit" class="btn-primary" id="submitBtn" data-i18n="submitOrder">שלח הזמנה</button>
+        <button type="submit" class="btn-primary" data-i18n="submitOrder">שלח הזמנה</button>
       </form>
     </div>
 
     <!-- STATUS & CHAT VIEW -->
     <div class="card hidden" id="orderStatusSection">
       <div class="order-banner">
-        <div>
-          <div style="font-size:12px; opacity:0.85;" data-i18n="orderNum">מספר הזמנה</div>
-          <div style="font-size:20px; font-weight:800;" id="displayOrderCode">MN-0000</div>
-        </div>
+        <div><div style="font-size:12px; opacity:0.85;" data-i18n="orderNum">מספר הזמנה</div><div style="font-size:20px; font-weight:800;" id="displayOrderCode">MN-0000</div></div>
         <div class="status-badge" id="displayStatus">חדשה</div>
       </div>
       <div id="deliveryPriceBox" class="price-pill hidden"><span data-i18n="deliveryCost">🛵 עלות משלוח:</span><span id="displayDeliveryPrice"></span></div>
@@ -403,11 +415,10 @@
 
     const i18n = {
       he: {
-        dir:"rtl", navCare:"מה אצלנו", navDirections:"איך מגיעים", navFaq:"שאלות ותשובות", myOrders:"ההזמנות שלי",
-        notifBtn:"🔔 התראות", notifActive:"🔔 פעיל", orderNow:"להזמנה עכשיו", googleSignIn:"התחברות עם Google", signOut:"יציאה",
-        waPharmacist:"💬 וואטסאפ לרוקח", callNow:"📞 חייג עכשיו", pill1:"ייעוץ רוקחי חי", pill2:"עדכון מחיר בצ'אט",
-        bottleSec:"בדיקת<br>אינטראקציות", bottleSub:"מרשמים ואיסוף מהיר", openNow:"פתוח כעת", closedNow:"סגור כעת",
-        openUntil:"פתוח עד {t}", closedMsg:"סגור היום ({d}) — ניתן לשלוח הזמנה והיא תיבדק מחר.", closedHours:"שעות פעילות היום: {o}–{c}. ההזמנה תיבדק עם הפתיחה.",
+        dir:"rtl", navCare:"מה אצלנו", navDirections:"איך מגיעים", navFaq:"שאלות ותשובות", callNow:"📞 חייג עכשיו",
+        notifBtn:"🔔 התראות", notifActive:"🔔 פעיל", loginBtn:"התחברות לחשבון", orderNow:"להזמנה עכשיו",
+        pill1:"ייעוץ רוקחי חי", pill2:"עדכון מחיר בצ'אט", bottleSec:"בדיקת<br>אינטראקציות", bottleSub:"מרשמים ואיסוף מהיר",
+        openNow:"פתוח כעת", closedNow:"סגור כעת", openUntil:"פתוח עד {t}", closedMsg:"סגור היום ({d}).", closedHours:"שעות פעילות היום: {o}–{c}.",
         careTitle:"מה אנחנו מביאים לך", careSub:"מעבר להנפקת מרשמים — ליווי מקצועי שמרגיש בטוח",
         c1t:"ייעוץ תרופתי אישי", c1d:"בדיקת שילובים, מינונים ושעות נטילה מול הרוקח — בלי לנחש.",
         c2t:"תרופות קבועות בקלות", c2d:"שומרים על רצף טיפולי ומעדכנים אותך מראש כשההזמנה מוכנה.",
@@ -417,261 +428,277 @@
         dirDesc:"גישה נוחה להולכי רגל, חניה קצרה בסמוך לכניסה ונגישות מלאה. ניתן להזמין מראש ולאסוף ללא המתנה.",
         navWaze:"ניווט ב-Waze", copyAddr:"העתק כתובת", copied:"הועתק", hoursTag:"שעות פתיחה", closedDay:"סגור",
         faqTitle:"שאלות ותשובות", faqSub:"כל מה שכדאי לדעת לפני ההזמנה",
-        q1:"איך מעבירים מרשם להזמנה?", a1:"לוחצים על \"להזמנה עכשיו\", ממלאים פרטים ומצרפים תמונה ברורה או קובץ PDF של המרשם.",
-        q2:"כמה עולה משלוח ואיך מאשרים אותו?", a2:"עלות המשלוח נקבעת לפי האזור והפריטים. הרוקח מעדכן אותך בצ'אט החי לפני שיוצאים לדרך.",
-        q3:"אפשר לדבר עם רוקח לפני שמזמינים?", a3:"כן! אפשר ללחוץ על כפתור הוואטסאפ או החיוג למעלה ולהתייעץ ישירות עם הצוות.",
-        q4:"מה קורה אם שלחתי הזמנה כשהחנות סגורה?", a4:"ההזמנה נשמרת במערכת ומקבלת עדיפות ראשונה ברגע שהדלתות נפתחות.",
+        q1:"איך מעבירים מרשם להזמנה?", a1:"לוחצים על \"להזמנה עכשיו\", ממלאים פרטים ומצרפים תמונה ברורה או קובץ PDF.",
+        q2:"כמה עולה משלוח ואיך מאשרים אותו?", a2:"הרוקח מעדכן אותך בצ'אט החי לפני שיוצאים לדרך.",
+        q3:"אפשר לדבר עם רוקח לפני שמזמינים?", a3:"כן! אפשר ללחוץ על כפתור החיוג למעלה.",
+        q4:"מה קורה אם שלחתי הזמנה כשהחנות סגורה?", a4:"ההזמנה נשמרת ומקבלת עדיפות ראשונה עם הפתיחה.",
         ctaTitle:"מוכנים להזמין או לצרף מרשם?", ctaSub:"מעבר מהיר למערכת ההזמנות והצ'אט הישיר עם בית המרקחת.",
-        backLanding:"← דף נחיתה", newOrderTab:"הזמנה חדשה", profileTab:"החשבון שלי", trackTab:"מעקב",
-        profileTitle:"פרטי החשבון והכתובת", profileSub:"השם יילקח אוטומטית להזמנות, והכתובת תשמש כברירת מחדל למשלוח.",
-        defaultAddress:"כתובת ברירת מחדל למשלוח", saveProfile:"שמור פרופיל", profileSaved:"הפרופיל נשמר בהצלחה!",
-        authHintLogged:"מחובר לחשבון Google — הפרטים והכתובת נטענו אוטומטית (אפשר לשנות להזמנה זו).",
-        authHintGuest:"מומלץ להתחבר עם Google כדי לשמור כתובת והיסטוריית הזמנות.",
-        useDefaultAddr:"השתמש בכתובת החשבון", saveAddrCheck:"שמור כתובת זו כברירת מחדל בחשבון",
-        trackOrder:"מעקב הזמנה", trackHint:"הזן מספר הזמנה (לדוגמה: MN-4821)", findBtn:"חפש", notFound:"לא נמצאה הזמנה.",
-        noOrders:"עדיין אין לך הזמנות בחשבון.", openChat:"פתח צ'אט", reorder:"הזמן שוב",
-        firstName:"שם פרטי", lastName:"שם משפחה", phone:"טלפון (וואטסאפ)", deliveryMethod:"אופן קבלה",
+        backLanding:"← דף נחיתה", newOrderTab:"הזמנה חדשה", myOrders:"ההזמנות שלי", profileTab:"החשבון שלי",
+        loginTitle:"התחברות / יצירת חשבון", loginSub:"התחבר כדי לשמור פרטים, כתובת ברירת מחדל והיסטוריית הזמנות.",
+        email:"אימייל", continueAccount:"המשך לחשבון", googleSignIn:"התחברות עם Google", logout:"התנתק",
+        changeAvatar:"ערוך תמונת פרופיל", saveProfile:"שמור פרופיל", profileSaved:"הפרופיל נשמר!",
+        orderPrefilledHint:"הפרטים שלך מולאו מהחשבון. ניתן לשנות כתובת למשלוח להזמנה זו.",
+        saveAddrCheck:"עדכן כתובת זו כברירת מחדל בחשבון", defaultAddress:"כתובת ברירת מחדל למשלוח",
+        firstName:"שם פרטי", lastName:"שם משפחה", phone:"טלפון", deliveryMethod:"אופן קבלה",
         pickup:"איסוף מהחנות", delivery:"משלוח עד הבית", addressField:"כתובת למשלוח",
         uploadLabel:"העלאת מרשם (תמונה או PDF)", uploadHint:"לחץ להעלאת קובץ מרשם", removeFile:"הסר",
         notesLabel:"פירוט תרופות / הערות", submitOrder:"שלח הזמנה", orderNum:"מספר הזמנה",
         deliveryCost:"🛵 עלות משלוח:", chatTitle:"צ'אט עם בית מרקחת מני", chatPlaceholder:"כתוב הודעה...", send:"שלח",
-        you:"אתה", pharmacy:"בית מרקחת מני", waGreeting:"שלום, אשמח לייעוץ מבית מרקחת מני",
+        you:"אתה", pharmacy:"בית מרקחת מני", noOrders:"עדיין אין הזמנות בחשבון.", openChat:"פתח צ'אט", reorder:"הזמן שוב",
+        unauthorizedDomain:"הדומיין הנוכחי לא מורשה ב-Firebase ל-Google Sign-In. השתמש בטופס למעלה או הוסף את הדומיין ב-Firebase Console.",
         days:{ sun:"ראשון", mon:"שני", tue:"שלישי", wed:"רביעי", thu:"חמישי", fri:"שישי", sat:"שבת" },
         statuses:{ new:"חדשה", preparing:"בהכנה", waiting_price:"ממתין לאישור מחיר", ready:"מוכנה / במשלוח", done:"הושלמה", cancelled:"בוטלה" }
       },
       en: {
-        dir:"ltr", navCare:"What We Offer", navDirections:"Directions", navFaq:"FAQ", myOrders:"My Orders",
-        notifBtn:"🔔 Alerts", notifActive:"🔔 Active", orderNow:"Order Now", googleSignIn:"Sign in with Google", signOut:"Sign out",
-        waPharmacist:"💬 WhatsApp Pharmacist", callNow:"📞 Call Now", pill1:"Live Pharmacist Advice", pill2:"Delivery Price in Chat",
-        bottleSec:"Interaction<br>Check", bottleSub:"Prescriptions & Fast Pickup", openNow:"Open Now", closedNow:"Closed Now",
-        openUntil:"Open until {t}", closedMsg:"Closed today ({d}) — you can still submit an order.", closedHours:"Today's hours: {o}–{c}.",
+        dir:"ltr", navCare:"What We Offer", navDirections:"Directions", navFaq:"FAQ", callNow:"📞 Call Now",
+        notifBtn:"🔔 Alerts", notifActive:"🔔 Active", loginBtn:"Sign In", orderNow:"Order Now",
+        pill1:"Live Pharmacist Advice", pill2:"Delivery Price in Chat", bottleSec:"Interaction<br>Check", bottleSub:"Prescriptions & Fast Pickup",
+        openNow:"Open Now", closedNow:"Closed Now", openUntil:"Open until {t}", closedMsg:"Closed today ({d}).", closedHours:"Today's hours: {o}–{c}.",
         careTitle:"What We Bring You", careSub:"More than prescriptions — personal pharmaceutical care",
         c1t:"Personal Medication Advice", c1d:"Check interactions, dosages, and schedules with a pharmacist.",
         c2t:"Chronic Refills Made Easy", c2d:"Keep your treatment on track with alerts when ready.",
         c3t:"Supplements & Dermocosmetics", c3d:"Tailored vitamins, probiotics, and sensitive-skin care.",
-        c4t:"Transparent Delivery Pricing", c4d:"Get your area's delivery quote in chat or WhatsApp before confirming.",
+        c4t:"Transparent Delivery Pricing", c4d:"Get your area's delivery quote in chat before confirming.",
         dirTitle:"Directions & Opening Hours", locTag:"Location & Access",
         dirDesc:"Easy pedestrian access, short-term parking nearby, and full accessibility.",
         navWaze:"Open in Waze", copyAddr:"Copy Address", copied:"Copied", hoursTag:"Opening Hours", closedDay:"Closed",
-        faqTitle:"Frequently Asked Questions", faqSub:"Everything to know before ordering",
-        q1:"How do I send a prescription?", a1:"Click Order Now, fill in details, and attach a photo or PDF.",
-        q2:"How is delivery priced?", a2:"Your pharmacist shares the delivery quote in chat before confirming.",
-        q3:"Can I speak with a pharmacist first?", a3:"Yes! Tap WhatsApp or Call above.",
-        q4:"What if I order while closed?", a4:"Your order is saved and handled first thing when we reopen.",
-        ctaTitle:"Ready to order or upload a prescription?", ctaSub:"Jump straight into our order form and live chat.",
-        backLanding:"← Landing Page", newOrderTab:"New Order", profileTab:"My Account", trackTab:"Track",
-        profileTitle:"Account & Default Address", profileSub:"Your name is auto-filled on orders; your address is the default for delivery.",
-        defaultAddress:"Default Delivery Address", saveProfile:"Save Profile", profileSaved:"Profile saved!",
-        authHintLogged:"Signed in with Google — profile & default address loaded (editable per order).",
-        authHintGuest:"Sign in with Google to save your default address and order history.",
-        useDefaultAddr:"Use account address", saveAddrCheck:"Save as default delivery address",
-        trackOrder:"Track Order", trackHint:"Enter order code (e.g. MN-4821)", findBtn:"Search", notFound:"Order not found.",
-        noOrders:"No orders in your account yet.", openChat:"Open Chat", reorder:"Order Again",
-        firstName:"First Name", lastName:"Last Name", phone:"Phone (WhatsApp)", deliveryMethod:"Fulfillment",
+        faqTitle:"FAQ", faqSub:"Everything to know before ordering",
+        q1:"How do I send a prescription?", a1:"Click Order Now, fill details, and attach a photo or PDF.",
+        q2:"How is delivery priced?", a2:"Your pharmacist shares the quote in chat first.",
+        q3:"Can I call first?", a3:"Yes! Tap Call Now in the top bar.",
+        q4:"Ordering while closed?", a4:"Saved and handled first thing upon opening.",
+        ctaTitle:"Ready to order?", ctaSub:"Fast access to our order form and live chat.",
+        backLanding:"← Landing", newOrderTab:"New Order", myOrders:"My Orders", profileTab:"My Account",
+        loginTitle:"Sign In / Create Account", loginSub:"Save your details, default address, and order history.",
+        email:"Email", continueAccount:"Continue", googleSignIn:"Sign in with Google", logout:"Sign out",
+        changeAvatar:"Edit Profile Photo", saveProfile:"Save Profile", profileSaved:"Profile saved!",
+        orderPrefilledHint:"Filled from your account. You can change the delivery address for this order.",
+        saveAddrCheck:"Save as default delivery address", defaultAddress:"Default Delivery Address",
+        firstName:"First Name", lastName:"Last Name", phone:"Phone", deliveryMethod:"Fulfillment",
         pickup:"Store Pickup", delivery:"Home Delivery", addressField:"Delivery Address",
-        uploadLabel:"Upload Prescription (Image or PDF)", uploadHint:"Click to upload prescription file", removeFile:"Remove",
+        uploadLabel:"Upload Prescription", uploadHint:"Click to upload file", removeFile:"Remove",
         notesLabel:"Medications / Notes", submitOrder:"Submit Order", orderNum:"Order Number",
         deliveryCost:"🛵 Delivery Fee:", chatTitle:"Chat with Meni Pharmacy", chatPlaceholder:"Type a message...", send:"Send",
-        you:"You", pharmacy:"Meni Pharmacy", waGreeting:"Hello, I would like advice from Meni Pharmacy",
-        days:{ sun:"Sunday", mon:"Monday", tue:"Tuesday", wed:"Wednesday", thu:"Thursday", fri:"Friday", sat:"Saturday" },
-        statuses:{ new:"New", preparing:"Preparing", waiting_price:"Awaiting Price Approval", ready:"Ready / Out for Delivery", done:"Completed", cancelled:"Cancelled" }
+        you:"You", pharmacy:"Meni Pharmacy", noOrders:"No orders yet.", openChat:"Open Chat", reorder:"Order Again",
+        unauthorizedDomain:"This domain is not authorized in Firebase for Google Sign-In. Use the form above or add it in Firebase Console.",
+        days:{ sun:"Sun", mon:"Mon", tue:"Tue", wed:"Wed", thu:"Thu", fri:"Fri", sat:"Sat" },
+        statuses:{ new:"New", preparing:"Preparing", waiting_price:"Awaiting Price", ready:"Ready", done:"Completed", cancelled:"Cancelled" }
       },
       fr: {
-        dir:"ltr", navCare:"Nos Services", navDirections:"Accès", navFaq:"FAQ", myOrders:"Mes Commandes",
-        notifBtn:"🔔 Alertes", notifActive:"🔔 Actif", orderNow:"Commander", googleSignIn:"Connexion Google", signOut:"Déconnexion",
-        waPharmacist:"💬 WhatsApp Pharmacien", callNow:"📞 Appeler", pill1:"Conseil Pharmaceutique", pill2:"Tarif Livraison en Chat",
-        bottleSec:"Vérification<br>Interactions", bottleSub:"Ordonnances & Retrait Rapide", openNow:"Ouvert", closedNow:"Fermé",
-        openUntil:"Ouvert jusqu'à {t}", closedMsg:"Fermé aujourd'hui ({d}).", closedHours:"Horaires du jour : {o}–{c}.",
-        careTitle:"Ce Que Nous Vous Offrons", careSub:"Plus que des ordonnances — un suivi attentif",
-        c1t:"Conseil Médicamenteux", c1d:"Vérification des associations et posologies avec un pharmacien.",
-        c2t:"Renouvellements Faciles", c2d:"Continuité de traitement et notification dès que c'est prêt.",
-        c3t:"Compléments & Dermocosmétique", c3d:"Vitamines, probiotiques et soins adaptés.",
-        c4t:"Livraison Transparente", c4d:"Devis de livraison selon votre zone dans le chat ou WhatsApp.",
-        dirTitle:"Accès & Horaires d'Ouverture", locTag:"Adresse & Accès",
-        dirDesc:"Accès piéton facile, stationnement à proximité et accessibilité complète.",
-        navWaze:"Ouvrir dans Waze", copyAddr:"Copier l'adresse", copied:"Copié", hoursTag:"Horaires", closedDay:"Fermé",
-        faqTitle:"Questions Fréquentes", faqSub:"Tout savoir avant de commander",
+        dir:"ltr", navCare:"Services", navDirections:"Accès", navFaq:"FAQ", callNow:"📞 Appeler",
+        notifBtn:"🔔 Alertes", notifActive:"🔔 Actif", loginBtn:"Connexion", orderNow:"Commander",
+        pill1:"Conseil Pharmaceutique", pill2:"Tarif en Chat", bottleSec:"Vérification<br>Interactions", bottleSub:"Ordonnances & Retrait",
+        openNow:"Ouvert", closedNow:"Fermé", openUntil:"Ouvert jusqu'à {t}", closedMsg:"Fermé aujourd'hui ({d}).", closedHours:"Horaires : {o}–{c}.",
+        careTitle:"Nos Engagements", careSub:"Un accompagnement pharmaceutique attentif",
+        c1t:"Conseil Médicamenteux", c1d:"Vérification des dosages avec un pharmacien.",
+        c2t:"Renouvellements Faciles", c2d:"Notification dès que la commande est prête.",
+        c3t:"Compléments & Dermocosmétique", c3d:"Vitamines et soins adaptés.",
+        c4t:"Livraison Transparente", c4d:"Devis de livraison dans le chat avant validation.",
+        dirTitle:"Accès & Horaires", locTag:"Adresse", dirDesc:"Accès facile et stationnement à proximité.",
+        navWaze:"Waze", copyAddr:"Copier", copied:"Copié", hoursTag:"Horaires", closedDay:"Fermé",
+        faqTitle:"FAQ", faqSub:"Questions fréquentes",
         q1:"Comment envoyer une ordonnance ?", a1:"Cliquez sur Commander et joignez une photo ou un PDF.",
-        q2:"Comment est confirmé le tarif ?", a2:"Le pharmacien vous l'indique dans le chat avant validation.",
-        q3:"Puis-je parler à un pharmacien ?", a3:"Oui ! Utilisez WhatsApp ou Appel ci-dessus.",
-        q4:"Commande hors horaires ?", a4:"Enregistrée et traitée dès l'ouverture.",
+        q2:"Tarif de livraison ?", a2:"Confirmé dans le chat avant envoi.",
+        q3:"Appeler la pharmacie ?", a3:"Utilisez le bouton Appeler en haut.",
+        q4:"Hors horaires ?", a4:"Traitée dès l'ouverture.",
         ctaTitle:"Prêt à commander ?", ctaSub:"Accès rapide au formulaire et au chat.",
-        backLanding:"← Accueil", newOrderTab:"Nouvelle commande", profileTab:"Mon compte", trackTab:"Suivi",
-        profileTitle:"Compte & Adresse par défaut", profileSub:"Nom prérempli et adresse utilisée par défaut pour la livraison.",
-        defaultAddress:"Adresse de livraison par défaut", saveProfile:"Enregistrer", profileSaved:"Profil enregistré !",
-        authHintLogged:"Connecté avec Google — profil chargé (modifiable par commande).",
-        authHintGuest:"Connectez-vous avec Google pour enregistrer votre adresse et votre historique.",
-        useDefaultAddr:"Utiliser l'adresse du compte", saveAddrCheck:"Enregistrer comme adresse par défaut",
-        trackOrder:"Suivre ma commande", trackHint:"Code commande (ex. MN-4821)", findBtn:"Rechercher", notFound:"Commande introuvable.",
-        noOrders:"Aucune commande pour le moment.", openChat:"Ouvrir le chat", reorder:"Commander à nouveau",
-        firstName:"Prénom", lastName:"Nom", phone:"Téléphone (WhatsApp)", deliveryMethod:"Mode de réception",
-        pickup:"Retrait en pharmacie", delivery:"Livraison à domicile", addressField:"Adresse de livraison",
-        uploadLabel:"Ordonnance (Image ou PDF)", uploadHint:"Importer l'ordonnance", removeFile:"Supprimer",
-        notesLabel:"Médicaments / Remarques", submitOrder:"Envoyer la commande", orderNum:"N° de commande",
-        deliveryCost:"🛵 Frais de livraison :", chatTitle:"Chat avec Pharmacie Meni", chatPlaceholder:"Écrire un message...", send:"Envoyer",
-        you:"Vous", pharmacy:"Pharmacie Meni", waGreeting:"Bonjour, j'aimerais un conseil de la Pharmacie Meni",
-        days:{ sun:"Dimanche", mon:"Lundi", tue:"Mardi", wed:"Mercredi", thu:"Jeudi", fri:"Vendredi", sat:"Samedi" },
-        statuses:{ new:"Nouvelle", preparing:"En préparation", waiting_price:"En attente validation tarif", ready:"Prête / En livraison", done:"Terminée", cancelled:"Annulée" }
+        backLanding:"← Accueil", newOrderTab:"Nouvelle commande", myOrders:"Mes Commandes", profileTab:"Mon compte",
+        loginTitle:"Connexion / Compte", loginSub:"Enregistrez vos coordonnées, adresse et historique.",
+        email:"E-mail", continueAccount:"Continuer", googleSignIn:"Connexion Google", logout:"Déconnexion",
+        changeAvatar:"Photo de profil", saveProfile:"Enregistrer", profileSaved:"Profil enregistré !",
+        orderPrefilledHint:"Prérempli depuis votre compte. Adresse modifiable pour cette commande.",
+        saveAddrCheck:"Définir comme adresse par défaut", defaultAddress:"Adresse par défaut",
+        firstName:"Prénom", lastName:"Nom", phone:"Téléphone", deliveryMethod:"Réception",
+        pickup:"Retrait", delivery:"Livraison", addressField:"Adresse de livraison",
+        uploadLabel:"Ordonnance", uploadHint:"Importer un fichier", removeFile:"Supprimer",
+        notesLabel:"Médicaments / Remarques", submitOrder:"Envoyer", orderNum:"N° commande",
+        deliveryCost:"🛵 Livraison :", chatTitle:"Chat Pharmacie Meni", chatPlaceholder:"Message...", send:"Envoyer",
+        you:"Vous", pharmacy:"Pharmacie Meni", noOrders:"Aucune commande.", openChat:"Ouvrir le chat", reorder:"Commander à nouveau",
+        unauthorizedDomain:"Domaine non autorisé dans Firebase pour Google Sign-In. Utilisez le formulaire ci-dessus.",
+        days:{ sun:"Dim", mon:"Lun", tue:"Mar", wed:"Mer", thu:"Jeu", fri:"Ven", sat:"Sam" },
+        statuses:{ new:"Nouvelle", preparing:"En préparation", waiting_price:"Validation tarif", ready:"Prête", done:"Terminée", cancelled:"Annulée" }
       }
     };
 
+    const SESSION_KEY = 'meni_account_v1';
     let currentLang = localStorage.getItem('meni_lang') || 'he';
+    let account = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+    let pendingAfterAuth = null;
+    let latestSettingsDoc = null;
+
     function t(k) { return i18n[currentLang]?.[k] ?? i18n.he[k] ?? k; }
-    let latestSettingsDoc = null, currentUser = null, userProfile = null;
+    function escapeHtml(s) { return (s||'').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
 
     function applyLanguage(lang) {
       currentLang = i18n[lang] ? lang : 'he';
       localStorage.setItem('meni_lang', currentLang);
-      const dict = i18n[currentLang];
+      const d = i18n[currentLang];
       document.documentElement.lang = currentLang;
-      document.documentElement.dir = dict.dir;
+      document.documentElement.dir = d.dir;
       document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const k = el.dataset.i18n;
         if (k === 'notifBtn' && 'Notification' in window && Notification.permission === 'granted') { el.textContent = t('notifActive'); return; }
-        if (dict[k] !== undefined) { if (k === 'bottleSec') el.innerHTML = dict[k]; else el.textContent = dict[k]; }
+        if (d[k] !== undefined) { if (k === 'bottleSec') el.innerHTML = d[k]; else el.textContent = d[k]; }
       });
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => el.placeholder = t(el.dataset.i18nPlaceholder));
-      updateAuthHint();
       if (latestSettingsDoc) renderSettingsUI(latestSettingsDoc);
     }
-    document.querySelectorAll('.lang-btn').forEach(btn => btn.onclick = () => applyLanguage(btn.dataset.lang));
+    document.querySelectorAll('.lang-btn').forEach(b => b.onclick = () => applyLanguage(b.dataset.lang));
 
-    // Audio & Alerts
-    let audioCtx = null;
-    function unlockAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {}); }
-    document.addEventListener('pointerdown', unlockAudio, { once:true });
-    function playChime() {
-      try {
-        unlockAudio(); const now = audioCtx.currentTime;
-        [587.33, 880].forEach((freq, i) => {
-          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-          osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now + i * 0.12);
-          gain.gain.setValueAtTime(0.001, now + i * 0.12); gain.gain.exponentialRampToValueAtTime(0.08, now + i * 0.12 + 0.03); gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.12 + 0.45);
-          osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now + i * 0.12); osc.stop(now + i * 0.12 + 0.48);
-        });
-      } catch (e) {}
+    function renderAvatarUI() {
+      const logged = Boolean(account);
+      topAuthBtn.classList.toggle('hidden', logged);
+      topAvatarBtn.classList.toggle('hidden', !logged);
+      appAvatarBtn.classList.toggle('hidden', !logged);
+      const initial = (account?.firstName?.[0] || account?.email?.[0] || '👤').toUpperCase();
+      const html = account?.avatar ? `<img src="${account.avatar}" alt="Avatar" />` : `<span class="avatar-fallback">${escapeHtml(initial)}</span>`;
+      topAvatarBtn.innerHTML = html;
+      appAvatarBtn.innerHTML = html;
+      profileAvatarPreview.innerHTML = account?.avatar ? `<img src="${account.avatar}" alt="Avatar" />` : escapeHtml(initial);
+      profileEmailLabel.textContent = account?.email || '';
     }
-    function triggerAlert(title, body, isBroadcast = false) {
-      playChime();
-      const div = document.createElement('div'); div.className = `toast ${isBroadcast?'broadcast':''}`;
-      div.innerHTML = `<div><strong>${escapeHtml(title)}</strong><span>${escapeHtml(body)}</span></div><button>&times;</button>`;
-      div.querySelector('button').onclick = () => div.remove();
-      document.getElementById('toastStack').appendChild(div); setTimeout(() => div.remove(), 6500);
-      if ('Notification' in window && Notification.permission === 'granted') { try { new Notification(title, { body }); } catch (e) {} }
-    }
-    const notifBtn = document.getElementById('enableNotifBtn');
-    notifBtn.onclick = async () => { unlockAudio(); if ('Notification' in window) await Notification.requestPermission(); notifBtn.textContent = t('notifActive'); notifBtn.classList.add('enabled'); triggerAlert(t('pharmacy'), t('notifActive')); };
 
-    // Views
+    function saveAccount(acc) {
+      account = acc;
+      localStorage.setItem(SESSION_KEY, JSON.stringify(acc));
+      renderAvatarUI();
+      fillOrderFromAccount();
+      fillProfileFromAccount();
+    }
+
+    function fillProfileFromAccount() {
+      if (!account) return;
+      profFirstName.value = account.firstName || '';
+      profLastName.value = account.lastName || '';
+      profPhone.value = account.phone || '';
+      profAddress.value = account.defaultAddress || '';
+    }
+
+    function fillOrderFromAccount() {
+      if (!account) return;
+      firstName.value = account.firstName || '';
+      lastName.value = account.lastName || '';
+      phone.value = account.phone || '';
+      if (account.defaultAddress && !address.value) address.value = account.defaultAddress;
+    }
+
     function openApp(tab) {
-      document.getElementById('landingSection').classList.add('hidden');
-      document.getElementById('appShell').classList.remove('hidden');
-      ['orderFormSection','historySection','profileSection','trackSection','orderStatusSection'].forEach(id => document.getElementById(id).classList.add('hidden'));
-      const map = { order:'orderFormSection', history:'historySection', profile:'profileSection', track:'trackSection', chat:'orderStatusSection' };
-      document.getElementById(map[tab] || 'orderFormSection').classList.remove('hidden');
-      ['switchToOrderBtn','switchToHistoryBtn','switchToProfileBtn','switchToTrackBtn'].forEach(id => document.getElementById(id).classList.remove('active'));
-      if (tab === 'order') document.getElementById('switchToOrderBtn').classList.add('active');
-      if (tab === 'history') { document.getElementById('switchToHistoryBtn').classList.add('active'); loadHistory(); }
-      if (tab === 'profile') document.getElementById('switchToProfileBtn').classList.add('active');
-      if (tab === 'track') document.getElementById('switchToTrackBtn').classList.add('active');
+      landingSection.classList.add('hidden');
+      appShell.classList.remove('hidden');
+      ['authSection','profileSection','historySection','orderFormSection','orderStatusSection'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      ['tabOrderBtn','tabHistoryBtn','tabProfileBtn'].forEach(id => document.getElementById(id).classList.remove('active'));
+      if (tab === 'auth') authSection.classList.remove('hidden');
+      if (tab === 'profile') { profileSection.classList.remove('hidden'); tabProfileBtn.classList.add('active'); fillProfileFromAccount(); }
+      if (tab === 'history') { historySection.classList.remove('hidden'); tabHistoryBtn.classList.add('active'); loadHistory(); }
+      if (tab === 'order') { orderFormSection.classList.remove('hidden'); tabOrderBtn.classList.add('active'); fillOrderFromAccount(); }
+      if (tab === 'chat') orderStatusSection.classList.remove('hidden');
       window.scrollTo({ top:0, behavior:'smooth' });
     }
-    ['topOrderBtn','heroOrderBtn','bottomOrderBtn'].forEach(id => document.getElementById(id).onclick = () => openApp('order'));
-    document.getElementById('navMyOrdersBtn').onclick = () => openApp('history');
-    document.getElementById('heroAccountBtn').onclick = async () => { await loginWithGoogle(); openApp('profile'); };
-    document.getElementById('backToLandingBtn').onclick = () => { document.getElementById('appShell').classList.add('hidden'); document.getElementById('landingSection').classList.remove('hidden'); };
-    document.getElementById('switchToOrderBtn').onclick = () => openApp('order');
-    document.getElementById('switchToHistoryBtn').onclick = () => openApp('history');
-    document.getElementById('switchToProfileBtn').onclick = () => openApp('profile');
-    document.getElementById('switchToTrackBtn').onclick = () => openApp('track');
 
-    // Google Auth & Profile
-    async function loginWithGoogle() {
-      try { await signInWithPopup(auth, googleProvider); } catch (e) { triggerAlert('Google Auth', e.message || 'Sign-in failed'); }
-    }
-    document.getElementById('googleLoginBtn').onclick = loginWithGoogle;
-    document.getElementById('googleLogoutBtn').onclick = () => signOut(auth);
-
-    function updateAuthHint() {
-      const hint = document.getElementById('orderAuthHint');
-      if (hint) hint.textContent = currentUser ? t('authHintLogged') : t('authHintGuest');
+    function handleOrderClick() {
+      if (!account) { pendingAfterAuth = 'order'; openApp('auth'); return; }
+      openApp('order');
     }
 
-    function applyProfileToForm() {
-      if (!userProfile) return;
-      document.getElementById('profFirstName').value = userProfile.firstName || '';
-      document.getElementById('profLastName').value = userProfile.lastName || '';
-      document.getElementById('profPhone').value = userProfile.phone || '';
-      document.getElementById('profAddress').value = userProfile.defaultAddress || '';
+    heroOrderBtn.onclick = handleOrderClick;
+    bottomOrderBtn.onclick = handleOrderClick;
+    topAuthBtn.onclick = () => { pendingAfterAuth = 'profile'; openApp('auth'); };
+    topAvatarBtn.onclick = () => openApp('profile');
+    appAvatarBtn.onclick = () => openApp('profile');
+    backToLandingBtn.onclick = () => { appShell.classList.add('hidden'); landingSection.classList.remove('hidden'); };
+    tabOrderBtn.onclick = handleOrderClick;
+    tabHistoryBtn.onclick = () => { if (!account) { pendingAfterAuth = 'history'; openApp('auth'); return; } openApp('history'); };
+    tabProfileBtn.onclick = () => { if (!account) { pendingAfterAuth = 'profile'; openApp('auth'); return; } openApp('profile'); };
 
-      const fn = document.getElementById('firstName'), ln = document.getElementById('lastName'), ph = document.getElementById('phone'), addr = document.getElementById('address');
-      if (userProfile.firstName) fn.value = userProfile.firstName;
-      if (userProfile.lastName) ln.value = userProfile.lastName;
-      if (userProfile.phone) ph.value = userProfile.phone;
-      if (userProfile.defaultAddress && !addr.value) addr.value = userProfile.defaultAddress;
-      document.getElementById('useDefaultAddrBtn').classList.toggle('hidden', !userProfile.defaultAddress);
-    }
-
-    onAuthStateChanged(auth, async (user) => {
-      currentUser = user;
-      const loginBtn = document.getElementById('googleLoginBtn'), logoutBtn = document.getElementById('googleLogoutBtn'), pill = document.getElementById('userPill');
-      if (user) {
-        loginBtn.classList.add('hidden'); logoutBtn.classList.remove('hidden'); pill.classList.remove('hidden');
-        pill.textContent = `👤 ${user.displayName || user.email}`;
-        const ref = doc(db, 'users', user.uid);
-        const snap = await getDoc(ref);
-        const parts = (user.displayName || '').trim().split(/\s+/);
-        if (snap.exists()) {
-          userProfile = snap.data();
-          await setDoc(ref, { email:user.email, lastLoginAt:serverTimestamp() }, { merge:true });
-        } else {
-          userProfile = { uid:user.uid, email:user.email, firstName:parts[0]||'', lastName:parts.slice(1).join(' ')||'', phone:'', defaultAddress:'', notes:'', createdAt:serverTimestamp() };
-          await setDoc(ref, userProfile);
-        }
-        applyProfileToForm();
-      } else {
-        userProfile = null;
-        loginBtn.classList.remove('hidden'); logoutBtn.classList.add('hidden'); pill.classList.add('hidden');
-        document.getElementById('useDefaultAddrBtn').classList.add('hidden');
-      }
-      updateAuthHint();
-    });
-
-    document.getElementById('profileForm').onsubmit = async (e) => {
+    localAuthForm.onsubmit = async (e) => {
       e.preventDefault();
-      if (!currentUser) { await loginWithGoogle(); if (!currentUser) return; }
-      const data = {
-        uid:currentUser.uid, email:currentUser.email,
-        firstName:document.getElementById('profFirstName').value.trim(),
-        lastName:document.getElementById('profLastName').value.trim(),
-        phone:document.getElementById('profPhone').value.trim(),
-        defaultAddress:document.getElementById('profAddress').value.trim(),
-        updatedAt:serverTimestamp()
+      const id = 'local_' + btoa(unescape(encodeURIComponent(authEmail.value.trim().toLowerCase()))).replace(/[^a-zA-Z0-9]/g,'').slice(0,24);
+      const acc = {
+        uid: id, provider: 'local',
+        firstName: authFirstName.value.trim(), lastName: authLastName.value.trim(),
+        email: authEmail.value.trim().toLowerCase(), phone: authPhone.value.trim(),
+        defaultAddress: authAddress.value.trim(), avatar: account?.avatar || ''
       };
-      await setDoc(doc(db, 'users', currentUser.uid), data, { merge:true });
-      userProfile = { ...userProfile, ...data };
-      applyProfileToForm();
-      document.getElementById('profileAlert').innerHTML = `<div class="alert alert-ok">${t('profileSaved')}</div>`;
+      saveAccount(acc);
+      try { await setDoc(doc(db, 'users', id), { ...acc, updatedAt: serverTimestamp() }, { merge:true }); } catch (_) {}
+      const next = pendingAfterAuth || 'order'; pendingAfterAuth = null;
+      openApp(next);
     };
 
-    document.getElementById('useDefaultAddrBtn').onclick = () => {
-      if (userProfile?.defaultAddress) document.getElementById('address').value = userProfile.defaultAddress;
+    googleSignInBtn.onclick = async () => {
+      authAlert.innerHTML = '';
+      try {
+        const res = await signInWithPopup(auth, googleProvider);
+        const u = res.user;
+        const parts = (u.displayName || '').trim().split(/\s+/);
+        let existing = {};
+        try { const snap = await getDoc(doc(db, 'users', u.uid)); if (snap.exists()) existing = snap.data(); } catch (_) {}
+        const acc = {
+          uid: u.uid, provider: 'google',
+          firstName: existing.firstName || parts[0] || '', lastName: existing.lastName || parts.slice(1).join(' ') || '',
+          email: u.email || existing.email || '', phone: existing.phone || '',
+          defaultAddress: existing.defaultAddress || '', avatar: existing.avatar || u.photoURL || ''
+        };
+        saveAccount(acc);
+        try { await setDoc(doc(db, 'users', u.uid), { ...acc, lastLoginAt: serverTimestamp() }, { merge:true }); } catch (_) {}
+        const next = pendingAfterAuth || 'order'; pendingAfterAuth = null;
+        openApp(next);
+      } catch (err) {
+        const msg = err?.code === 'auth/unauthorized-domain' ? t('unauthorizedDomain') : (err?.message || 'Google sign-in error');
+        authAlert.innerHTML = `<div class="alert alert-error">${escapeHtml(msg)}</div>`;
+      }
+    };
+
+    onAuthStateChanged(auth, (u) => {
+      if (u && !account) {
+        const parts = (u.displayName || '').trim().split(/\s+/);
+        saveAccount({ uid:u.uid, provider:'google', firstName:parts[0]||'', lastName:parts.slice(1).join(' ')||'', email:u.email||'', phone:'', defaultAddress:'', avatar:u.photoURL||'' });
+      }
+    });
+
+    avatarFileInput.onchange = (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = async () => {
+        const updated = { ...account, avatar: r.result };
+        saveAccount(updated);
+        try { await setDoc(doc(db, 'users', updated.uid), { avatar: updated.avatar, updatedAt: serverTimestamp() }, { merge:true }); } catch (_) {}
+      };
+      r.readAsDataURL(f);
+    };
+
+    profileForm.onsubmit = async (e) => {
+      e.preventDefault();
+      if (!account) return;
+      const updated = {
+        ...account,
+        firstName: profFirstName.value.trim(), lastName: profLastName.value.trim(),
+        phone: profPhone.value.trim(), defaultAddress: profAddress.value.trim()
+      };
+      saveAccount(updated);
+      try { await setDoc(doc(db, 'users', updated.uid), { ...updated, updatedAt: serverTimestamp() }, { merge:true }); } catch (_) {}
+      profileAlert.innerHTML = `<div class="alert alert-ok">${t('profileSaved')}</div>`;
+    };
+
+    logoutAccountBtn.onclick = async () => {
+      localStorage.removeItem(SESSION_KEY);
+      account = null;
+      try { await signOut(auth); } catch (_) {}
+      renderAvatarUI();
+      appShell.classList.add('hidden');
+      landingSection.classList.remove('hidden');
     };
 
     async function loadHistory() {
-      const box = document.getElementById('historyList');
-      if (!currentUser) {
-        box.innerHTML = `<div class="alert alert-info">${t('authHintGuest')} <button class="btn-google" style="margin-top:8px;" id="histGoogleBtn">G ${t('googleSignIn')}</button></div>`;
-        document.getElementById('histGoogleBtn').onclick = loginWithGoogle;
-        return;
-      }
-      const snap = await getDocs(query(collection(db, 'orders'), where('userId', '==', currentUser.uid), orderBy('createdAt', 'desc')));
-      if (snap.empty) { box.innerHTML = `<div class="alert alert-info">${t('noOrders')}</div>`; return; }
-      box.innerHTML = snap.docs.map(d => {
+      if (!account) return;
+      const snap = await getDocs(query(collection(db, 'orders'), where('userId', '==', account.uid), orderBy('createdAt', 'desc')));
+      if (snap.empty) { historyList.innerHTML = `<div class="alert alert-info">${t('noOrders')}</div>`; return; }
+      const byId = Object.fromEntries(snap.docs.map(d => [d.id, d.data()]));
+      historyList.innerHTML = snap.docs.map(d => {
         const o = d.data();
         return `<div class="order-history-item">
-          <div><strong>${escapeHtml(o.orderCode)}</strong> • <span class="badge">${escapeHtml(t('statuses')[o.status]||o.status)}</span>
+          <div><strong>${escapeHtml(o.orderCode)}</strong> • <span class="status-badge" style="background:#e2e8f0; color:#0f172a;">${escapeHtml(t('statuses')[o.status]||o.status)}</span>
           <div style="font-size:12px; color:var(--muted);">${escapeHtml(o.deliveryType==='delivery'?o.address:t('pickup'))}</div></div>
           <div style="display:flex; gap:6px;">
             <button class="btn-chip" data-open="${d.id}">${t('openChat')}</button>
@@ -679,149 +706,135 @@
           </div>
         </div>`;
       }).join('');
-      const byId = Object.fromEntries(snap.docs.map(d => [d.id, d.data()]));
-      box.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openOrderView(b.dataset.open));
-      box.querySelectorAll('[data-reorder]').forEach(b => b.onclick = () => {
+      historyList.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openOrderView(b.dataset.open));
+      historyList.querySelectorAll('[data-reorder]').forEach(b => b.onclick = () => {
         const o = byId[b.dataset.reorder]; if (!o) return;
-        document.getElementById('notes').value = o.notes || '';
+        notes.value = o.notes || '';
         const isDel = o.deliveryType === 'delivery';
         document.querySelector(`input[name="deliveryType"][value="${isDel?'delivery':'pickup'}"]`).checked = true;
-        document.getElementById('optDelivery').classList.toggle('active', isDel);
-        document.getElementById('optPickup').classList.toggle('active', !isDel);
-        document.getElementById('addressField').classList.toggle('hidden', !isDel);
-        document.getElementById('address').value = o.address || userProfile?.defaultAddress || '';
+        optDelivery.classList.toggle('active', isDel); optPickup.classList.toggle('active', !isDel);
+        addressField.classList.toggle('hidden', !isDel);
+        address.value = o.address || account.defaultAddress || '';
         openApp('order');
       });
     }
 
-    // Copy address & Settings Sync
-    document.getElementById('copyAddressBtn').onclick = async () => {
-      const addr = document.getElementById('lpAddressText').textContent.trim();
-      try { await navigator.clipboard.writeText(addr); triggerAlert(t('copied'), addr); } catch (e) {}
-    };
+    // Settings & Broadcasts
     const dayKeys = ['sun','mon','tue','wed','thu','fri','sat'];
-    let isCurrentlyClosed = false;
-
     function renderSettingsUI(d) {
       const lp = d.landing || {};
-      if (lp.storeName) { document.getElementById('lpLogo').textContent = lp.storeName; document.getElementById('lpBottleTitle').textContent = lp.storeName; }
-      if (currentLang === 'he' && lp.heroTitle) document.getElementById('lpHeroTitle').innerHTML = escapeHtml(lp.heroTitle).replace(/\n/g,'<br>');
-      if (currentLang === 'he' && lp.heroDesc) document.getElementById('lpHeroDesc').textContent = lp.heroDesc;
+      if (lp.storeName) { lpLogo.textContent = lp.storeName; lpBottleTitle.textContent = lp.storeName; }
+      if (currentLang === 'he' && lp.heroTitle) lpHeroTitle.innerHTML = escapeHtml(lp.heroTitle).replace(/\n/g,'<br>');
+      if (currentLang === 'he' && lp.heroDesc) lpHeroDesc.textContent = lp.heroDesc;
       const addr = lp.address || 'רחוב הראשי 1, ישראל';
-      document.getElementById('lpAddressText').textContent = addr;
-      if (currentLang === 'he' && lp.about) document.getElementById('lpDirectionsText').textContent = lp.about;
+      lpAddressText.textContent = addr;
+      if (currentLang === 'he' && lp.about) lpDirectionsText.textContent = lp.about;
       const phone = lp.phone || '050-0000000';
-      document.getElementById('lpPhoneInline').textContent = phone;
+      lpPhoneInline.textContent = phone;
       const raw = phone.replace(/\D/g,'');
-      document.getElementById('dockCallLink').href = `tel:${raw}`;
-      document.getElementById('dockWaLink').href = `https://wa.me/${raw.startsWith('0')?'972'+raw.slice(1):raw}?text=${encodeURIComponent(t('waGreeting'))}`;
+      topCallLink.href = `tel:${raw}`;
       const enc = encodeURIComponent(addr);
-      document.getElementById('dockWazeLink').href = `https://waze.com/ul?q=${enc}&navigate=yes`;
-      document.getElementById('lpWazeLink').href = `https://waze.com/ul?q=${enc}&navigate=yes`;
-      document.getElementById('lpMapLink').href = lp.mapUrl || `https://maps.google.com/?q=${enc}`;
+      lpWazeLink.href = `https://waze.com/ul?q=${enc}&navigate=yes`;
+      lpMapLink.href = lp.mapUrl || `https://maps.google.com/?q=${enc}`;
 
-      const closedEl = document.getElementById('closedStrip'), livePill = document.getElementById('liveOpenPill'), liveText = document.getElementById('liveOpenText');
-      if (!d.hours) { closedEl.classList.add('hidden'); return; }
+      if (!d.hours) { closedStrip.classList.add('hidden'); return; }
       const now = new Date(), todayKey = dayKeys[now.getDay()];
-      document.getElementById('hoursList').innerHTML = dayKeys.map(k => {
+      hoursList.innerHTML = dayKeys.map(k => {
         const h = d.hours[k] || { open:'08:00', close:'20:00', closed:false };
         return `<li class="${k===todayKey?'today':''}"><span>${t('days')[k]}</span><span>${h.closed?t('closedDay'):`${h.open}–${h.close}`}</span></li>`;
       }).join('');
       const conf = d.hours[todayKey];
-      if (!conf || conf.closed) { isCurrentlyClosed = true; closedEl.textContent = t('closedMsg').replace('{d}', t('days')[todayKey]); closedEl.classList.remove('hidden'); livePill.classList.add('closed'); liveText.textContent = t('closedNow'); return; }
+      if (!conf || conf.closed) { closedStrip.textContent = t('closedMsg').replace('{d}', t('days')[todayKey]); closedStrip.classList.remove('hidden'); liveOpenPill.classList.add('closed'); liveOpenText.textContent = t('closedNow'); return; }
       const cur = now.getHours()*60 + now.getMinutes(), [oh,om] = (conf.open||'08:00').split(':').map(Number), [ch,cm] = (conf.close||'20:00').split(':').map(Number);
-      isCurrentlyClosed = cur < oh*60+om || cur >= ch*60+cm;
-      closedEl.classList.toggle('hidden', !isCurrentlyClosed); livePill.classList.toggle('closed', isCurrentlyClosed);
-      liveText.textContent = isCurrentlyClosed ? t('closedNow') : t('openUntil').replace('{t}', conf.close);
-      if (isCurrentlyClosed) closedEl.textContent = t('closedHours').replace('{o}', conf.open).replace('{c}', conf.close);
+      const isClosed = cur < oh*60+om || cur >= ch*60+cm;
+      closedStrip.classList.toggle('hidden', !isClosed); liveOpenPill.classList.toggle('closed', isClosed);
+      liveOpenText.textContent = isClosed ? t('closedNow') : t('openUntil').replace('{t}', conf.close);
+      if (isClosed) closedStrip.textContent = t('closedHours').replace('{o}', conf.open).replace('{c}', conf.close);
     }
     onSnapshot(doc(db, 'settings', 'general'), (snap) => { if (snap.exists()) { latestSettingsDoc = snap.data(); renderSettingsUI(latestSettingsDoc); } });
+    copyAddressBtn.onclick = async () => { try { await navigator.clipboard.writeText(lpAddressText.textContent.trim()); } catch (_) {} };
 
-    const lastBroadcast = localStorage.getItem('meni_last_broadcast_id') || ''; let firstBroadcast = true;
+    let firstBroadcast = true;
+    const lastB = localStorage.getItem('meni_last_broadcast_id') || '';
     onSnapshot(query(collection(db, 'broadcasts'), orderBy('createdAt', 'desc'), limit(1)), (snap) => {
       if (snap.empty) return;
-      const s = snap.docs[0], data = s.data(), strip = document.getElementById('broadcastStrip');
-      strip.className = 'status-strip broadcast'; strip.textContent = `📢 ${data.text || ''}`;
-      if (!firstBroadcast && s.id !== lastBroadcast) triggerAlert(`📢 ${t('pharmacy')}`, data.text || '', true);
+      const s = snap.docs[0], data = s.data();
+      broadcastStrip.className = 'status-strip broadcast'; broadcastStrip.textContent = `📢 ${data.text || ''}`;
+      if (!firstBroadcast && s.id !== lastB) {
+        const div = document.createElement('div'); div.className = 'toast broadcast';
+        div.innerHTML = `<div><strong>📢 ${escapeHtml(t('pharmacy'))}</strong><span>${escapeHtml(data.text||'')}</span></div><button>&times;</button>`;
+        div.querySelector('button').onclick = () => div.remove();
+        toastStack.appendChild(div);
+      }
       firstBroadcast = false; localStorage.setItem('meni_last_broadcast_id', s.id);
     });
 
-    // Order Form & Chat
+    // Order & Chat
     let selectedFileData = null, activeOrderId = null, unsubOrder = null, unsubMessages = null;
     document.querySelectorAll('input[name="deliveryType"]').forEach(r => r.addEventListener('change', (e) => {
       const isDel = e.target.value === 'delivery';
-      document.getElementById('optDelivery').classList.toggle('active', isDel); document.getElementById('optPickup').classList.toggle('active', !isDel);
-      document.getElementById('addressField').classList.toggle('hidden', !isDel); document.getElementById('address').required = isDel;
-      if (isDel && !document.getElementById('address').value && userProfile?.defaultAddress) document.getElementById('address').value = userProfile.defaultAddress;
+      optDelivery.classList.toggle('active', isDel); optPickup.classList.toggle('active', !isDel);
+      addressField.classList.toggle('hidden', !isDel); address.required = isDel;
+      if (isDel && !address.value && account?.defaultAddress) address.value = account.defaultAddress;
     }));
-    document.getElementById('prescriptionFile').addEventListener('change', (e) => {
-      const file = e.target.files[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        selectedFileData = { name:file.name, type:file.type, base64:reader.result };
-        document.getElementById('previewName').textContent = file.name;
-        const img = document.getElementById('previewImg');
-        if (file.type.startsWith('image/')) { img.src = reader.result; img.classList.remove('hidden'); } else img.classList.add('hidden');
-        document.getElementById('filePreview').style.display = 'flex';
+    prescriptionFile.onchange = (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        selectedFileData = { name:f.name, type:f.type, base64:r.result };
+        previewName.textContent = f.name;
+        if (f.type.startsWith('image/')) { previewImg.src = r.result; previewImg.classList.remove('hidden'); } else previewImg.classList.add('hidden');
+        filePreview.style.display = 'flex';
       };
-      reader.readAsDataURL(file);
-    });
-    document.getElementById('removeFileBtn').onclick = () => { selectedFileData = null; document.getElementById('prescriptionFile').value = ''; document.getElementById('filePreview').style.display = 'none'; };
+      r.readAsDataURL(f);
+    };
+    removeFileBtn.onclick = () => { selectedFileData = null; prescriptionFile.value = ''; filePreview.style.display = 'none'; };
 
-    document.getElementById('orderForm').onsubmit = async (e) => {
-      e.preventDefault(); unlockAudio();
-      const firstName = document.getElementById('firstName').value.trim(), lastName = document.getElementById('lastName').value.trim();
-      const phone = document.getElementById('phone').value.trim(), deliveryType = document.querySelector('input[name="deliveryType"]:checked').value;
-      const address = deliveryType === 'delivery' ? document.getElementById('address').value.trim() : '';
-      const notes = document.getElementById('notes').value.trim(), orderCode = 'MN-' + Math.floor(1000 + Math.random()*9000);
+    orderForm.onsubmit = async (e) => {
+      e.preventDefault();
+      if (!account) { pendingAfterAuth = 'order'; openApp('auth'); return; }
+      const fn = firstName.value.trim(), ln = lastName.value.trim(), ph = phone.value.trim();
+      const delType = document.querySelector('input[name="deliveryType"]:checked').value;
+      const addr = delType === 'delivery' ? address.value.trim() : '';
+      const orderCode = 'MN-' + Math.floor(1000 + Math.random()*9000);
+      const updatedAcc = { ...account, firstName:fn, lastName:ln, phone:ph, defaultAddress:(delType==='delivery'&&addr&&saveAddrToProfile.checked)?addr:account.defaultAddress };
+      saveAccount(updatedAcc);
+      try { await setDoc(doc(db,'users',updatedAcc.uid),{...updatedAcc,updatedAt:serverTimestamp()},{merge:true}); } catch (_) {}
 
-      if (currentUser) {
-        const profUpdate = { firstName, lastName, phone, updatedAt:serverTimestamp() };
-        if (deliveryType === 'delivery' && address && document.getElementById('saveAddrToProfile').checked) profUpdate.defaultAddress = address;
-        await setDoc(doc(db, 'users', currentUser.uid), profUpdate, { merge:true });
-        userProfile = { ...userProfile, ...profUpdate };
-      }
-
-      const ref = await addDoc(collection(db, 'orders'), {
-        userId:currentUser?.uid || null, userEmail:currentUser?.email || '',
-        orderCode, firstName, lastName, fullName:`${firstName} ${lastName}`, phone, deliveryType, address, notes,
-        prescription:selectedFileData||null, status:'new', deliveryPrice:'', createdAt:serverTimestamp(), updatedAt:serverTimestamp()
+      const ref = await addDoc(collection(db,'orders'), {
+        userId:updatedAcc.uid, userEmail:updatedAcc.email||'', orderCode, firstName:fn, lastName:ln, fullName:`${fn} ${ln}`,
+        phone:ph, deliveryType:delType, address:addr, notes:notes.value.trim(), prescription:selectedFileData||null,
+        status:'new', deliveryPrice:'', createdAt:serverTimestamp(), updatedAt:serverTimestamp()
       });
-      await addDoc(collection(db, 'orders', ref.id, 'messages'), { sender:'admin', senderName:t('pharmacy'), text:`${orderCode}`, createdAt:serverTimestamp() });
-      localStorage.setItem('meni_last_order_id', ref.id); openOrderView(ref.id);
+      await addDoc(collection(db,'orders',ref.id,'messages'),{sender:'admin',senderName:t('pharmacy'),text:orderCode,createdAt:serverTimestamp()});
+      openOrderView(ref.id);
     };
 
     function openOrderView(orderId) {
       activeOrderId = orderId; openApp('chat');
       if (unsubOrder) unsubOrder(); if (unsubMessages) unsubMessages();
-      let firstO = true, lastSt = null;
-      unsubOrder = onSnapshot(doc(db, 'orders', orderId), (snap) => {
+      unsubOrder = onSnapshot(doc(db,'orders',orderId),(snap)=>{
         if (!snap.exists()) return;
-        const d = snap.data(), st = t('statuses')[d.status] || d.status;
-        document.getElementById('displayOrderCode').textContent = d.orderCode; document.getElementById('displayStatus').textContent = st;
-        if (!firstO && lastSt && lastSt !== d.status) triggerAlert(t('orderNum'), st);
-        firstO = false; lastSt = d.status;
-        const pb = document.getElementById('deliveryPriceBox');
-        if (d.deliveryType==='delivery' && d.deliveryPrice) { pb.classList.remove('hidden'); document.getElementById('displayDeliveryPrice').textContent = d.deliveryPrice+' ₪'; } else pb.classList.add('hidden');
-        document.getElementById('orderSummaryText').textContent = `${d.fullName} | ${d.phone} | ${d.deliveryType==='delivery'?t('delivery')+': '+d.address:t('pickup')}`;
+        const d = snap.data();
+        displayOrderCode.textContent = d.orderCode;
+        displayStatus.textContent = t('statuses')[d.status] || d.status;
+        if (d.deliveryType==='delivery' && d.deliveryPrice) { deliveryPriceBox.classList.remove('hidden'); displayDeliveryPrice.textContent = d.deliveryPrice+' ₪'; } else deliveryPriceBox.classList.add('hidden');
+        orderSummaryText.textContent = `${d.fullName} | ${d.phone} | ${d.deliveryType==='delivery'?t('delivery')+': '+d.address:t('pickup')}`;
       });
-      const seen = new Set(); let firstM = true;
-      unsubMessages = onSnapshot(query(collection(db, 'orders', orderId, 'messages'), orderBy('createdAt', 'asc')), (snap) => {
-        const box = document.getElementById('chatMessages'); box.innerHTML = '';
+      unsubMessages = onSnapshot(query(collection(db,'orders',orderId,'messages'),orderBy('createdAt','asc')),(snap)=>{
+        chatMessages.innerHTML = '';
         snap.forEach(d => {
-          const m = d.data(); if (!firstM && !seen.has(d.id) && m.sender==='admin') triggerAlert(m.senderName||t('pharmacy'), m.text);
-          seen.add(d.id); const div = document.createElement('div'); div.className = `msg ${m.sender}`;
-          const tm = m.createdAt ? new Date(m.createdAt.toMillis()).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) : '';
+          const m = d.data(), div = document.createElement('div'); div.className = `msg ${m.sender}`;
+          const tm = m.createdAt ? new Date(m.createdAt.toMillis()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}) : '';
           div.innerHTML = `${escapeHtml(m.text)}<span class="msg-meta">${escapeHtml(m.sender==='admin'?(m.senderName||t('pharmacy')):t('you'))} • ${tm}</span>`;
-          box.appendChild(div);
+          chatMessages.appendChild(div);
         });
-        firstM = false; box.scrollTop = box.scrollHeight;
+        chatMessages.scrollTop = chatMessages.scrollHeight;
       });
     }
+    chatForm.onsubmit = async (e) => { e.preventDefault(); if (!chatInput.value.trim()||!activeOrderId) return; await addDoc(collection(db,'orders',activeOrderId,'messages'),{sender:'customer',text:chatInput.value.trim(),createdAt:serverTimestamp()}); chatInput.value=''; };
 
-    document.getElementById('chatForm').onsubmit = async (e) => { e.preventDefault(); const inp = document.getElementById('chatInput'); if (!inp.value.trim()||!activeOrderId) return; await addDoc(collection(db,'orders',activeOrderId,'messages'),{sender:'customer',text:inp.value.trim(),createdAt:serverTimestamp()}); inp.value=''; };
-    document.getElementById('findOrderBtn').onclick = async () => { const code = document.getElementById('trackInput').value.trim().toUpperCase(); const snap = await getDocs(query(collection(db,'orders'),where('orderCode','==',code))); if (snap.empty) { document.getElementById('trackAlert').innerHTML = `<div class="alert alert-error">${t('notFound')}</div>`; return; } localStorage.setItem('meni_last_order_id', snap.docs[0].id); openOrderView(snap.docs[0].id); };
-    function escapeHtml(s) { return (s||'').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+    renderAvatarUI();
     applyLanguage(currentLang);
   </script>
 </body>
