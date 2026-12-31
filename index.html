@@ -3,154 +3,132 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f766e" />
+  <meta name="theme-color" content="#0d9488" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="בית מרקחת מני" />
-  <title>בית מרקחת מני | אפליקציה</title>
+  <title>בית מרקחת מני</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary:#0f766e; --primary-2:#0d9488; --primary-light:#e6f5f3;
-      --mint:#ccfbf1; --sky:#e0f2fe; --bg:#f4f7f9; --card:#ffffff;
-      --text:#0f172a; --muted:#5b6b7f; --border:#e2e8f0;
-      --success:#16a34a; --danger:#dc2626; --radius:18px;
-      --shadow:0 14px 36px -14px rgba(15,23,42,0.14);
+      --teal:#0d9488; --teal-dark:#0f766e; --mint:#99f6e4; --ink:#0f172a; --muted:#64748b;
+      --border:#e2e8f0; --success:#16a34a; --danger:#dc2626;
     }
     * { box-sizing:border-box; margin:0; padding:0; font-family:'Heebo',sans-serif; }
     body {
+      min-height:100vh; color:var(--ink);
       background:
-        radial-gradient(circle at 12% 8%, rgba(20,184,166,0.16), transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(14,165,233,0.14), transparent 45%),
-        var(--bg);
-      color:var(--text); min-height:100vh; padding:14px 12px 98px; overflow-x:hidden;
+        radial-gradient(circle at 0% 100%, rgba(45,212,191,0.55), transparent 45%),
+        radial-gradient(circle at 100% 0%, rgba(94,234,212,0.45), transparent 45%),
+        linear-gradient(135deg, #e6fffb 0%, #f4faf9 50%, #e0f7fa 100%);
+      padding: clamp(12px, 3vw, 32px);
     }
-    .container { max-width:820px; margin:0 auto; position:relative; }
     .hidden { display:none !important; }
 
-    /* Subtle Pharmacy Cross Pattern Overlay */
-    .bg-crosses {
-      position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0.04;
-      background-image:radial-gradient(#0f766e 1.25px, transparent 1.25px);
-      background-size:28px 28px;
-    }
-    .container, .bottom-nav, .toast-stack { position:relative; z-index:1; }
-
     /* Toasts */
-    .toast-stack { position:fixed; top:14px; left:14px; right:14px; z-index:9999; display:flex; flex-direction:column; gap:8px; max-width:460px; margin:0 auto; pointer-events:none; }
-    .toast { pointer-events:auto; background:#0f172a; color:#fff; border-right:5px solid #14b8a6; border-radius:14px; padding:12px 16px; box-shadow:0 14px 35px rgba(0,0,0,0.28); display:flex; justify-content:space-between; gap:10px; }
-    .toast.broadcast { border-right-color:#f59e0b; background:#1e293b; }
+    .toast-stack { position:fixed; top:14px; left:14px; right:14px; z-index:9999; display:flex; flex-direction:column; gap:8px; max-width:440px; margin:0 auto; pointer-events:none; }
+    .toast { pointer-events:auto; background:#0f172a; color:#fff; border-right:4px solid #2dd4bf; border-radius:14px; padding:12px 16px; box-shadow:0 16px 36px rgba(15,23,42,0.28); display:flex; justify-content:space-between; gap:10px; }
+    .toast.broadcast { border-right-color:#fbbf24; }
     .toast button { background:none; border:none; color:#94a3b8; font-size:18px; cursor:pointer; }
 
-    /* Header */
-    .header {
-      background:rgba(255,255,255,0.88); backdrop-filter:blur(12px);
-      border:1px solid rgba(226,232,240,0.9); border-radius:var(--radius);
-      padding:14px 18px; box-shadow:var(--shadow); display:flex; flex-wrap:wrap;
-      align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;
+    /* LANDING FRAME (Inspired by uploaded design) */
+    .landing-shell {
+      max-width:1120px; margin:0 auto;
+      background:rgba(255,255,255,0.86); backdrop-filter:blur(22px);
+      border:1px solid rgba(255,255,255,0.95); border-radius:32px;
+      box-shadow:0 30px 80px -24px rgba(13,148,136,0.28);
+      padding: clamp(20px, 4vw, 48px);
     }
-    .brand { display:flex; align-items:center; gap:12px; }
-    .brand-icon {
-      width:46px; height:46px; border-radius:14px;
-      background:linear-gradient(135deg,var(--primary),#2dd4bf);
-      color:#fff; display:flex; align-items:center; justify-content:center;
-      font-size:26px; font-weight:900; box-shadow:0 10px 20px -8px rgba(15,118,110,0.55);
+    .top-nav {
+      display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+      margin-bottom: clamp(28px, 5vw, 56px);
     }
-    .btn-chip { background:var(--primary-light); color:var(--primary); border:1px solid #99f6e4; padding:8px 12px; border-radius:11px; font-size:12px; font-weight:700; cursor:pointer; transition:0.2s; }
-    .btn-chip:hover { transform:translateY(-1px); }
+    .logo-txt { font-size:22px; font-weight:900; letter-spacing:-0.4px; color:var(--ink); text-decoration:none; }
+    .nav-links { display:flex; align-items:center; gap:24px; flex-wrap:wrap; font-size:14px; font-weight:600; color:#334155; }
+    .nav-links a, .nav-links button { background:none; border:none; color:inherit; font:inherit; cursor:pointer; text-decoration:none; }
+    .nav-links a:hover, .nav-links button:hover { color:var(--teal); }
+    .nav-cta { font-weight:800 !important; color:var(--ink) !important; border-bottom:2px solid var(--teal) !important; padding-bottom:2px; }
+
+    .hero-grid { display:grid; grid-template-columns:1.05fr 0.95fr; gap:36px; align-items:center; }
+    @media (max-width:860px) { .hero-grid { grid-template-columns:1fr; gap:40px; } }
+
+    .asterisk { display:inline-block; font-size:34px; font-weight:900; color:var(--ink); line-height:1; margin-bottom:10px; }
+    .hero-title {
+      font-size: clamp(38px, 6.2vw, 66px); font-weight:900; line-height:0.98;
+      letter-spacing:-1.5px; color:var(--ink); margin-bottom:18px;
+    }
+    .hero-sub { font-size:16px; color:var(--muted); line-height:1.7; max-width:460px; margin-bottom:26px; }
+    .hero-btn-row { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+    .btn-order-now {
+      background:linear-gradient(135deg, #14b8a6, #0d9488); color:#fff; border:none;
+      padding:14px 30px; border-radius:999px; font-size:15px; font-weight:800; cursor:pointer;
+      box-shadow:0 14px 28px -10px rgba(13,148,136,0.65); transition:transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-order-now:hover { transform:translateY(-2px); box-shadow:0 18px 34px -10px rgba(13,148,136,0.75); }
+    .btn-ghost {
+      background:rgba(255,255,255,0.85); color:var(--ink); border:1px solid var(--border);
+      padding:13px 20px; border-radius:999px; font-size:14px; font-weight:700; cursor:pointer;
+    }
+
+    /* Floating Visual Mockup (Pharmacy Bottles) */
+    .visual-stage { position:relative; min-height:360px; display:flex; align-items:center; justify-content:center; }
+    .bottle-main {
+      width:170px; border-radius:36px; background:linear-gradient(160deg,#ccfbf1 0%,#5eead4 55%,#14b8a6 100%);
+      padding:18px 14px 26px; box-shadow:0 28px 50px -18px rgba(15,118,110,0.45);
+      transform:rotate(-24deg); position:relative; z-index:2; border:2px solid rgba(255,255,255,0.7);
+    }
+    .bottle-cap { height:46px; background:linear-gradient(90deg,#0f766e,#115e59); border-radius:16px 16px 8px 8px; margin:-24px -4px 18px; }
+    .bottle-label { background:rgba(255,255,255,0.92); border-radius:18px; padding:16px 10px; text-align:center; }
+    .bottle-label strong { display:block; font-size:17px; font-weight:900; color:#0f766e; line-height:1.1; }
+    .bottle-label span { display:block; font-size:11px; color:var(--muted); margin-top:6px; }
+
+    .bottle-sec {
+      width:128px; border-radius:28px; background:linear-gradient(160deg,#ffffff 0%,#e2e8f0 100%);
+      padding:14px 10px 20px; box-shadow:0 22px 40px -18px rgba(15,23,42,0.25);
+      transform:rotate(18deg) translate(95px, -32px); position:absolute; z-index:1; border:1px solid #fff;
+    }
+    .bottle-sec .cap { height:34px; background:#0f766e; border-radius:12px 12px 6px 6px; margin:-18px -2px 12px; }
+    .bottle-sec .lbl { text-align:center; font-size:12px; font-weight:800; color:#0f172a; line-height:1.25; }
+
+    .float-pill {
+      position:absolute; z-index:4; background:#fff; border:1px solid rgba(255,255,255,0.9);
+      box-shadow:0 14px 30px rgba(15,23,42,0.12); border-radius:999px; padding:9px 15px;
+      font-size:12px; font-weight:800; color:var(--ink); display:flex; align-items:center; gap:7px;
+      animation:floatY 4.5s ease-in-out infinite;
+    }
+    .pill-top { top:18px; right:10%; }
+    .pill-bottom { bottom:24px; left:8%; animation-delay:1.6s; }
+    @keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+
+    /* Clean Info Strip (Hours + Location + Contact ONLY) */
+    .landing-footer-grid {
+      margin-top:52px; padding-top:28px; border-top:1px solid rgba(15,23,42,0.08);
+      display:grid; grid-template-columns:repeat(3,1fr); gap:18px;
+    }
+    @media (max-width:720px) { .landing-footer-grid { grid-template-columns:1fr; } }
+    .info-col { background:rgba(255,255,255,0.72); border:1px solid #e6f4f1; border-radius:20px; padding:18px; }
+    .info-col small { display:block; font-size:11px; font-weight:800; color:var(--teal-dark); text-transform:uppercase; margin-bottom:6px; }
+    .info-col div { font-size:14px; font-weight:700; color:var(--ink); line-height:1.6; }
+    .mini-links { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+    .mini-links a { font-size:13px; font-weight:700; color:var(--teal-dark); text-decoration:none; }
+
+    .status-strip {
+      margin-top:18px; padding:12px 18px; border-radius:16px; font-size:13px; font-weight:700;
+      display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;
+      background:#f0fdfa; border:1px solid #99f6e4; color:#0f766e;
+    }
+    .status-strip.closed { background:#fffbeb; border-color:#fcd34d; color:#92400e; }
+    .status-strip.broadcast { background:#0f172a; border-color:#fbbf24; color:#fff; }
+
+    /* APP SHELL (After clicking "להזמנה עכשיו") */
+    .app-shell { max-width:740px; margin:0 auto; padding-bottom:84px; }
+    .app-header {
+      background:rgba(255,255,255,0.92); backdrop-filter:blur(12px); border:1px solid var(--border);
+      border-radius:20px; padding:14px 18px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;
+    }
+    .card { background:#fff; border:1px solid var(--border); border-radius:20px; padding:clamp(18px,4vw,24px); box-shadow:0 14px 36px -18px rgba(15,23,42,0.14); margin-bottom:14px; }
+    .btn-chip { background:#e6f5f3; color:var(--teal-dark); border:1px solid #99f6e4; padding:7px 12px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer; }
     .btn-chip.enabled { background:#dcfce7; color:#166534; border-color:#86efac; }
-
-    .broadcast-banner { background:#0f172a; color:#fff; border-radius:14px; padding:13px 16px; margin-bottom:14px; border-right:5px solid #f59e0b; font-size:14px; }
-    .broadcast-banner small { color:#fbbf24; font-weight:700; display:block; margin-bottom:2px; }
-    .closed-banner { background:#fffbeb; border:1.5px solid #fcd34d; color:#92400e; border-radius:14px; padding:13px 16px; margin-bottom:14px; font-size:14px; }
-
-    /* LANDING DESIGN */
-    .hero {
-      position:relative; overflow:hidden;
-      background:linear-gradient(135deg,#0b4f4a 0%,#0f766e 52%,#0284c7 100%);
-      color:#fff; border-radius:24px; padding:30px 24px; margin-bottom:16px;
-      box-shadow:0 22px 45px -18px rgba(11,79,74,0.55);
-    }
-    .hero::before {
-      content:"✚"; position:absolute; left:-24px; bottom:-36px; font-size:210px;
-      opacity:0.08; font-weight:900; transform:rotate(-12deg); pointer-events:none;
-    }
-    .hero-badge {
-      display:inline-flex; align-items:center; gap:7px;
-      background:rgba(255,255,255,0.16); backdrop-filter:blur(6px);
-      border:1px solid rgba(255,255,255,0.28); padding:6px 13px; border-radius:999px;
-      font-size:12px; font-weight:700; margin-bottom:14px;
-    }
-    .pulse-dot { width:8px; height:8px; border-radius:50%; background:#4ade80; box-shadow:0 0 0 4px rgba(74,222,128,0.28); }
-    .hero h2 { font-size:clamp(24px,5.2vw,34px); font-weight:900; line-height:1.2; margin-bottom:10px; }
-    .hero p { font-size:15px; opacity:0.95; line-height:1.7; max-width:600px; margin-bottom:20px; }
-    .hero-actions { display:flex; flex-wrap:wrap; gap:10px; }
-    .hero-cta {
-      background:#fff; color:#0b4f4a; border:none; padding:13px 24px; border-radius:14px;
-      font-size:15px; font-weight:800; cursor:pointer; box-shadow:0 10px 22px rgba(0,0,0,0.18);
-      transition:transform 0.18s ease;
-    }
-    .hero-cta:hover { transform:translateY(-2px); }
-    .hero-secondary {
-      background:rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.32);
-      padding:13px 18px; border-radius:14px; font-size:14px; font-weight:700; cursor:pointer;
-    }
-
-    .trust-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px; }
-    @media (max-width:560px) { .trust-strip { grid-template-columns:1fr; } }
-    .trust-item {
-      background:rgba(255,255,255,0.92); border:1px solid var(--border); border-radius:16px;
-      padding:14px 16px; display:flex; align-items:center; gap:12px; box-shadow:var(--shadow);
-    }
-    .trust-icon { width:40px; height:40px; border-radius:12px; background:var(--primary-light); color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
-    .trust-item strong { display:block; font-size:14px; font-weight:800; }
-    .trust-item span { font-size:12px; color:var(--muted); }
-
-    .section-heading { font-size:18px; font-weight:800; margin:6px 0 12px; display:flex; align-items:center; gap:8px; }
-    .services-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:16px; }
-    @media (max-width:600px) { .services-grid { grid-template-columns:1fr; } }
-    .service-card {
-      background:var(--card); border:1px solid var(--border); border-radius:18px; padding:18px;
-      box-shadow:var(--shadow); position:relative; transition:transform 0.2s, border-color 0.2s;
-    }
-    .service-card:hover { transform:translateY(-3px); border-color:#5eead4; }
-    .service-emoji { font-size:26px; margin-bottom:8px; display:inline-block; }
-    .service-card h3 { font-size:16px; font-weight:800; margin-bottom:5px; }
-    .service-card p { font-size:13px; color:var(--muted); line-height:1.6; }
-
-    .steps-card {
-      background:linear-gradient(180deg,#ffffff 0%,#f0fdfa 100%);
-      border:1px solid #cceee8; border-radius:20px; padding:20px; margin-bottom:16px; box-shadow:var(--shadow);
-    }
-    .steps-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px; }
-    @media (max-width:620px) { .steps-grid { grid-template-columns:1fr; } }
-    .step-box { background:#fff; border:1px solid var(--border); border-radius:14px; padding:14px; }
-    .step-num { width:26px; height:26px; border-radius:999px; background:var(--primary); color:#fff; font-size:13px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; margin-bottom:8px; }
-    .step-box strong { display:block; font-size:14px; margin-bottom:3px; }
-    .step-box span { font-size:12px; color:var(--muted); }
-
-    .card { background:var(--card); border-radius:var(--radius); padding:clamp(18px,4vw,24px); box-shadow:var(--shadow); margin-bottom:16px; border:1px solid var(--border); }
-    .info-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-bottom:14px; }
-    .info-tile { background:#f8fafc; border:1px solid var(--border); border-radius:14px; padding:14px; }
-    .info-tile strong { display:block; font-size:12px; color:var(--muted); margin-bottom:4px; }
-    .info-tile div { font-size:14px; font-weight:700; }
-    .contact-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
-    .btn-link { text-decoration:none; padding:11px 16px; border-radius:12px; font-size:14px; font-weight:700; display:inline-flex; align-items:center; gap:6px; }
-    .btn-wa { background:#25d366; color:#fff; }
-    .btn-map { background:#0f172a; color:#fff; }
-    .btn-call { background:var(--primary-light); color:var(--primary); }
-
-    details.faq-item { border:1px solid var(--border); border-radius:14px; padding:12px 16px; margin-bottom:8px; background:#f8fafc; }
-    details.faq-item summary { font-weight:700; font-size:14px; cursor:pointer; }
-    details.faq-item p { margin-top:8px; font-size:13px; color:var(--muted); line-height:1.6; }
-
-    .cta-banner {
-      background:#0f172a; color:#fff; border-radius:20px; padding:22px;
-      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;
-      margin-bottom:16px;
-    }
-
-    /* Existing Order & Chat Styles */
     .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
     @media (max-width:540px) { .grid-2 { grid-template-columns:1fr; gap:0; } }
     .field { margin-bottom:14px; }
@@ -160,15 +138,14 @@
     .toggle-group { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
     .toggle-option { border:2px solid var(--border); border-radius:14px; padding:12px; text-align:center; cursor:pointer; background:#f8fafc; }
     .toggle-option input { display:none; }
-    .toggle-option.active { border-color:var(--primary); background:var(--primary-light); color:var(--primary); }
+    .toggle-option.active { border-color:var(--teal); background:#e6f5f3; color:var(--teal-dark); }
     .upload-box { display:block; border:2px dashed #94a3b8; border-radius:14px; padding:18px; text-align:center; cursor:pointer; background:#f8fafc; }
     .upload-box input { display:none; }
     .file-preview { margin-top:10px; display:none; align-items:center; justify-content:space-between; background:#fff; border:1px solid var(--border); border-radius:10px; padding:10px; }
     .file-preview img { max-height:54px; border-radius:8px; }
     .btn-remove { background:#fee2e2; color:var(--danger); border:none; border-radius:8px; padding:6px 10px; cursor:pointer; font-weight:700; }
-    .btn-primary { width:100%; padding:14px; border:none; border-radius:12px; background:linear-gradient(135deg,var(--primary),var(--primary-2)); color:#fff; font-size:16px; font-weight:700; cursor:pointer; }
-
-    .order-banner { background:linear-gradient(135deg,#0f766e,#0ea5e9); color:#fff; border-radius:14px; padding:16px 18px; margin-bottom:14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
+    .btn-primary { width:100%; padding:14px; border:none; border-radius:12px; background:linear-gradient(135deg,#14b8a6,#0d9488); color:#fff; font-size:16px; font-weight:800; cursor:pointer; }
+    .order-banner { background:linear-gradient(135deg,#0f766e,#0284c7); color:#fff; border-radius:14px; padding:16px 18px; margin-bottom:14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
     .status-badge { background:rgba(255,255,255,0.22); padding:6px 14px; border-radius:99px; font-size:13px; font-weight:700; }
     .price-pill { background:#fef3c7; color:#92400e; border:1px solid #fde68a; padding:12px 16px; border-radius:12px; font-size:15px; font-weight:700; margin-bottom:14px; display:flex; justify-content:space-between; }
     .chat-box { border:1.5px solid var(--border); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; height:340px; background:#f8fafc; }
@@ -176,143 +153,119 @@
     .online-dot { width:9px; height:9px; border-radius:50%; background:var(--success); display:inline-block; margin-left:6px; }
     .chat-messages { flex:1; padding:12px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; }
     .msg { max-width:85%; padding:10px 13px; border-radius:14px; font-size:14px; word-wrap:break-word; }
-    .msg.customer { align-self:flex-start; background:var(--primary); color:#fff; }
+    .msg.customer { align-self:flex-start; background:var(--teal); color:#fff; }
     .msg.admin { align-self:flex-end; background:#fff; border:1px solid var(--border); }
     .msg-meta { font-size:10px; opacity:0.72; margin-top:3px; display:block; }
     .chat-input-area { display:flex; gap:8px; padding:10px; background:#fff; border-top:1px solid var(--border); }
     .chat-input-area input { flex:1; min-width:0; border:1.5px solid var(--border); border-radius:10px; padding:10px 12px; font-size:14px; outline:none; }
-    .btn-send { background:var(--primary); color:#fff; border:none; border-radius:10px; padding:0 18px; font-weight:700; cursor:pointer; }
-
-    .bottom-nav { position:fixed; bottom:0; left:0; right:0; background:rgba(255,255,255,0.95); backdrop-filter:blur(10px); border-top:1px solid var(--border); display:flex; justify-content:space-around; padding:8px 10px calc(8px + env(safe-area-inset-bottom)); z-index:50; box-shadow:0 -6px 20px rgba(15,23,42,0.08); }
-    .nav-btn { background:none; border:none; color:var(--muted); font-size:12px; font-weight:700; display:flex; flex-direction:column; align-items:center; gap:2px; cursor:pointer; }
-    .nav-btn.active { color:var(--primary); }
+    .btn-send { background:var(--teal); color:#fff; border:none; border-radius:10px; padding:0 18px; font-weight:700; cursor:pointer; }
     .alert { padding:12px 14px; border-radius:10px; font-size:13px; margin-bottom:12px; }
     .alert-error { background:#fee2e2; color:#991b1b; }
     .alert-info { background:#e0f2fe; color:#075985; }
   </style>
 </head>
 <body>
-  <div class="bg-crosses"></div>
   <div class="toast-stack" id="toastStack"></div>
 
-  <div class="container">
-    <header class="header">
-      <div class="brand">
-        <div class="brand-icon">✚</div>
-        <div>
-          <h1 id="headerTitle" style="font-size:clamp(18px,4vw,21px); font-weight:900;">בית מרקחת מני</h1>
-          <p id="headerSubtitle" style="font-size:12px; color:var(--muted);">הזמנות, מרשמים וייעוץ רוקחי</p>
+  <!-- LANDING PAGE (Default on every visit) -->
+  <section class="landing-shell" id="landingSection">
+    <nav class="top-nav">
+      <a class="logo-txt" id="lpLogo" href="#top">בית מרקחת מני</a>
+      <div class="nav-links">
+        <a href="#hours-info">שעות פעילות</a>
+        <a href="#contact-info">מיקום וקשר</a>
+        <button id="navTrackBtn">מעקב הזמנה</button>
+        <button class="btn-chip" id="enableNotifBtn">🔔 התראות</button>
+        <button class="nav-cta" id="topOrderBtn">להזמנה עכשיו</button>
+      </div>
+    </nav>
+
+    <div class="hero-grid">
+      <div>
+        <div class="asterisk">✳</div>
+        <h1 class="hero-title" id="lpHeroTitle">בריאות מדויקת.<br>שירות אישי.</h1>
+        <p class="hero-sub" id="lpHeroDesc">
+          רוקחות מוסמכת, העלאת מרשמים מהירה, משלוחים מותאמים לאזור שלך ואיסוף נוח מהחנות — בלי תורים ובלי סיבוכים.
+        </p>
+        <div class="hero-btn-row">
+          <button class="btn-order-now" id="heroOrderBtn">להזמנה עכשיו</button>
+          <button class="btn-ghost" id="heroTrackBtn">מעקב אחרי הזמנה</button>
         </div>
       </div>
-      <button class="btn-chip" id="enableNotifBtn">🔔 הפעל התראות</button>
+
+      <div class="visual-stage" aria-hidden="true">
+        <div class="float-pill pill-top">✚ <span id="lpPill1">ייעוץ רוקחי חי</span></div>
+        <div class="bottle-sec">
+          <div class="cap"></div>
+          <div class="lbl">משלוח<br>לפי אזור</div>
+        </div>
+        <div class="bottle-main">
+          <div class="bottle-cap"></div>
+          <div class="bottle-label">
+            <strong id="lpBottleTitle">מני פארם</strong>
+            <span id="lpBottleSub">מרשמים ואיסוף מהיר</span>
+          </div>
+        </div>
+        <div class="float-pill pill-bottom">🛵 <span id="lpPill2">עדכון מחיר בצ'אט</span></div>
+      </div>
+    </div>
+
+    <div class="status-strip hidden" id="broadcastStrip">
+      <span id="broadcastText"></span>
+    </div>
+    <div class="status-strip closed hidden" id="closedStrip">
+      <span id="closedText"></span>
+    </div>
+
+    <div class="landing-footer-grid" id="hours-info">
+      <div class="info-col">
+        <small>שעות פעילות</small>
+        <div id="lpHoursText">א'–ה': 08:00–20:00<br>ו': 08:00–14:00 • ש': סגור</div>
+      </div>
+      <div class="info-col" id="contact-info">
+        <small>מיקום וכתובת</small>
+        <div id="lpAddressText">רחוב הראשי 1, ישראל</div>
+        <div class="mini-links">
+          <a id="lpMapLink" href="https://maps.google.com" target="_blank">ניווט במפה ←</a>
+        </div>
+      </div>
+      <div class="info-col">
+        <small>יצירת קשר</small>
+        <div id="lpPhoneText">050-0000000</div>
+        <div class="mini-links">
+          <a id="lpCallLink" href="tel:0500000000">חיוג</a>
+          <a id="lpWaLink" href="#" target="_blank">וואטסאפ</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER / CHAT APP SHELL (Opened on button click) -->
+  <section class="app-shell hidden" id="appShell">
+    <header class="app-header">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button class="btn-chip" id="backToLandingBtn">← דף נחיתה</button>
+        <strong>בית מרקחת מני</strong>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-chip" id="switchToOrderBtn">הזמנה חדשה</button>
+        <button class="btn-chip" id="switchToChatBtn">הצ'אט שלי</button>
+        <button class="btn-chip" id="switchToTrackBtn">מעקב</button>
+      </div>
     </header>
 
-    <div class="broadcast-banner hidden" id="broadcastBanner">
-      <small>📢 הודעה מבית מרקחת מני</small>
-      <div id="broadcastText"></div>
-    </div>
-
-    <div class="closed-banner hidden" id="closedBanner">
-      <strong>🌙 בית המרקחת סגור כעת</strong>
-      <span id="closedBannerText"></span>
-    </div>
-
-    <!-- DESIGNED LANDING PAGE -->
-    <section id="landingSection">
-      <div class="hero">
-        <div class="hero-badge"><span class="pulse-dot" id="heroStatusDot"></span><span id="heroBadgeText">שירות רוקחי דיגיטלי • מענה מהיר</span></div>
-        <h2 id="landingTitle">ברוכים הבאים לבית מרקחת מני</h2>
-        <p id="landingDesc">שירות אישי, ייעוץ מקצועי, העלאת מרשמים בקלות ומשלוחים עד הבית או איסוף מהיר מהחנות.</p>
-        <div class="hero-actions">
-          <button class="hero-cta" id="heroOrderBtn">✚ הזמן תרופות / העלה מרשם</button>
-          <button class="hero-secondary" id="heroTrackBtn">🔎 מעקב אחרי הזמנה</button>
-        </div>
-      </div>
-
-      <div class="trust-strip">
-        <div class="trust-item"><div class="trust-icon">💊</div><div><strong>רוקחות מוסמכת</strong><span>בדיקת מרשמים והתאמה</span></div></div>
-        <div class="trust-item"><div class="trust-icon">💬</div><div><strong>צ'אט ישיר</strong><span>עדכון מחיר משלוח בזמן אמת</span></div></div>
-        <div class="trust-item"><div class="trust-icon">🛵</div><div><strong>גמישות מלאה</strong><span>משלוח מותאם או איסוף</span></div></div>
-      </div>
-
-      <div class="section-heading">✨ מה אנחנו מציעים לך</div>
-      <div class="services-grid">
-        <div class="service-card">
-          <span class="service-emoji">📄</span>
-          <h3 id="srv1Title">העלאת מרשמים דיגיטלית</h3>
-          <p id="srv1Desc">צלם או צרף קובץ PDF של המרשם ישירות מהנייד ללא עמידה בתור.</p>
-        </div>
-        <div class="service-card">
-          <span class="service-emoji">🛵</span>
-          <h3 id="srv2Title">משלוחים לפי אזור</h3>
-          <p id="srv2Desc">הזן כתובת מדויקת וקבל עדכון מחיר משלוח שקוף בצ'אט לפני האישור.</p>
-        </div>
-        <div class="service-card">
-          <span class="service-emoji">🏪</span>
-          <h3 id="srv3Title">איסוף מהיר מהחנות</h3>
-          <p id="srv3Desc">נכין את ההזמנה מראש ונשלח לך התראה ברגע שהיא מוכנה לאיסוף.</p>
-        </div>
-        <div class="service-card">
-          <span class="service-emoji">🩺</span>
-          <h3 id="srv4Title">ליווי וייעוץ אישי</h3>
-          <p id="srv4Desc">שאלות על מינונים, חלופות או מלאי? הצוות שלנו זמין בצ'אט ובוואטסאפ.</p>
-        </div>
-      </div>
-
-      <div class="steps-card">
-        <div class="section-heading" style="margin:0;">⚡ איך מזמינים ב-3 צעדים</div>
-        <div class="steps-grid">
-          <div class="step-box"><span class="step-num">1</span><strong>ממלאים פרטים ומרשם</strong><span>בוחרים משלוח או איסוף ומצרפים קובץ.</span></div>
-          <div class="step-box"><span class="step-num">2</span><strong>מקבלים עדכון בצ'אט</strong><span>הרוקח בודק ומעדכן עלות משלוח וזמינות.</span></div>
-          <div class="step-box"><span class="step-num">3</span><strong>מקבלים את ההזמנה</strong><span>במשלוח עד הדלת או באיסוף מהיר.</span></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3 style="font-size:17px; font-weight:800; margin-bottom:12px;">📍 מיקום, שעות ויצירת קשר</h3>
-        <div class="info-cards">
-          <div class="info-tile"><strong>כתובת</strong><div id="landingAddress">רחוב הראשי 1, ישראל</div></div>
-          <div class="info-tile"><strong>טלפון</strong><div id="landingPhone">050-0000000</div></div>
-          <div class="info-tile"><strong>שעות מענה</strong><div id="landingHoursSummary">א'–ה' 08:00–20:00</div></div>
-          <div class="info-tile"><strong>אימייל</strong><div id="landingEmail">info@meni-pharmacy.co.il</div></div>
-        </div>
-        <p id="landingAbout" style="font-size:14px; color:#334155; line-height:1.7;"></p>
-        <div class="contact-actions">
-          <a id="callLink" href="tel:0500000000" class="btn-link btn-call">📞 חייג לחנות</a>
-          <a id="waLink" href="#" target="_blank" class="btn-link btn-wa">💬 וואטסאפ</a>
-          <a id="mapLink" href="https://maps.google.com" target="_blank" class="btn-link btn-map">🗺️ ניווט למיקום</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3 style="font-size:16px; font-weight:800; margin-bottom:10px;">שאלות נפוצות</h3>
-        <details class="faq-item"><summary>איך אדע כמה עולה המשלוח לאזור שלי?</summary><p>לאחר שליחת ההזמנה עם הכתובת, הרוקח יעדכן אותך בצ'אט החי (או בוואטסאפ) בעלות המשלוח המדויקת.</p></details>
-        <details class="faq-item"><summary>אפשר להזמין גם מחוץ לשעות הפעילות?</summary><p>כן! ההזמנה נשמרת במערכת ותטופל בעדיפות עם פתיחת בית המרקחת.</p></details>
-      </div>
-
-      <div class="cta-banner">
-        <div>
-          <div style="font-size:18px; font-weight:800;">מוכנים להזמין?</div>
-          <div style="font-size:13px; color:#cbd5e1;">המעבר לטופס ההזמנה לוקח שניות בודדות.</div>
-        </div>
-        <button class="hero-cta" id="bottomCtaOrderBtn">מעבר להזמנת תרופות ←</button>
-      </div>
-    </section>
-
-    <!-- TRACK VIEW -->
-    <section class="card hidden" id="trackSection">
-      <h2 style="font-size:19px; font-weight:700; margin-bottom:6px;">מעקב הזמנה</h2>
+    <div class="card hidden" id="trackSection">
+      <h2 style="font-size:19px; font-weight:800; margin-bottom:6px;">מעקב הזמנה</h2>
       <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">הזן מספר הזמנה (לדוגמה: MN-4821)</p>
       <div id="trackAlert"></div>
       <div style="display:flex; gap:8px;">
         <input type="text" id="trackInput" class="input" placeholder="MN-XXXX" />
         <button class="btn-primary" style="width:auto; padding:0 22px;" id="findOrderBtn">חפש</button>
       </div>
-    </section>
+    </div>
 
-    <!-- ORDER FORM VIEW -->
-    <section class="card hidden" id="orderFormSection">
-      <h2 style="font-size:19px; font-weight:700; margin-bottom:6px;">הזמנה חדשה</h2>
+    <div class="card" id="orderFormSection">
+      <h2 style="font-size:19px; font-weight:800; margin-bottom:6px;">הזמנה חדשה</h2>
       <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">מלא פרטים, בחר משלוח או איסוף, וצרף מרשם.</p>
       <form id="orderForm">
         <div class="grid-2">
@@ -349,10 +302,9 @@
         <div class="field"><label>פירוט תרופות / הערות</label><textarea id="notes" class="textarea"></textarea></div>
         <button type="submit" class="btn-primary" id="submitBtn">שלח הזמנה</button>
       </form>
-    </section>
+    </div>
 
-    <!-- STATUS & CHAT VIEW -->
-    <section class="card hidden" id="orderStatusSection">
+    <div class="card hidden" id="orderStatusSection">
       <div class="order-banner">
         <div>
           <div style="font-size:12px; opacity:0.85;">מספר הזמנה</div>
@@ -373,15 +325,8 @@
           <button type="submit" class="btn-send">שלח</button>
         </form>
       </div>
-    </section>
-  </div>
-
-  <nav class="bottom-nav">
-    <button class="nav-btn active" id="navHome"><span>🏠</span><span>בית</span></button>
-    <button class="nav-btn" id="navOrder"><span>📝</span><span>הזמנה</span></button>
-    <button class="nav-btn" id="navChat"><span>💬</span><span>הצ'אט שלי</span></button>
-    <button class="nav-btn" id="navTrack"><span>🔎</span><span>מעקב</span></button>
-  </nav>
+    </div>
+  </section>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -398,9 +343,11 @@
     };
     const db = getFirestore(initializeApp(firebaseConfig));
 
-    const manifest = { name:"בית מרקחת מני", short_name:"מרקחת מני", start_url:".", display:"standalone", background_color:"#f4f7f9", theme_color:"#0f766e", icons:[{ src:"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white'>✚</text></svg>", sizes:"192x192", type:"image/svg+xml" }] };
+    // PWA Manifest
+    const manifest = { name:"בית מרקחת מני", short_name:"מרקחת מני", start_url:".", display:"standalone", background_color:"#e6fffb", theme_color:"#0d9488", icons:[{ src:"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230d9488'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white'>✚</text></svg>", sizes:"192x192", type:"image/svg+xml" }] };
     const mLink = document.createElement('link'); mLink.rel = 'manifest'; mLink.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type:'application/json' })); document.head.appendChild(mLink);
 
+    // Chime & Alerts
     let audioCtx = null;
     function unlockAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {}); }
     document.addEventListener('pointerdown', unlockAudio, { once:true });
@@ -415,21 +362,42 @@
         });
       } catch (e) {}
     }
-    function showToast(title, body, isBroadcast = false) {
-      const div = document.createElement('div'); div.className = `toast ${isBroadcast ? 'broadcast' : ''}`;
+    function triggerAlert(title, body, isBroadcast = false) {
+      playChime();
+      const div = document.createElement('div'); div.className = `toast ${isBroadcast?'broadcast':''}`;
       div.innerHTML = `<div><strong>${escapeHtml(title)}</strong><span>${escapeHtml(body)}</span></div><button>&times;</button>`;
       div.querySelector('button').onclick = () => div.remove();
       document.getElementById('toastStack').appendChild(div); setTimeout(() => div.remove(), 6500);
-    }
-    function triggerAlert(title, body, isBroadcast = false) {
-      playChime(); showToast(title, body, isBroadcast);
       if ('Notification' in window && Notification.permission === 'granted') { try { new Notification(title, { body }); } catch (e) {} }
     }
     const notifBtn = document.getElementById('enableNotifBtn');
-    function updateNotifBtn() { if ('Notification' in window && Notification.permission === 'granted') { notifBtn.textContent = '🔔 התראות פעילות'; notifBtn.classList.add('enabled'); } }
+    function updateNotifBtn() { if ('Notification' in window && Notification.permission === 'granted') { notifBtn.textContent = '🔔 פעיל'; notifBtn.classList.add('enabled'); } }
     updateNotifBtn();
     notifBtn.onclick = async () => { unlockAudio(); if ('Notification' in window) await Notification.requestPermission(); updateNotifBtn(); triggerAlert('בית מרקחת מני', 'התראות וצליל הופעלו!'); };
 
+    // Navigation: Always open Landing first on each load
+    function openApp(tab) {
+      document.getElementById('landingSection').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      document.getElementById('orderFormSection').classList.toggle('hidden', tab !== 'order');
+      document.getElementById('orderStatusSection').classList.toggle('hidden', tab !== 'chat');
+      document.getElementById('trackSection').classList.toggle('hidden', tab !== 'track');
+      window.scrollTo({ top:0, behavior:'smooth' });
+    }
+    function backToLanding() {
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('landingSection').classList.remove('hidden');
+    }
+    document.getElementById('topOrderBtn').onclick = () => openApp('order');
+    document.getElementById('heroOrderBtn').onclick = () => openApp('order');
+    document.getElementById('navTrackBtn').onclick = () => openApp('track');
+    document.getElementById('heroTrackBtn').onclick = () => openApp('track');
+    document.getElementById('backToLandingBtn').onclick = backToLanding;
+    document.getElementById('switchToOrderBtn').onclick = () => openApp('order');
+    document.getElementById('switchToTrackBtn').onclick = () => openApp('track');
+    document.getElementById('switchToChatBtn').onclick = () => { const s = localStorage.getItem('meni_last_order_id'); if (s) openOrderView(s); else openApp('track'); };
+
+    // Settings Sync
     const dayKeys = ['sun','mon','tue','wed','thu','fri','sat'];
     const dayNames = { sun:'ראשון', mon:'שני', tue:'שלישי', wed:'רביעי', thu:'חמישי', fri:'שישי', sat:'שבת' };
     let isCurrentlyClosed = false;
@@ -437,74 +405,49 @@
     onSnapshot(doc(db, 'settings', 'general'), (snap) => {
       if (!snap.exists()) return;
       const d = snap.data(), lp = d.landing || {};
-      document.getElementById('headerTitle').textContent = lp.storeName || 'בית מרקחת מני';
-      document.getElementById('headerSubtitle').textContent = lp.subtitle || 'הזמנות, מרשמים וייעוץ רוקחי';
-      document.getElementById('landingTitle').textContent = lp.heroTitle || 'ברוכים הבאים לבית מרקחת מני';
-      document.getElementById('landingDesc').textContent = lp.heroDesc || 'שירות אישי, ייעוץ מקצועי, העלאת מרשמים בקלות ומשלוחים עד הבית או איסוף מהחנות.';
-      if (lp.badgeText) document.getElementById('heroBadgeText').textContent = lp.badgeText;
-      if (lp.hoursSummary) document.getElementById('landingHoursSummary').textContent = lp.hoursSummary;
-      if (lp.srv1Title) document.getElementById('srv1Title').textContent = lp.srv1Title;
-      if (lp.srv1Desc) document.getElementById('srv1Desc').textContent = lp.srv1Desc;
-      if (lp.srv2Title) document.getElementById('srv2Title').textContent = lp.srv2Title;
-      if (lp.srv2Desc) document.getElementById('srv2Desc').textContent = lp.srv2Desc;
-      if (lp.srv3Title) document.getElementById('srv3Title').textContent = lp.srv3Title;
-      if (lp.srv3Desc) document.getElementById('srv3Desc').textContent = lp.srv3Desc;
-      if (lp.srv4Title) document.getElementById('srv4Title').textContent = lp.srv4Title;
-      if (lp.srv4Desc) document.getElementById('srv4Desc').textContent = lp.srv4Desc;
+      if (lp.storeName) document.getElementById('lpLogo').textContent = lp.storeName;
+      if (lp.heroTitle) document.getElementById('lpHeroTitle').innerHTML = escapeHtml(lp.heroTitle).replace(/\n/g,'<br>');
+      if (lp.heroDesc) document.getElementById('lpHeroDesc').textContent = lp.heroDesc;
+      if (lp.hoursSummary) document.getElementById('lpHoursText').textContent = lp.hoursSummary;
+      if (lp.address) document.getElementById('lpAddressText').textContent = lp.address;
+      if (lp.phone) document.getElementById('lpPhoneText').textContent = lp.phone;
+      if (lp.srv1Title) document.getElementById('lpPill1').textContent = lp.srv1Title;
+      if (lp.srv2Title) document.getElementById('lpPill2').textContent = lp.srv2Title;
+      if (lp.storeName) document.getElementById('lpBottleTitle').textContent = lp.storeName;
+      if (lp.subtitle) document.getElementById('lpBottleSub').textContent = lp.subtitle;
 
-      document.getElementById('landingAddress').textContent = lp.address || 'רחוב הראשי 1';
-      document.getElementById('landingPhone').textContent = lp.phone || '050-0000000';
-      document.getElementById('landingEmail').textContent = lp.email || 'info@meni-pharmacy.co.il';
-      document.getElementById('landingAbout').textContent = lp.about || '';
+      const raw = (lp.phone || '0500000000').replace(/\D/g,'');
+      document.getElementById('lpCallLink').href = `tel:${raw}`;
+      document.getElementById('lpWaLink').href = `https://wa.me/${raw.startsWith('0')?'972'+raw.slice(1):raw}`;
+      document.getElementById('lpMapLink').href = lp.mapUrl || `https://maps.google.com/?q=${encodeURIComponent(lp.address||'בית מרקחת מני')}`;
 
-      const rawPhone = (lp.phone || '0500000000').replace(/\D/g, '');
-      document.getElementById('callLink').href = `tel:${rawPhone}`;
-      const waDigits = rawPhone.startsWith('0') ? '972' + rawPhone.slice(1) : rawPhone;
-      document.getElementById('waLink').href = `https://wa.me/${waDigits}`;
-      document.getElementById('mapLink').href = lp.mapUrl || `https://maps.google.com/?q=${encodeURIComponent(lp.address || 'בית מרקחת מני')}`;
-
-      const banner = document.getElementById('closedBanner'), txt = document.getElementById('closedBannerText'), dot = document.getElementById('heroStatusDot');
-      if (!d.hours) { banner.classList.add('hidden'); return; }
+      const closedEl = document.getElementById('closedStrip');
+      if (!d.hours) { closedEl.classList.add('hidden'); return; }
       const now = new Date(), k = dayKeys[now.getDay()], conf = d.hours[k];
-      if (!conf || conf.closed) { isCurrentlyClosed = true; txt.textContent = `היום (יום ${dayNames[k]}) סגור. ההזמנה תיבדק מחר.`; banner.classList.remove('hidden'); dot.style.background = '#f87171'; return; }
-      const cur = now.getHours() * 60 + now.getMinutes();
-      const [oh, om] = (conf.open || '08:00').split(':').map(Number), [ch, cm] = (conf.close || '20:00').split(':').map(Number);
-      isCurrentlyClosed = cur < oh * 60 + om || cur >= ch * 60 + cm;
-      banner.classList.toggle('hidden', !isCurrentlyClosed);
-      dot.style.background = isCurrentlyClosed ? '#f87171' : '#4ade80';
-      if (isCurrentlyClosed) txt.textContent = `שעות פעילות היום: ${conf.open}–${conf.close}. ההזמנה תיבדק עם הפתיחה.`;
+      if (!conf || conf.closed) { isCurrentlyClosed = true; closedEl.textContent = `סגור היום (יום ${dayNames[k]}) — ניתן לשלוח הזמנה והיא תיבדק מחר.`; closedEl.classList.remove('hidden'); return; }
+      const cur = now.getHours()*60 + now.getMinutes();
+      const [oh,om] = (conf.open||'08:00').split(':').map(Number), [ch,cm] = (conf.close||'20:00').split(':').map(Number);
+      isCurrentlyClosed = cur < oh*60+om || cur >= ch*60+cm;
+      closedEl.classList.toggle('hidden', !isCurrentlyClosed);
+      if (isCurrentlyClosed) closedEl.textContent = `שעות פעילות היום: ${conf.open}–${conf.close}. ההזמנה תיבדק עם הפתיחה.`;
     });
 
+    // Broadcast Push
     const lastBroadcast = localStorage.getItem('meni_last_broadcast_id') || ''; let firstBroadcast = true;
     onSnapshot(query(collection(db, 'broadcasts'), orderBy('createdAt', 'desc'), limit(1)), (snap) => {
       if (snap.empty) return;
       const s = snap.docs[0], data = s.data();
-      document.getElementById('broadcastText').textContent = data.text || '';
-      document.getElementById('broadcastBanner').classList.remove('hidden');
-      if (!firstBroadcast && s.id !== lastBroadcast) triggerAlert('📢 הודעה מבית מרקחת מני', data.text || '', true);
+      const strip = document.getElementById('broadcastStrip');
+      strip.className = 'status-strip broadcast';
+      strip.textContent = `📢 ${data.text || ''}`;
+      if (!firstBroadcast && s.id !== lastBroadcast) triggerAlert('📢 בית מרקחת מני', data.text || '', true);
       firstBroadcast = false; localStorage.setItem('meni_last_broadcast_id', s.id);
     });
 
-    function showView(v) {
-      document.getElementById('landingSection').classList.toggle('hidden', v !== 'home');
-      document.getElementById('orderFormSection').classList.toggle('hidden', v !== 'order');
-      document.getElementById('orderStatusSection').classList.toggle('hidden', v !== 'chat');
-      document.getElementById('trackSection').classList.toggle('hidden', v !== 'track');
-      document.getElementById('navHome').classList.toggle('active', v === 'home');
-      document.getElementById('navOrder').classList.toggle('active', v === 'order');
-      document.getElementById('navChat').classList.toggle('active', v === 'chat');
-      document.getElementById('navTrack').classList.toggle('active', v === 'track');
-      window.scrollTo({ top:0, behavior:'smooth' });
-    }
-    document.getElementById('heroOrderBtn').onclick = () => showView('order');
-    document.getElementById('bottomCtaOrderBtn').onclick = () => showView('order');
-    document.getElementById('heroTrackBtn').onclick = () => showView('track');
-    document.getElementById('navHome').onclick = () => showView('home');
-    document.getElementById('navOrder').onclick = () => showView('order');
-    document.getElementById('navTrack').onclick = () => showView('track');
-    document.getElementById('navChat').onclick = () => { const s = localStorage.getItem('meni_last_order_id'); if (s) openOrderView(s); else showView('track'); };
+    // Order Form & Chat
+    let selectedFileData = null, activeOrderId = null, unsubOrder = null, unsubMessages = null;
+    const statusLabels = { new:"חדשה", preparing:"בהכנה", waiting_price:"ממתין לאישור מחיר", ready:"מוכנה / במשלוח", done:"הושלמה", cancelled:"בוטלה" };
 
-    let selectedFileData = null;
     document.querySelectorAll('input[name="deliveryType"]').forEach(r => r.addEventListener('change', (e) => {
       const isDel = e.target.value === 'delivery';
       document.getElementById('optDelivery').classList.toggle('active', isDel); document.getElementById('optPickup').classList.toggle('active', !isDel);
@@ -524,22 +467,19 @@
     });
     document.getElementById('removeFileBtn').onclick = () => { selectedFileData = null; document.getElementById('prescriptionFile').value = ''; document.getElementById('filePreview').style.display = 'none'; };
 
-    let activeOrderId = null, unsubOrder = null, unsubMessages = null;
-    const statusLabels = { new:"חדשה", preparing:"בהכנה", waiting_price:"ממתין לאישור מחיר", ready:"מוכנה / במשלוח", done:"הושלמה", cancelled:"בוטלה" };
-
     document.getElementById('orderForm').onsubmit = async (e) => {
       e.preventDefault(); unlockAudio();
       const firstName = document.getElementById('firstName').value.trim(), lastName = document.getElementById('lastName').value.trim();
       const phone = document.getElementById('phone').value.trim(), deliveryType = document.querySelector('input[name="deliveryType"]:checked').value;
       const address = deliveryType === 'delivery' ? document.getElementById('address').value.trim() : '';
-      const notes = document.getElementById('notes').value.trim(), orderCode = 'MN-' + Math.floor(1000 + Math.random() * 9000);
+      const notes = document.getElementById('notes').value.trim(), orderCode = 'MN-' + Math.floor(1000 + Math.random()*9000);
       const ref = await addDoc(collection(db, 'orders'), { orderCode, firstName, lastName, fullName:`${firstName} ${lastName}`, phone, deliveryType, address, notes, prescription:selectedFileData||null, status:'new', deliveryPrice:'', createdAt:serverTimestamp(), updatedAt:serverTimestamp() });
       await addDoc(collection(db, 'orders', ref.id, 'messages'), { sender:'admin', senderName:'בית מרקחת מני', text:`שלום ${firstName}, קיבלנו את ההזמנה (${orderCode}).${isCurrentlyClosed?' החנות סגורה כעת והטיפול יתחיל מחר.':''}`, createdAt:serverTimestamp() });
       localStorage.setItem('meni_last_order_id', ref.id); openOrderView(ref.id);
     };
 
     function openOrderView(orderId) {
-      activeOrderId = orderId; showView('chat');
+      activeOrderId = orderId; openApp('chat');
       if (unsubOrder) unsubOrder(); if (unsubMessages) unsubMessages();
       let firstO = true, lastSt = null;
       unsubOrder = onSnapshot(doc(db, 'orders', orderId), (snap) => {
@@ -549,14 +489,14 @@
         if (!firstO && lastSt && lastSt !== d.status) triggerAlert('עדכון הזמנה', `הסטטוס עודכן ל: ${st}`);
         firstO = false; lastSt = d.status;
         const pb = document.getElementById('deliveryPriceBox');
-        if (d.deliveryType === 'delivery' && d.deliveryPrice) { pb.classList.remove('hidden'); document.getElementById('displayDeliveryPrice').textContent = d.deliveryPrice + ' ₪'; } else pb.classList.add('hidden');
+        if (d.deliveryType==='delivery' && d.deliveryPrice) { pb.classList.remove('hidden'); document.getElementById('displayDeliveryPrice').textContent = d.deliveryPrice+' ₪'; } else pb.classList.add('hidden');
         document.getElementById('orderSummaryText').textContent = `${d.fullName} | ${d.phone} | ${d.deliveryType==='delivery'?'משלוח: '+d.address:'איסוף מהחנות'}`;
       });
       const seen = new Set(); let firstM = true;
       unsubMessages = onSnapshot(query(collection(db, 'orders', orderId, 'messages'), orderBy('createdAt', 'asc')), (snap) => {
         const box = document.getElementById('chatMessages'); box.innerHTML = '';
         snap.forEach(d => {
-          const m = d.data(); if (!firstM && !seen.has(d.id) && m.sender === 'admin') triggerAlert(m.senderName||'בית מרקחת מני', m.text);
+          const m = d.data(); if (!firstM && !seen.has(d.id) && m.sender==='admin') triggerAlert(m.senderName||'בית מרקחת מני', m.text);
           seen.add(d.id); const div = document.createElement('div'); div.className = `msg ${m.sender}`;
           const t = m.createdAt ? new Date(m.createdAt.toMillis()).toLocaleTimeString('he-IL', { hour:'2-digit', minute:'2-digit' }) : '';
           div.innerHTML = `${escapeHtml(m.text)}<span class="msg-meta">${escapeHtml(m.sender==='admin'?(m.senderName||'בית מרקחת מני'):'אתה')} • ${t}</span>`;
