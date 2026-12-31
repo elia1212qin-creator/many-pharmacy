@@ -26,10 +26,21 @@
     }
     .hidden { display:none !important; }
 
+    /* Language Switcher */
+    .lang-switch {
+      display:inline-flex; align-items:center; gap:4px;
+      background:#f1f5f9; border:1px solid var(--border); border-radius:999px; padding:3px;
+    }
+    .lang-btn {
+      border:none; background:transparent; color:#334155; font-size:12px; font-weight:800;
+      padding:5px 10px; border-radius:999px; cursor:pointer; transition:0.15s;
+    }
+    .lang-btn.active { background:var(--teal); color:#fff; }
+
     /* Toasts */
     .toast-stack { position:fixed; top:14px; left:14px; right:14px; z-index:9999; display:flex; flex-direction:column; gap:8px; max-width:440px; margin:0 auto; pointer-events:none; }
-    .toast { pointer-events:auto; background:#0f172a; color:#fff; border-right:4px solid #2dd4bf; border-radius:14px; padding:12px 16px; box-shadow:0 16px 36px rgba(15,23,42,0.28); display:flex; justify-content:space-between; gap:10px; }
-    .toast.broadcast { border-right-color:#fbbf24; }
+    .toast { pointer-events:auto; background:#0f172a; color:#fff; border-inline-start:4px solid #2dd4bf; border-radius:14px; padding:12px 16px; box-shadow:0 16px 36px rgba(15,23,42,0.28); display:flex; justify-content:space-between; gap:10px; }
+    .toast.broadcast { border-inline-start-color:#fbbf24; }
     .toast button { background:none; border:none; color:#94a3b8; font-size:18px; cursor:pointer; }
 
     /* LANDING SHELL */
@@ -41,10 +52,10 @@
       padding: clamp(20px, 4vw, 48px);
     }
     .top-nav {
-      display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+      display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
       margin-bottom: clamp(24px, 4vw, 46px);
     }
-    .logo-wrap { display:flex; align-items:center; gap:10px; }
+    .logo-wrap { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
     .logo-txt { font-size:22px; font-weight:900; letter-spacing:-0.4px; color:var(--ink); text-decoration:none; }
     .live-pill {
       display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px;
@@ -53,7 +64,7 @@
     .live-pill.closed { background:#fee2e2; color:#991b1b; }
     .live-dot { width:7px; height:7px; border-radius:50%; background:currentColor; }
 
-    .nav-links { display:flex; align-items:center; gap:20px; flex-wrap:wrap; font-size:14px; font-weight:600; color:#334155; }
+    .nav-links { display:flex; align-items:center; gap:16px; flex-wrap:wrap; font-size:14px; font-weight:600; color:#334155; }
     .nav-links a, .nav-links button { background:none; border:none; color:inherit; font:inherit; cursor:pointer; text-decoration:none; }
     .nav-links a:hover, .nav-links button:hover { color:var(--teal); }
     .nav-cta { font-weight:800 !important; color:var(--ink) !important; border-bottom:2px solid var(--teal) !important; padding-bottom:2px; }
@@ -62,7 +73,7 @@
     @media (max-width:860px) { .hero-grid { grid-template-columns:1fr; gap:34px; } }
 
     .asterisk { display:inline-block; font-size:34px; font-weight:900; color:var(--ink); line-height:1; margin-bottom:10px; }
-    .hero-title { font-size: clamp(38px, 6vw, 64px); font-weight:900; line-height:1.02; letter-spacing:-1.4px; color:var(--ink); margin-bottom:16px; }
+    .hero-title { font-size: clamp(36px, 5.8vw, 62px); font-weight:900; line-height:1.04; letter-spacing:-1.2px; color:var(--ink); margin-bottom:16px; }
     .hero-sub { font-size:16px; color:var(--muted); line-height:1.72; max-width:480px; margin-bottom:24px; }
     .hero-btn-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
     .btn-order-now {
@@ -76,10 +87,7 @@
       padding:13px 20px; border-radius:999px; font-size:14px; font-weight:700; cursor:pointer;
     }
 
-    /* Quick Contact Dock */
-    .quick-dock {
-      margin-top:22px; display:flex; flex-wrap:wrap; gap:10px;
-    }
+    .quick-dock { margin-top:22px; display:flex; flex-wrap:wrap; gap:10px; }
     .dock-btn {
       text-decoration:none; padding:10px 16px; border-radius:14px; font-size:13px; font-weight:800;
       display:inline-flex; align-items:center; gap:7px; border:1px solid var(--border); background:#fff; color:var(--ink);
@@ -113,34 +121,23 @@
       font-size:12px; font-weight:800; color:var(--ink); display:flex; align-items:center; gap:7px;
       animation:floatY 4.5s ease-in-out infinite;
     }
-    .pill-top { top:16px; right:8%; }
-    .pill-bottom { bottom:20px; left:6%; animation-delay:1.6s; }
+    .pill-top { top:16px; inset-inline-end:8%; }
+    .pill-bottom { bottom:20px; inset-inline-start:6%; animation-delay:1.6s; }
     @keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
 
-    /* Status Strips */
-    .status-strip {
-      margin-top:24px; padding:13px 18px; border-radius:16px; font-size:13px; font-weight:700;
-      background:#f0fdfa; border:1px solid #99f6e4; color:#0f766e;
-    }
+    .status-strip { margin-top:24px; padding:13px 18px; border-radius:16px; font-size:13px; font-weight:700; background:#f0fdfa; border:1px solid #99f6e4; color:#0f766e; }
     .status-strip.closed { background:#fffbeb; border-color:#fcd34d; color:#92400e; }
     .status-strip.broadcast { background:#0f172a; border-color:#fbbf24; color:#fff; }
 
-    /* Highlights / Care Strip */
-    .care-grid {
-      margin-top:34px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px;
-    }
+    .care-grid { margin-top:34px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
     @media (max-width:920px) { .care-grid { grid-template-columns:repeat(2,1fr); } }
     @media (max-width:520px) { .care-grid { grid-template-columns:1fr; } }
-    .care-card {
-      background:rgba(255,255,255,0.82); border:1px solid #e2f1ee; border-radius:22px;
-      padding:18px; transition:transform 0.18s ease, border-color 0.18s ease;
-    }
+    .care-card { background:rgba(255,255,255,0.82); border:1px solid #e2f1ee; border-radius:22px; padding:18px; transition:transform 0.18s ease, border-color 0.18s ease; }
     .care-card:hover { transform:translateY(-3px); border-color:#5eead4; }
     .care-ico { font-size:24px; margin-bottom:8px; display:block; }
     .care-card h3 { font-size:15px; font-weight:800; margin-bottom:4px; }
     .care-card p { font-size:13px; color:var(--muted); line-height:1.55; }
 
-    /* Directions + Hours + Contact */
     .section-block { margin-top:42px; }
     .section-head { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
     .section-head h2 { font-size:24px; font-weight:900; letter-spacing:-0.4px; }
@@ -148,17 +145,12 @@
 
     .directions-grid { display:grid; grid-template-columns:1.2fr 0.8fr; gap:18px; }
     @media (max-width:820px) { .directions-grid { grid-template-columns:1fr; } }
-    .panel {
-      background:rgba(255,255,255,0.85); border:1px solid #e2f1ee; border-radius:24px; padding:22px;
-    }
+    .panel { background:rgba(255,255,255,0.85); border:1px solid #e2f1ee; border-radius:24px; padding:22px; }
     .panel small { display:block; font-size:11px; font-weight:800; color:var(--teal-dark); margin-bottom:6px; }
     .panel h3 { font-size:18px; font-weight:800; margin-bottom:10px; }
     .panel p { font-size:14px; color:#334155; line-height:1.7; }
     .nav-btns { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
-    .nav-pill {
-      text-decoration:none; padding:10px 15px; border-radius:12px; font-size:13px; font-weight:800;
-      background:#0f172a; color:#fff; display:inline-flex; align-items:center; gap:6px;
-    }
+    .nav-pill { text-decoration:none; padding:10px 15px; border-radius:12px; font-size:13px; font-weight:800; background:#0f172a; color:#fff; display:inline-flex; align-items:center; gap:6px; }
     .nav-pill.waze { background:#0284c7; }
     .nav-pill.copy { background:#e6f5f3; color:var(--teal-dark); border:1px solid #99f6e4; cursor:pointer; }
 
@@ -166,32 +158,21 @@
     .hours-list li { display:flex; justify-content:space-between; padding-bottom:6px; border-bottom:1px dashed #e2e8f0; }
     .hours-list li.today { font-weight:900; color:var(--teal-dark); }
 
-    /* FAQ */
     .faq-list { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
     @media (max-width:760px) { .faq-list { grid-template-columns:1fr; } }
-    details.faq {
-      background:rgba(255,255,255,0.86); border:1px solid #e2f1ee; border-radius:18px; padding:14px 18px;
-    }
+    details.faq { background:rgba(255,255,255,0.86); border:1px solid #e2f1ee; border-radius:18px; padding:14px 18px; }
     details.faq summary { font-weight:800; font-size:14px; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; }
     details.faq summary::after { content:"+"; font-size:18px; color:var(--teal); }
     details.faq[open] summary::after { content:"−"; }
     details.faq p { margin-top:10px; font-size:13px; color:var(--muted); line-height:1.65; }
 
-    /* Bottom Landing CTA */
-    .bottom-cta {
-      margin-top:40px; background:linear-gradient(135deg,#0f172a,#0f766e); color:#fff;
-      border-radius:26px; padding:26px 28px; display:flex; flex-wrap:wrap;
-      justify-content:space-between; align-items:center; gap:16px;
-    }
+    .bottom-cta { margin-top:40px; background:linear-gradient(135deg,#0f172a,#0f766e); color:#fff; border-radius:26px; padding:26px 28px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
     .bottom-cta h3 { font-size:22px; font-weight:900; margin-bottom:4px; }
     .bottom-cta p { font-size:14px; color:#cbd5e1; }
 
-    /* APP SHELL (After clicking "להזמנה עכשיו") */
+    /* APP SHELL */
     .app-shell { max-width:740px; margin:0 auto; padding-bottom:84px; }
-    .app-header {
-      background:rgba(255,255,255,0.92); backdrop-filter:blur(12px); border:1px solid var(--border);
-      border-radius:20px; padding:14px 18px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;
-    }
+    .app-header { background:rgba(255,255,255,0.92); backdrop-filter:blur(12px); border:1px solid var(--border); border-radius:20px; padding:14px 18px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; }
     .card { background:#fff; border:1px solid var(--border); border-radius:20px; padding:clamp(18px,4vw,24px); box-shadow:0 14px 36px -18px rgba(15,23,42,0.14); margin-bottom:14px; }
     .btn-chip { background:#e6f5f3; color:var(--teal-dark); border:1px solid #99f6e4; padding:7px 12px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer; }
     .btn-chip.enabled { background:#dcfce7; color:#166534; border-color:#86efac; }
@@ -216,7 +197,7 @@
     .price-pill { background:#fef3c7; color:#92400e; border:1px solid #fde68a; padding:12px 16px; border-radius:12px; font-size:15px; font-weight:700; margin-bottom:14px; display:flex; justify-content:space-between; }
     .chat-box { border:1.5px solid var(--border); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; height:340px; background:#f8fafc; }
     .chat-header { background:#fff; padding:11px 14px; border-bottom:1px solid var(--border); font-weight:700; font-size:14px; }
-    .online-dot { width:9px; height:9px; border-radius:50%; background:var(--success); display:inline-block; margin-left:6px; }
+    .online-dot { width:9px; height:9px; border-radius:50%; background:var(--success); display:inline-block; margin-inline-end:6px; }
     .chat-messages { flex:1; padding:12px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; }
     .msg { max-width:85%; padding:10px 13px; border-radius:14px; font-size:14px; word-wrap:break-word; }
     .msg.customer { align-self:flex-start; background:var(--teal); color:#fff; }
@@ -241,12 +222,17 @@
         <span class="live-pill" id="liveOpenPill"><span class="live-dot"></span><span id="liveOpenText">פתוח כעת</span></span>
       </div>
       <div class="nav-links">
-        <a href="#care">מה אצלנו</a>
-        <a href="#directions">איך מגיעים</a>
-        <a href="#faq">שאלות ותשובות</a>
-        <button id="navTrackBtn">מעקב הזמנה</button>
-        <button class="btn-chip" id="enableNotifBtn">🔔 התראות</button>
-        <button class="nav-cta" id="topOrderBtn">להזמנה עכשיו</button>
+        <a href="#care" data-i18n="navCare">מה אצלנו</a>
+        <a href="#directions" data-i18n="navDirections">איך מגיעים</a>
+        <a href="#faq" data-i18n="navFaq">שאלות ותשובות</a>
+        <button id="navTrackBtn" data-i18n="navTrack">מעקב הזמנה</button>
+        <div class="lang-switch" aria-label="Language selector">
+          <button type="button" class="lang-btn active" data-lang="he">עב</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        </div>
+        <button class="btn-chip" id="enableNotifBtn" data-i18n="notifBtn">🔔 התראות</button>
+        <button class="nav-cta" id="topOrderBtn" data-i18n="orderNow">להזמנה עכשיו</button>
       </div>
     </nav>
 
@@ -258,212 +244,182 @@
           רוקחות מוסמכת, בדיקת מרשמים קפדנית, ייעוץ אישי על תרופות ותוספים, ומשלוחים מותאמים לאזור שלך או איסוף מהיר.
         </p>
         <div class="hero-btn-row">
-          <button class="btn-order-now" id="heroOrderBtn">להזמנה עכשיו</button>
-          <button class="btn-ghost" id="heroTrackBtn">מעקב אחרי הזמנה</button>
+          <button class="btn-order-now" id="heroOrderBtn" data-i18n="orderNow">להזמנה עכשיו</button>
+          <button class="btn-ghost" id="heroTrackBtn" data-i18n="trackOrder">מעקב אחרי הזמנה</button>
         </div>
         <div class="quick-dock">
-          <a class="dock-btn dock-wa" id="dockWaLink" href="#" target="_blank">💬 וואטסאפ לרוקח</a>
-          <a class="dock-btn dock-call" id="dockCallLink" href="tel:0500000000">📞 חייג עכשיו</a>
+          <a class="dock-btn dock-wa" id="dockWaLink" href="#" target="_blank" data-i18n="waPharmacist">💬 וואטסאפ לרוקח</a>
+          <a class="dock-btn dock-call" id="dockCallLink" href="tel:0500000000" data-i18n="callNow">📞 חייג עכשיו</a>
           <a class="dock-btn" id="dockWazeLink" href="#" target="_blank">🧭 Waze</a>
         </div>
       </div>
 
       <div class="visual-stage" aria-hidden="true">
-        <div class="float-pill pill-top">✚ <span id="lpPill1">ייעוץ רוקחי חי</span></div>
+        <div class="float-pill pill-top">✚ <span id="lpPill1" data-i18n="pill1">ייעוץ רוקחי חי</span></div>
         <div class="bottle-sec">
           <div class="cap"></div>
-          <div class="lbl">בדיקת<br>אינטראקציות</div>
+          <div class="lbl" data-i18n="bottleSec">בדיקת<br>אינטראקציות</div>
         </div>
         <div class="bottle-main">
           <div class="bottle-cap"></div>
           <div class="bottle-label">
             <strong id="lpBottleTitle">מני פארם</strong>
-            <span id="lpBottleSub">מרשמים ואיסוף מהיר</span>
+            <span id="lpBottleSub" data-i18n="bottleSub">מרשמים ואיסוף מהיר</span>
           </div>
         </div>
-        <div class="float-pill pill-bottom">🛵 <span id="lpPill2">עדכון מחיר בצ'אט</span></div>
+        <div class="float-pill pill-bottom">🛵 <span id="lpPill2" data-i18n="pill2">עדכון מחיר בצ'אט</span></div>
       </div>
     </div>
 
     <div class="status-strip hidden" id="broadcastStrip"></div>
     <div class="status-strip closed hidden" id="closedStrip"></div>
 
-    <!-- Care Highlights -->
     <div class="section-block" id="care">
       <div class="section-head">
-        <h2>מה אנחנו מביאים לך</h2>
-        <span>מעבר להנפקת מרשמים — ליווי מקצועי שמרגיש בטוח</span>
+        <h2 data-i18n="careTitle">מה אנחנו מביאים לך</h2>
+        <span data-i18n="careSub">מעבר להנפקת מרשמים — ליווי מקצועי שמרגיש בטוח</span>
       </div>
       <div class="care-grid">
-        <div class="care-card">
-          <span class="care-ico">🩺</span>
-          <h3>ייעוץ תרופתי אישי</h3>
-          <p>בדיקת שילובים, מינונים ושעות נטילה מול הרוקח — בלי לנחש.</p>
-        </div>
-        <div class="care-card">
-          <span class="care-ico">🔁</span>
-          <h3>תרופות קבועות בקלות</h3>
-          <p>שומרים על רצף טיפולי ומעדכנים אותך מראש כשההזמנה מוכנה.</p>
-        </div>
-        <div class="care-card">
-          <span class="care-ico">🌿</span>
-          <h3>תוספים ודרמו-קוסמטיקה</h3>
-          <p>התאמה אישית של ויטמינים, פרוביוטיקה ומוצרי עור רגיש.</p>
-        </div>
-        <div class="care-card">
-          <span class="care-ico">💬</span>
-          <h3>שקיפות מלאה במשלוח</h3>
-          <p>קבלת הצעת מחיר למשלוח לאזור שלך לפני האישור — בצ'אט או בוואטסאפ.</p>
-        </div>
+        <div class="care-card"><span class="care-ico">🩺</span><h3 data-i18n="c1t">ייעוץ תרופתי אישי</h3><p data-i18n="c1d">בדיקת שילובים, מינונים ושעות נטילה מול הרוקח — בלי לנחש.</p></div>
+        <div class="care-card"><span class="care-ico">🔁</span><h3 data-i18n="c2t">תרופות קבועות בקלות</h3><p data-i18n="c2d">שומרים על רצף טיפולי ומעדכנים אותך מראש כשההזמנה מוכנה.</p></div>
+        <div class="care-card"><span class="care-ico">🌿</span><h3 data-i18n="c3t">תוספים ודרמו-קוסמטיקה</h3><p data-i18n="c3d">התאמה אישית של ויטמינים, פרוביוטיקה ומוצרי עור רגיש.</p></div>
+        <div class="care-card"><span class="care-ico">💬</span><h3 data-i18n="c4t">שקיפות מלאה במשלוח</h3><p data-i18n="c4d">קבלת הצעת מחיר למשלוח לאזור שלך לפני האישור — בצ'אט או בוואטסאפ.</p></div>
       </div>
     </div>
 
-    <!-- Directions, Hours & Contact -->
     <div class="section-block" id="directions">
       <div class="section-head">
-        <h2>איך מגיעים אלינו ושעות פעילות</h2>
+        <h2 data-i18n="dirTitle">איך מגיעים אלינו ושעות פעילות</h2>
         <span id="lpPhoneInline">050-0000000</span>
       </div>
       <div class="directions-grid">
         <div class="panel">
-          <small>מיקום והגעה</small>
+          <small data-i18n="locTag">מיקום והגעה</small>
           <h3 id="lpAddressText">רחוב הראשי 1, ישראל</h3>
-          <p id="lpDirectionsText">גישה נוחה להולכי רגל, חניה קצרה בסמוך לכניסה ונגישות מלאה. ניתן להזמין מראש ולאסוף ללא המתנה.</p>
+          <p id="lpDirectionsText" data-i18n="dirDesc">גישה נוחה להולכי רגל, חניה קצרה בסמוך לכניסה ונגישות מלאה. ניתן להזמין מראש ולאסוף ללא המתנה.</p>
           <div class="nav-btns">
-            <a class="nav-pill waze" id="lpWazeLink" href="#" target="_blank">ניווט ב-Waze</a>
+            <a class="nav-pill waze" id="lpWazeLink" href="#" target="_blank" data-i18n="navWaze">ניווט ב-Waze</a>
             <a class="nav-pill" id="lpMapLink" href="https://maps.google.com" target="_blank">Google Maps</a>
-            <button class="nav-pill copy" id="copyAddressBtn" type="button">העתק כתובת</button>
+            <button class="nav-pill copy" id="copyAddressBtn" type="button" data-i18n="copyAddr">העתק כתובת</button>
           </div>
         </div>
         <div class="panel">
-          <small>שעות פתיחה</small>
-          <ul class="hours-list" id="hoursList">
-            <li><span>א'–ה'</span><span>08:00–20:00</span></li>
-            <li><span>ו'</span><span>08:00–14:00</span></li>
-            <li><span>שבת</span><span>סגור</span></li>
-          </ul>
+          <small data-i18n="hoursTag">שעות פתיחה</small>
+          <ul class="hours-list" id="hoursList"></ul>
         </div>
       </div>
     </div>
 
-    <!-- FAQ -->
     <div class="section-block" id="faq">
       <div class="section-head">
-        <h2>שאלות ותשובות</h2>
-        <span>כל מה שכדאי לדעת לפני ההזמנה</span>
+        <h2 data-i18n="faqTitle">שאלות ותשובות</h2>
+        <span data-i18n="faqSub">כל מה שכדאי לדעת לפני ההזמנה</span>
       </div>
-      <div class="faq-list" id="faqContainer">
-        <details class="faq">
-          <summary>איך מעבירים מרשם להזמנה?</summary>
-          <p>לוחצים על "להזמנה עכשיו", ממלאים פרטים ומצרפים תמונה ברורה או קובץ PDF של המרשם.</p>
-        </details>
-        <details class="faq">
-          <summary>כמה עולה משלוח ואיך מאשרים אותו?</summary>
-          <p>עלות המשלוח נקבעת לפי האזור והפריטים. הרוקח מעדכן אותך בצ'אט החי לפני שיוצאים לדרך.</p>
-        </details>
-        <details class="faq">
-          <summary>אפשר לדבר עם רוקח לפני שמזמינים?</summary>
-          <p>כן! אפשר ללחוץ על כפתור הוואטסאפ או החיוג למעלה ולהתייעץ ישירות עם הצוות.</p>
-        </details>
-        <details class="faq">
-          <summary>מה קורה אם שלחתי הזמנה כשהחנות סגורה?</summary>
-          <p>ההזמנה נשמרת במערכת ומקבלת עדיפות ראשונה ברגע שהדלתות נפתחות.</p>
-        </details>
+      <div class="faq-list">
+        <details class="faq"><summary data-i18n="q1">איך מעבירים מרשם להזמנה?</summary><p data-i18n="a1">לוחצים על "להזמנה עכשיו", ממלאים פרטים ומצרפים תמונה ברורה או קובץ PDF של המרשם.</p></details>
+        <details class="faq"><summary data-i18n="q2">כמה עולה משלוח ואיך מאשרים אותו?</summary><p data-i18n="a2">עלות המשלוח נקבעת לפי האזור והפריטים. הרוקח מעדכן אותך בצ'אט החי לפני שיוצאים לדרך.</p></details>
+        <details class="faq"><summary data-i18n="q3">אפשר לדבר עם רוקח לפני שמזמינים?</summary><p data-i18n="a3">כן! אפשר ללחוץ על כפתור הוואטסאפ או החיוג למעלה ולהתייעץ ישירות עם הצוות.</p></details>
+        <details class="faq"><summary data-i18n="q4">מה קורה אם שלחתי הזמנה כשהחנות סגורה?</summary><p data-i18n="a4">ההזמנה נשמרת במערכת ומקבלת עדיפות ראשונה ברגע שהדלתות נפתחות.</p></details>
       </div>
     </div>
 
     <div class="bottom-cta">
       <div>
-        <h3>מוכנים להזמין או לצרף מרשם?</h3>
-        <p>מעבר מהיר למערכת ההזמנות והצ'אט הישיר עם בית המרקחת.</p>
+        <h3 data-i18n="ctaTitle">מוכנים להזמין או לצרף מרשם?</h3>
+        <p data-i18n="ctaSub">מעבר מהיר למערכת ההזמנות והצ'אט הישיר עם בית המרקחת.</p>
       </div>
-      <button class="btn-order-now" id="bottomOrderBtn">להזמנה עכשיו</button>
+      <button class="btn-order-now" id="bottomOrderBtn" data-i18n="orderNow">להזמנה עכשיו</button>
     </div>
   </section>
 
   <!-- APP SHELL -->
   <section class="app-shell hidden" id="appShell">
     <header class="app-header">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <button class="btn-chip" id="backToLandingBtn">← דף נחיתה</button>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <button class="btn-chip" id="backToLandingBtn" data-i18n="backLanding">← דף נחיתה</button>
         <strong>בית מרקחת מני</strong>
       </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn-chip" id="switchToOrderBtn">הזמנה חדשה</button>
-        <button class="btn-chip" id="switchToChatBtn">הצ'אט שלי</button>
-        <button class="btn-chip" id="switchToTrackBtn">מעקב</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <div class="lang-switch">
+          <button type="button" class="lang-btn active" data-lang="he">עב</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        </div>
+        <button class="btn-chip" id="switchToOrderBtn" data-i18n="newOrderTab">הזמנה חדשה</button>
+        <button class="btn-chip" id="switchToChatBtn" data-i18n="myChatTab">הצ'אט שלי</button>
+        <button class="btn-chip" id="switchToTrackBtn" data-i18n="trackTab">מעקב</button>
       </div>
     </header>
 
     <div class="card hidden" id="trackSection">
-      <h2 style="font-size:19px; font-weight:800; margin-bottom:6px;">מעקב הזמנה</h2>
-      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">הזן מספר הזמנה (לדוגמה: MN-4821)</p>
+      <h2 style="font-size:19px; font-weight:800; margin-bottom:6px;" data-i18n="trackOrder">מעקב הזמנה</h2>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;" data-i18n="trackHint">הזן מספר הזמנה (לדוגמה: MN-4821)</p>
       <div id="trackAlert"></div>
       <div style="display:flex; gap:8px;">
         <input type="text" id="trackInput" class="input" placeholder="MN-XXXX" />
-        <button class="btn-primary" style="width:auto; padding:0 22px;" id="findOrderBtn">חפש</button>
+        <button class="btn-primary" style="width:auto; padding:0 22px;" id="findOrderBtn" data-i18n="findBtn">חפש</button>
       </div>
     </div>
 
     <div class="card" id="orderFormSection">
-      <h2 style="font-size:19px; font-weight:800; margin-bottom:6px;">הזמנה חדשה</h2>
-      <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">מלא פרטים, בחר משלוח או איסוף, וצרף מרשם.</p>
+      <h2 style="font-size:19px; font-weight:800; margin-bottom:6px;" data-i18n="newOrderTab">הזמנה חדשה</h2>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:16px;" data-i18n="formSub">מלא פרטים, בחר משלוח או איסוף, וצרף מרשם.</p>
       <form id="orderForm">
         <div class="grid-2">
-          <div class="field"><label>שם פרטי <span class="req">*</span></label><input type="text" id="firstName" class="input" required /></div>
-          <div class="field"><label>שם משפחה <span class="req">*</span></label><input type="text" id="lastName" class="input" required /></div>
+          <div class="field"><label><span data-i18n="firstName">שם פרטי</span> <span class="req">*</span></label><input type="text" id="firstName" class="input" required /></div>
+          <div class="field"><label><span data-i18n="lastName">שם משפחה</span> <span class="req">*</span></label><input type="text" id="lastName" class="input" required /></div>
         </div>
-        <div class="field"><label>טלפון (וואטסאפ) <span class="req">*</span></label><input type="tel" id="phone" class="input" required placeholder="05X-XXXXXXX" /></div>
+        <div class="field"><label><span data-i18n="phone">טלפון (וואטסאפ)</span> <span class="req">*</span></label><input type="tel" id="phone" class="input" required placeholder="05X-XXXXXXX" /></div>
         <div class="field">
-          <label>אופן קבלה <span class="req">*</span></label>
+          <label><span data-i18n="deliveryMethod">אופן קבלה</span> <span class="req">*</span></label>
           <div class="toggle-group">
-            <label class="toggle-option active" id="optPickup"><input type="radio" name="deliveryType" value="pickup" checked />🏪 <strong>איסוף מהחנות</strong></label>
-            <label class="toggle-option" id="optDelivery"><input type="radio" name="deliveryType" value="delivery" />🛵 <strong>משלוח עד הבית</strong></label>
+            <label class="toggle-option active" id="optPickup"><input type="radio" name="deliveryType" value="pickup" checked />🏪 <strong data-i18n="pickup">איסוף מהחנות</strong></label>
+            <label class="toggle-option" id="optDelivery"><input type="radio" name="deliveryType" value="delivery" />🛵 <strong data-i18n="delivery">משלוח עד הבית</strong></label>
           </div>
         </div>
         <div class="field hidden" id="addressField">
-          <label>כתובת למשלוח <span class="req">*</span></label>
-          <input type="text" id="address" class="input" placeholder="רחוב, מספר בית, דירה, עיר" />
+          <label><span data-i18n="addressField">כתובת למשלוח</span> <span class="req">*</span></label>
+          <input type="text" id="address" class="input" />
         </div>
         <div class="field">
-          <label>העלאת מרשם (תמונה או PDF)</label>
+          <label data-i18n="uploadLabel">העלאת מרשם (תמונה או PDF)</label>
           <label class="upload-box" id="uploadBox">
             <input type="file" id="prescriptionFile" accept="image/*,.pdf" />
             <div style="font-size:28px;">📄</div>
-            <div style="font-weight:700; font-size:14px;">לחץ להעלאת קובץ מרשם</div>
+            <div style="font-weight:700; font-size:14px;" data-i18n="uploadHint">לחץ להעלאת קובץ מרשם</div>
           </label>
           <div class="file-preview" id="filePreview">
             <div style="display:flex; align-items:center; gap:10px;">
-              <img id="previewImg" class="hidden" alt="מרשם" />
+              <img id="previewImg" class="hidden" alt="Prescription" />
               <span id="previewName" style="font-size:13px; font-weight:700;"></span>
             </div>
-            <button type="button" class="btn-remove" id="removeFileBtn">הסר</button>
+            <button type="button" class="btn-remove" id="removeFileBtn" data-i18n="removeFile">הסר</button>
           </div>
         </div>
-        <div class="field"><label>פירוט תרופות / הערות</label><textarea id="notes" class="textarea"></textarea></div>
-        <button type="submit" class="btn-primary" id="submitBtn">שלח הזמנה</button>
+        <div class="field"><label data-i18n="notesLabel">פירוט תרופות / הערות</label><textarea id="notes" class="textarea"></textarea></div>
+        <button type="submit" class="btn-primary" id="submitBtn" data-i18n="submitOrder">שלח הזמנה</button>
       </form>
     </div>
 
     <div class="card hidden" id="orderStatusSection">
       <div class="order-banner">
         <div>
-          <div style="font-size:12px; opacity:0.85;">מספר הזמנה</div>
+          <div style="font-size:12px; opacity:0.85;" data-i18n="orderNum">מספר הזמנה</div>
           <div style="font-size:20px; font-weight:800;" id="displayOrderCode">MN-0000</div>
         </div>
         <div class="status-badge" id="displayStatus">חדשה</div>
       </div>
       <div id="deliveryPriceBox" class="price-pill hidden">
-        <span>🛵 עלות משלוח:</span>
+        <span data-i18n="deliveryCost">🛵 עלות משלוח:</span>
         <span id="displayDeliveryPrice"></span>
       </div>
       <div class="alert alert-info" id="orderSummaryText"></div>
       <div class="chat-box">
-        <div class="chat-header"><span class="online-dot"></span>צ'אט עם בית מרקחת מני</div>
+        <div class="chat-header"><span class="online-dot"></span><span data-i18n="chatTitle">צ'אט עם בית מרקחת מני</span></div>
         <div class="chat-messages" id="chatMessages"></div>
         <form class="chat-input-area" id="chatForm">
-          <input type="text" id="chatInput" placeholder="כתוב הודעה..." autocomplete="off" />
-          <button type="submit" class="btn-send">שלח</button>
+          <input type="text" id="chatInput" data-i18n-placeholder="chatPlaceholder" placeholder="כתוב הודעה..." autocomplete="off" />
+          <button type="submit" class="btn-send" data-i18n="send">שלח</button>
         </form>
       </div>
     </div>
@@ -483,6 +439,130 @@
       measurementId: "G-PGSKE55BY1"
     };
     const db = getFirestore(initializeApp(firebaseConfig));
+
+    // i18n Dictionary (HE / EN / FR)
+    const i18n = {
+      he: {
+        dir:"rtl", navCare:"מה אצלנו", navDirections:"איך מגיעים", navFaq:"שאלות ותשובות", navTrack:"מעקב הזמנה",
+        notifBtn:"🔔 התראות", notifActive:"🔔 פעיל", orderNow:"להזמנה עכשיו", trackOrder:"מעקב אחרי הזמנה",
+        waPharmacist:"💬 וואטסאפ לרוקח", callNow:"📞 חייג עכשיו", pill1:"ייעוץ רוקחי חי", pill2:"עדכון מחיר בצ'אט",
+        bottleSec:"בדיקת<br>אינטראקציות", bottleSub:"מרשמים ואיסוף מהיר", openNow:"פתוח כעת", closedNow:"סגור כעת",
+        openUntil:"פתוח עד {t}", closedMsg:"סגור היום ({d}) — ניתן לשלוח הזמנה והיא תיבדק מחר.", closedHours:"שעות פעילות היום: {o}–{c}. ההזמנה תיבדק עם הפתיחה.",
+        careTitle:"מה אנחנו מביאים לך", careSub:"מעבר להנפקת מרשמים — ליווי מקצועי שמרגיש בטוח",
+        c1t:"ייעוץ תרופתי אישי", c1d:"בדיקת שילובים, מינונים ושעות נטילה מול הרוקח — בלי לנחש.",
+        c2t:"תרופות קבועות בקלות", c2d:"שומרים על רצף טיפולי ומעדכנים אותך מראש כשההזמנה מוכנה.",
+        c3t:"תוספים ודרמו-קוסמטיקה", c3d:"התאמה אישית של ויטמינים, פרוביוטיקה ומוצרי עור רגיש.",
+        c4t:"שקיפות מלאה במשלוח", c4d:"קבלת הצעת מחיר למשלוח לאזור שלך לפני האישור — בצ'אט או בוואטסאפ.",
+        dirTitle:"איך מגיעים אלינו ושעות פעילות", locTag:"מיקום והגעה",
+        dirDesc:"גישה נוחה להולכי רגל, חניה קצרה בסמוך לכניסה ונגישות מלאה. ניתן להזמין מראש ולאסוף ללא המתנה.",
+        navWaze:"ניווט ב-Waze", copyAddr:"העתק כתובת", copied:"הועתק", hoursTag:"שעות פתיחה", closedDay:"סגור",
+        faqTitle:"שאלות ותשובות", faqSub:"כל מה שכדאי לדעת לפני ההזמנה",
+        q1:"איך מעבירים מרשם להזמנה?", a1:"לוחצים על \"להזמנה עכשיו\", ממלאים פרטים ומצרפים תמונה ברורה או קובץ PDF של המרשם.",
+        q2:"כמה עולה משלוח ואיך מאשרים אותו?", a2:"עלות המשלוח נקבעת לפי האזור והפריטים. הרוקח מעדכן אותך בצ'אט החי לפני שיוצאים לדרך.",
+        q3:"אפשר לדבר עם רוקח לפני שמזמינים?", a3:"כן! אפשר ללחוץ על כפתור הוואטסאפ או החיוג למעלה ולהתייעץ ישירות עם הצוות.",
+        q4:"מה קורה אם שלחתי הזמנה כשהחנות סגורה?", a4:"ההזמנה נשמרת במערכת ומקבלת עדיפות ראשונה ברגע שהדלתות נפתחות.",
+        ctaTitle:"מוכנים להזמין או לצרף מרשם?", ctaSub:"מעבר מהיר למערכת ההזמנות והצ'אט הישיר עם בית המרקחת.",
+        backLanding:"← דף נחיתה", newOrderTab:"הזמנה חדשה", myChatTab:"הצ'אט שלי", trackTab:"מעקב",
+        trackHint:"הזן מספר הזמנה (לדוגמה: MN-4821)", findBtn:"חפש", notFound:"לא נמצאה הזמנה.",
+        formSub:"מלא פרטים, בחר משלוח או איסוף, וצרף מרשם.", firstName:"שם פרטי", lastName:"שם משפחה",
+        phone:"טלפון (וואטסאפ)", deliveryMethod:"אופן קבלה", pickup:"איסוף מהחנות", delivery:"משלוח עד הבית",
+        addressField:"כתובת למשלוח", uploadLabel:"העלאת מרשם (תמונה או PDF)", uploadHint:"לחץ להעלאת קובץ מרשם",
+        removeFile:"הסר", notesLabel:"פירוט תרופות / הערות", submitOrder:"שלח הזמנה", orderNum:"מספר הזמנה",
+        deliveryCost:"🛵 עלות משלוח:", chatTitle:"צ'אט עם בית מרקחת מני", chatPlaceholder:"כתוב הודעה...", send:"שלח",
+        you:"אתה", pharmacy:"בית מרקחת מני", waGreeting:"שלום, אשמח לייעוץ מבית מרקחת מני",
+        days:{ sun:"ראשון", mon:"שני", tue:"שלישי", wed:"רביעי", thu:"חמישי", fri:"שישי", sat:"שבת" },
+        statuses:{ new:"חדשה", preparing:"בהכנה", waiting_price:"ממתין לאישור מחיר", ready:"מוכנה / במשלוח", done:"הושלמה", cancelled:"בוטלה" }
+      },
+      en: {
+        dir:"ltr", navCare:"What We Offer", navDirections:"Directions", navFaq:"FAQ", navTrack:"Track Order",
+        notifBtn:"🔔 Alerts", notifActive:"🔔 Active", orderNow:"Order Now", trackOrder:"Track Your Order",
+        waPharmacist:"💬 WhatsApp Pharmacist", callNow:"📞 Call Now", pill1:"Live Pharmacist Advice", pill2:"Delivery Price in Chat",
+        bottleSec:"Interaction<br>Check", bottleSub:"Prescriptions & Fast Pickup", openNow:"Open Now", closedNow:"Closed Now",
+        openUntil:"Open until {t}", closedMsg:"Closed today ({d}) — you can still submit an order and we'll review it tomorrow.", closedHours:"Today's hours: {o}–{c}. Orders are reviewed upon opening.",
+        careTitle:"What We Bring You", careSub:"More than prescriptions — personal pharmaceutical care",
+        c1t:"Personal Medication Advice", c1d:"Check interactions, dosages, and schedules with a pharmacist.",
+        c2t:"Chronic Refills Made Easy", c2d:"Keep your treatment on track with alerts when ready.",
+        c3t:"Supplements & Dermocosmetics", c3d:"Tailored vitamins, probiotics, and sensitive-skin care.",
+        c4t:"Transparent Delivery Pricing", c4d:"Get your area's delivery quote in chat or WhatsApp before confirming.",
+        dirTitle:"Directions & Opening Hours", locTag:"Location & Access",
+        dirDesc:"Easy pedestrian access, short-term parking nearby, and full accessibility. Order ahead for zero wait.",
+        navWaze:"Open in Waze", copyAddr:"Copy Address", copied:"Copied", hoursTag:"Opening Hours", closedDay:"Closed",
+        faqTitle:"Frequently Asked Questions", faqSub:"Everything to know before ordering",
+        q1:"How do I send a prescription?", a1:"Click \"Order Now\", fill in your details, and attach a clear photo or PDF.",
+        q2:"How is delivery priced and confirmed?", a2:"Delivery depends on your area and items. Your pharmacist shares the quote in chat first.",
+        q3:"Can I speak with a pharmacist first?", a3:"Yes! Tap WhatsApp or Call above to talk directly with our team.",
+        q4:"What if I order while closed?", a4:"Your order is saved and handled first thing when we reopen.",
+        ctaTitle:"Ready to order or upload a prescription?", ctaSub:"Jump straight into our order form and live pharmacy chat.",
+        backLanding:"← Landing Page", newOrderTab:"New Order", myChatTab:"My Chat", trackTab:"Track",
+        trackHint:"Enter order code (e.g. MN-4821)", findBtn:"Search", notFound:"Order not found.",
+        formSub:"Enter your details, choose pickup or delivery, and attach your prescription.", firstName:"First Name", lastName:"Last Name",
+        phone:"Phone (WhatsApp)", deliveryMethod:"Fulfillment", pickup:"Store Pickup", delivery:"Home Delivery",
+        addressField:"Delivery Address", uploadLabel:"Upload Prescription (Image or PDF)", uploadHint:"Click to upload prescription file",
+        removeFile:"Remove", notesLabel:"Medications / Notes", submitOrder:"Submit Order", orderNum:"Order Number",
+        deliveryCost:"🛵 Delivery Fee:", chatTitle:"Chat with Meni Pharmacy", chatPlaceholder:"Type a message...", send:"Send",
+        you:"You", pharmacy:"Meni Pharmacy", waGreeting:"Hello, I would like advice from Meni Pharmacy",
+        days:{ sun:"Sunday", mon:"Monday", tue:"Tuesday", wed:"Wednesday", thu:"Thursday", fri:"Friday", sat:"Saturday" },
+        statuses:{ new:"New", preparing:"Preparing", waiting_price:"Awaiting Price Approval", ready:"Ready / Out for Delivery", done:"Completed", cancelled:"Cancelled" }
+      },
+      fr: {
+        dir:"ltr", navCare:"Nos Services", navDirections:"Accès", navFaq:"FAQ", navTrack:"Suivre",
+        notifBtn:"🔔 Alertes", notifActive:"🔔 Actif", orderNow:"Commander", trackOrder:"Suivre ma commande",
+        waPharmacist:"💬 WhatsApp Pharmacien", callNow:"📞 Appeler", pill1:"Conseil Pharmaceutique", pill2:"Tarif Livraison en Chat",
+        bottleSec:"Vérification<br>Interactions", bottleSub:"Ordonnances & Retrait Rapide", openNow:"Ouvert", closedNow:"Fermé",
+        openUntil:"Ouvert jusqu'à {t}", closedMsg:"Fermé aujourd'hui ({d}) — vous pouvez commander, traitement dès demain.", closedHours:"Horaires du jour : {o}–{c}. Traitement à l'ouverture.",
+        careTitle:"Ce Que Nous Vous Offrons", careSub:"Plus que des ordonnances — un suivi attentif",
+        c1t:"Conseil Médicamenteux", c1d:"Vérification des associations, dosages et posologies avec un pharmacien.",
+        c2t:"Renouvellements Faciles", c2d:"Continuité de traitement et notification dès que c'est prêt.",
+        c3t:"Compléments & Dermocosmétique", c3d:"Vitamines, probiotiques et soins adaptés aux peaux sensibles.",
+        c4t:"Livraison Transparente", c4d:"Devis de livraison selon votre zone dans le chat ou WhatsApp.",
+        dirTitle:"Accès & Horaires d'Ouverture", locTag:"Adresse & Accès",
+        dirDesc:"Accès piéton facile, stationnement à proximité et accessibilité complète. Commandez à l'avance.",
+        navWaze:"Ouvrir dans Waze", copyAddr:"Copier l'adresse", copied:"Copié", hoursTag:"Horaires", closedDay:"Fermé",
+        faqTitle:"Questions Fréquentes", faqSub:"Tout savoir avant de commander",
+        q1:"Comment envoyer une ordonnance ?", a1:"Cliquez sur « Commander », renseignez vos coordonnées et joignez une photo ou un PDF.",
+        q2:"Comment est confirmé le tarif de livraison ?", a2:"Le tarif dépend de la zone. Le pharmacien vous l'indique dans le chat avant validation.",
+        q3:"Puis-je parler à un pharmacien avant ?", a3:"Oui ! Utilisez les boutons WhatsApp ou Appel ci-dessus.",
+        q4:"Que se passe-t-il si la pharmacie est fermée ?", a4:"Votre commande est enregistrée et traitée en priorité à l'ouverture.",
+        ctaTitle:"Prêt à commander ou envoyer une ordonnance ?", ctaSub:"Accès rapide au formulaire et au chat direct avec la pharmacie.",
+        backLanding:"← Accueil", newOrderTab:"Nouvelle commande", myChatTab:"Mon chat", trackTab:"Suivi",
+        trackHint:"Saisissez le code (ex. MN-4821)", findBtn:"Rechercher", notFound:"Commande introuvable.",
+        formSub:"Indiquez vos coordonnées, choisissez retrait ou livraison et joignez l'ordonnance.", firstName:"Prénom", lastName:"Nom",
+        phone:"Téléphone (WhatsApp)", deliveryMethod:"Mode de réception", pickup:"Retrait en pharmacie", delivery:"Livraison à domicile",
+        addressField:"Adresse de livraison", uploadLabel:"Ordonnance (Image ou PDF)", uploadHint:"Cliquez pour importer l'ordonnance",
+        removeFile:"Supprimer", notesLabel:"Médicaments / Remarques", submitOrder:"Envoyer la commande", orderNum:"N° de commande",
+        deliveryCost:"🛵 Frais de livraison :", chatTitle:"Chat avec Pharmacie Meni", chatPlaceholder:"Écrire un message...", send:"Envoyer",
+        you:"Vous", pharmacy:"Pharmacie Meni", waGreeting:"Bonjour, j'aimerais un conseil de la Pharmacie Meni",
+        days:{ sun:"Dimanche", mon:"Lundi", tue:"Mardi", wed:"Mercredi", thu:"Jeudi", fri:"Vendredi", sat:"Samedi" },
+        statuses:{ new:"Nouvelle", preparing:"En préparation", waiting_price:"En attente validation tarif", ready:"Prête / En livraison", done:"Terminée", cancelled:"Annulée" }
+      }
+    };
+
+    let currentLang = localStorage.getItem('meni_lang') || 'he';
+    function t(key) { return i18n[currentLang]?.[key] ?? i18n.he[key] ?? key; }
+
+    let latestSettingsDoc = null;
+    function applyLanguage(lang) {
+      currentLang = i18n[lang] ? lang : 'he';
+      localStorage.setItem('meni_lang', currentLang);
+      const dict = i18n[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = dict.dir;
+
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.dataset.i18n;
+        if (k === 'notifBtn' && 'Notification' in window && Notification.permission === 'granted') { el.textContent = t('notifActive'); return; }
+        if (dict[k] !== undefined) {
+          if (k === 'bottleSec') el.innerHTML = dict[k];
+          else el.textContent = dict[k];
+        }
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        el.placeholder = t(el.dataset.i18nPlaceholder);
+      });
+      if (latestSettingsDoc) renderSettingsUI(latestSettingsDoc);
+    }
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.onclick = () => applyLanguage(btn.dataset.lang));
 
     // PWA Manifest
     const manifest = { name:"בית מרקחת מני", short_name:"מרקחת מני", start_url:".", display:"standalone", background_color:"#e6fffb", theme_color:"#0d9488", icons:[{ src:"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230d9488'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white'>✚</text></svg>", sizes:"192x192", type:"image/svg+xml" }] };
@@ -512,9 +592,8 @@
       if ('Notification' in window && Notification.permission === 'granted') { try { new Notification(title, { body }); } catch (e) {} }
     }
     const notifBtn = document.getElementById('enableNotifBtn');
-    function updateNotifBtn() { if ('Notification' in window && Notification.permission === 'granted') { notifBtn.textContent = '🔔 פעיל'; notifBtn.classList.add('enabled'); } }
-    updateNotifBtn();
-    notifBtn.onclick = async () => { unlockAudio(); if ('Notification' in window) await Notification.requestPermission(); updateNotifBtn(); triggerAlert('בית מרקחת מני', 'התראות וצליל הופעלו!'); };
+    function updateNotifBtn() { if ('Notification' in window && Notification.permission === 'granted') { notifBtn.textContent = t('notifActive'); notifBtn.classList.add('enabled'); } }
+    notifBtn.onclick = async () => { unlockAudio(); if ('Notification' in window) await Notification.requestPermission(); updateNotifBtn(); triggerAlert(t('pharmacy'), t('notifActive')); };
 
     // Navigation
     function openApp(tab) {
@@ -533,35 +612,29 @@
     document.getElementById('switchToTrackBtn').onclick = () => openApp('track');
     document.getElementById('switchToChatBtn').onclick = () => { const s = localStorage.getItem('meni_last_order_id'); if (s) openOrderView(s); else openApp('track'); };
 
-    // Copy address
     document.getElementById('copyAddressBtn').onclick = async () => {
       const addr = document.getElementById('lpAddressText').textContent.trim();
-      try { await navigator.clipboard.writeText(addr); triggerAlert('הועתק', `הכתובת הועתקה: ${addr}`); } catch (e) {}
+      try { await navigator.clipboard.writeText(addr); triggerAlert(t('copied'), addr); } catch (e) {}
     };
 
     // Settings Sync
     const dayKeys = ['sun','mon','tue','wed','thu','fri','sat'];
-    const dayNames = { sun:'ראשון', mon:'שני', tue:'שלישי', wed:'רביעי', thu:'חמישי', fri:'שישי', sat:'שבת' };
     let isCurrentlyClosed = false;
 
-    onSnapshot(doc(db, 'settings', 'general'), (snap) => {
-      if (!snap.exists()) return;
-      const d = snap.data(), lp = d.landing || {};
+    function renderSettingsUI(d) {
+      const lp = d.landing || {};
       if (lp.storeName) document.getElementById('lpLogo').textContent = lp.storeName;
-      if (lp.heroTitle) document.getElementById('lpHeroTitle').innerHTML = escapeHtml(lp.heroTitle).replace(/\n/g,'<br>');
-      if (lp.heroDesc) document.getElementById('lpHeroDesc').textContent = lp.heroDesc;
+      if (currentLang === 'he' && lp.heroTitle) document.getElementById('lpHeroTitle').innerHTML = escapeHtml(lp.heroTitle).replace(/\n/g,'<br>');
+      if (currentLang === 'he' && lp.heroDesc) document.getElementById('lpHeroDesc').textContent = lp.heroDesc;
       const addr = lp.address || 'רחוב הראשי 1, ישראל';
       document.getElementById('lpAddressText').textContent = addr;
-      if (lp.about) document.getElementById('lpDirectionsText').textContent = lp.about;
+      if (currentLang === 'he' && lp.about) document.getElementById('lpDirectionsText').textContent = lp.about;
       const phone = lp.phone || '050-0000000';
       document.getElementById('lpPhoneInline').textContent = phone;
-      if (lp.srv1Title) document.getElementById('lpPill1').textContent = lp.srv1Title;
-      if (lp.srv2Title) document.getElementById('lpPill2').textContent = lp.srv2Title;
       if (lp.storeName) document.getElementById('lpBottleTitle').textContent = lp.storeName;
-      if (lp.subtitle) document.getElementById('lpBottleSub').textContent = lp.subtitle;
 
       const raw = phone.replace(/\D/g,'');
-      const waUrl = `https://wa.me/${raw.startsWith('0')?'972'+raw.slice(1):raw}?text=${encodeURIComponent('שלום, אשמח לייעוץ מבית מרקחת מני')}`;
+      const waUrl = `https://wa.me/${raw.startsWith('0')?'972'+raw.slice(1):raw}?text=${encodeURIComponent(t('waGreeting'))}`;
       document.getElementById('dockCallLink').href = `tel:${raw}`;
       document.getElementById('dockWaLink').href = waUrl;
       const encodedAddr = encodeURIComponent(addr);
@@ -577,16 +650,16 @@
       const now = new Date(), todayKey = dayKeys[now.getDay()];
       document.getElementById('hoursList').innerHTML = dayKeys.map(k => {
         const h = d.hours[k] || { open:'08:00', close:'20:00', closed:false };
-        const val = h.closed ? 'סגור' : `${h.open}–${h.close}`;
-        return `<li class="${k===todayKey?'today':''}"><span>יום ${dayNames[k]}</span><span>${val}</span></li>`;
+        const val = h.closed ? t('closedDay') : `${h.open}–${h.close}`;
+        return `<li class="${k===todayKey?'today':''}"><span>${t('days')[k]}</span><span>${val}</span></li>`;
       }).join('');
 
       const conf = d.hours[todayKey];
       if (!conf || conf.closed) {
         isCurrentlyClosed = true;
-        closedEl.textContent = `סגור היום (יום ${dayNames[todayKey]}) — ניתן לשלוח הזמנה והיא תיבדק מחר.`;
+        closedEl.textContent = t('closedMsg').replace('{d}', t('days')[todayKey]);
         closedEl.classList.remove('hidden');
-        livePill.classList.add('closed'); liveText.textContent = 'סגור כעת';
+        livePill.classList.add('closed'); liveText.textContent = t('closedNow');
         return;
       }
       const cur = now.getHours()*60 + now.getMinutes();
@@ -594,8 +667,14 @@
       isCurrentlyClosed = cur < oh*60+om || cur >= ch*60+cm;
       closedEl.classList.toggle('hidden', !isCurrentlyClosed);
       livePill.classList.toggle('closed', isCurrentlyClosed);
-      liveText.textContent = isCurrentlyClosed ? 'סגור כעת' : `פתוח עד ${conf.close}`;
-      if (isCurrentlyClosed) closedEl.textContent = `שעות פעילות היום: ${conf.open}–${conf.close}. ההזמנה תיבדק עם הפתיחה.`;
+      liveText.textContent = isCurrentlyClosed ? t('closedNow') : t('openUntil').replace('{t}', conf.close);
+      if (isCurrentlyClosed) closedEl.textContent = t('closedHours').replace('{o}', conf.open).replace('{c}', conf.close);
+    }
+
+    onSnapshot(doc(db, 'settings', 'general'), (snap) => {
+      if (!snap.exists()) return;
+      latestSettingsDoc = snap.data();
+      renderSettingsUI(latestSettingsDoc);
     });
 
     // Broadcasts
@@ -606,13 +685,12 @@
       const strip = document.getElementById('broadcastStrip');
       strip.className = 'status-strip broadcast';
       strip.textContent = `📢 ${data.text || ''}`;
-      if (!firstBroadcast && s.id !== lastBroadcast) triggerAlert('📢 בית מרקחת מני', data.text || '', true);
+      if (!firstBroadcast && s.id !== lastBroadcast) triggerAlert(`📢 ${t('pharmacy')}`, data.text || '', true);
       firstBroadcast = false; localStorage.setItem('meni_last_broadcast_id', s.id);
     });
 
-    // Order Form & Chat (unchanged)
-    let selectedFileData = null, activeOrderId = null, unsubOrder = null, unsubMessages = null;
-    const statusLabels = { new:"חדשה", preparing:"בהכנה", waiting_price:"ממתין לאישור מחיר", ready:"מוכנה / במשלוח", done:"הושלמה", cancelled:"בוטלה" };
+    // Order Form & Chat
+    let selectedFileData = null, activeOrderId = null, unsubOrder = null, unsubMessages = null, lastOrderData = null;
 
     document.querySelectorAll('input[name="deliveryType"]').forEach(r => r.addEventListener('change', (e) => {
       const isDel = e.target.value === 'delivery';
@@ -640,9 +718,19 @@
       const address = deliveryType === 'delivery' ? document.getElementById('address').value.trim() : '';
       const notes = document.getElementById('notes').value.trim(), orderCode = 'MN-' + Math.floor(1000 + Math.random()*9000);
       const ref = await addDoc(collection(db, 'orders'), { orderCode, firstName, lastName, fullName:`${firstName} ${lastName}`, phone, deliveryType, address, notes, prescription:selectedFileData||null, status:'new', deliveryPrice:'', createdAt:serverTimestamp(), updatedAt:serverTimestamp() });
-      await addDoc(collection(db, 'orders', ref.id, 'messages'), { sender:'admin', senderName:'בית מרקחת מני', text:`שלום ${firstName}, קיבלנו את ההזמנה (${orderCode}).${isCurrentlyClosed?' החנות סגורה כעת והטיפול יתחיל מחר.':''}`, createdAt:serverTimestamp() });
+      await addDoc(collection(db, 'orders', ref.id, 'messages'), { sender:'admin', senderName:t('pharmacy'), text:`${orderCode}`, createdAt:serverTimestamp() });
       localStorage.setItem('meni_last_order_id', ref.id); openOrderView(ref.id);
     };
+
+    function renderOrderSummary(d) {
+      const st = t('statuses')[d.status] || d.status;
+      document.getElementById('displayOrderCode').textContent = d.orderCode;
+      document.getElementById('displayStatus').textContent = st;
+      const pb = document.getElementById('deliveryPriceBox');
+      if (d.deliveryType==='delivery' && d.deliveryPrice) { pb.classList.remove('hidden'); document.getElementById('displayDeliveryPrice').textContent = d.deliveryPrice+' ₪'; } else pb.classList.add('hidden');
+      const modeText = d.deliveryType==='delivery' ? `${t('delivery')}: ${d.address}` : t('pickup');
+      document.getElementById('orderSummaryText').textContent = `${d.fullName} | ${d.phone} | ${modeText}`;
+    }
 
     function openOrderView(orderId) {
       activeOrderId = orderId; openApp('chat');
@@ -650,22 +738,20 @@
       let firstO = true, lastSt = null;
       unsubOrder = onSnapshot(doc(db, 'orders', orderId), (snap) => {
         if (!snap.exists()) return;
-        const d = snap.data(); document.getElementById('displayOrderCode').textContent = d.orderCode;
-        const st = statusLabels[d.status] || d.status; document.getElementById('displayStatus').textContent = st;
-        if (!firstO && lastSt && lastSt !== d.status) triggerAlert('עדכון הזמנה', `הסטטוס עודכן ל: ${st}`);
+        const d = snap.data(); lastOrderData = d;
+        const st = t('statuses')[d.status] || d.status;
+        if (!firstO && lastSt && lastSt !== d.status) triggerAlert(t('orderNum'), st);
         firstO = false; lastSt = d.status;
-        const pb = document.getElementById('deliveryPriceBox');
-        if (d.deliveryType==='delivery' && d.deliveryPrice) { pb.classList.remove('hidden'); document.getElementById('displayDeliveryPrice').textContent = d.deliveryPrice+' ₪'; } else pb.classList.add('hidden');
-        document.getElementById('orderSummaryText').textContent = `${d.fullName} | ${d.phone} | ${d.deliveryType==='delivery'?'משלוח: '+d.address:'איסוף מהחנות'}`;
+        renderOrderSummary(d);
       });
       const seen = new Set(); let firstM = true;
       unsubMessages = onSnapshot(query(collection(db, 'orders', orderId, 'messages'), orderBy('createdAt', 'asc')), (snap) => {
         const box = document.getElementById('chatMessages'); box.innerHTML = '';
         snap.forEach(d => {
-          const m = d.data(); if (!firstM && !seen.has(d.id) && m.sender==='admin') triggerAlert(m.senderName||'בית מרקחת מני', m.text);
+          const m = d.data(); if (!firstM && !seen.has(d.id) && m.sender==='admin') triggerAlert(m.senderName||t('pharmacy'), m.text);
           seen.add(d.id); const div = document.createElement('div'); div.className = `msg ${m.sender}`;
-          const t = m.createdAt ? new Date(m.createdAt.toMillis()).toLocaleTimeString('he-IL', { hour:'2-digit', minute:'2-digit' }) : '';
-          div.innerHTML = `${escapeHtml(m.text)}<span class="msg-meta">${escapeHtml(m.sender==='admin'?(m.senderName||'בית מרקחת מני'):'אתה')} • ${t}</span>`;
+          const tm = m.createdAt ? new Date(m.createdAt.toMillis()).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) : '';
+          div.innerHTML = `${escapeHtml(m.text)}<span class="msg-meta">${escapeHtml(m.sender==='admin'?(m.senderName||t('pharmacy')):t('you'))} • ${tm}</span>`;
           box.appendChild(div);
         });
         firstM = false; box.scrollTop = box.scrollHeight;
@@ -673,8 +759,10 @@
     }
 
     document.getElementById('chatForm').onsubmit = async (e) => { e.preventDefault(); const inp = document.getElementById('chatInput'); if (!inp.value.trim()||!activeOrderId) return; await addDoc(collection(db,'orders',activeOrderId,'messages'),{sender:'customer',text:inp.value.trim(),createdAt:serverTimestamp()}); inp.value=''; };
-    document.getElementById('findOrderBtn').onclick = async () => { const code = document.getElementById('trackInput').value.trim().toUpperCase(); const snap = await getDocs(query(collection(db,'orders'),where('orderCode','==',code))); if (snap.empty) { document.getElementById('trackAlert').innerHTML = '<div class="alert alert-error">לא נמצאה הזמנה.</div>'; return; } localStorage.setItem('meni_last_order_id', snap.docs[0].id); openOrderView(snap.docs[0].id); };
+    document.getElementById('findOrderBtn').onclick = async () => { const code = document.getElementById('trackInput').value.trim().toUpperCase(); const snap = await getDocs(query(collection(db,'orders'),where('orderCode','==',code))); if (snap.empty) { document.getElementById('trackAlert').innerHTML = `<div class="alert alert-error">${t('notFound')}</div>`; return; } localStorage.setItem('meni_last_order_id', snap.docs[0].id); openOrderView(snap.docs[0].id); };
     function escapeHtml(s) { return (s||'').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+
+    applyLanguage(currentLang);
   </script>
 </body>
 </html>
