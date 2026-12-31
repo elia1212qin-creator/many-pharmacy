@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ניהול הזמנות | בית מרקחת מני</title>
+  <title>ניהול הזמנות ולקוחות | בית מרקחת מני</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -52,13 +52,17 @@
     .chat-form { display:flex; gap:8px; padding:10px; background:#fff; border-top:1px solid var(--border); }
     .chat-form input { flex:1; min-width:0; padding:9px 12px; border:1.5px solid var(--border); border-radius:10px; outline:none; }
     .settings-view { flex:1; overflow-y:auto; padding:20px 14px; }
-    .settings-container { max-width:900px; margin:0 auto; }
+    .settings-container { max-width:960px; margin:0 auto; }
     .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
     @media (max-width:600px) { .grid-2 { grid-template-columns:1fr; } }
     .emp-chip { background:var(--primary-light); color:var(--primary); padding:6px 12px; border-radius:99px; font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:8px; margin:0 6px 8px 0; }
     .emp-chip button { background:none; border:none; color:var(--danger); font-weight:800; cursor:pointer; }
     .hours-row { display:grid; grid-template-columns:90px 100px 1fr 1fr; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); }
     .save-toast { background:#dcfce7; color:#166534; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:700; margin-top:10px; }
+    .cust-grid { display:grid; grid-template-columns:340px 1fr; gap:16px; }
+    @media (max-width:860px) { .cust-grid { grid-template-columns:1fr; } }
+    .cust-item { border:1.5px solid var(--border); border-radius:12px; padding:12px; margin-bottom:8px; cursor:pointer; background:#fff; }
+    .cust-item.active { border-color:var(--primary); background:var(--primary-light); }
   </style>
 </head>
 <body>
@@ -84,12 +88,16 @@
     <div class="topbar-actions">
       <span class="stat-pill" id="statTotal">סה"כ: 0</span>
       <span class="stat-pill" style="background:#0f766e;" id="statNew">חדשות: 0</span>
-      <button class="btn-top" id="adminNotifBtn">🔔 הפעל התראות וצליל</button>
-      <button class="btn-top" id="toggleSettingsBtn">⚙️ הגדרות, דף נחיתה ופוש</button>
+      <span class="stat-pill" id="statCustomers">לקוחות: 0</span>
+      <button class="btn-top active" id="tabOrdersBtn">📦 הזמנות</button>
+      <button class="btn-top" id="tabCustomersBtn">👥 לקוחות</button>
+      <button class="btn-top" id="adminNotifBtn">🔔 התראות</button>
+      <button class="btn-top" id="tabSettingsBtn">⚙️ הגדרות</button>
       <button class="btn-top" id="logoutBtn">יציאה</button>
     </div>
   </header>
 
+  <!-- ORDERS VIEW -->
   <div class="layout" id="ordersLayout">
     <aside class="sidebar">
       <div class="sidebar-controls">
@@ -117,6 +125,7 @@
               <div class="info-row"><span>מספר:</span><strong id="dCode"></strong></div>
               <div class="info-row"><span>שם:</span><strong id="dName"></strong></div>
               <div class="info-row"><span>טלפון:</span><strong id="dPhone"></strong></div>
+              <div class="info-row"><span>חשבון:</span><strong id="dEmail">-</strong></div>
               <div class="info-row"><span>קבלה:</span><strong id="dDeliveryType"></strong></div>
               <div class="info-row" id="dAddressRow"><span>כתובת:</span><strong id="dAddress"></strong></div>
               <div class="info-row"><span>הערות:</span><strong id="dNotes"></strong></div>
@@ -168,13 +177,26 @@
     </main>
   </div>
 
+  <!-- CUSTOMERS CRM VIEW -->
+  <div class="settings-view hidden" id="customersView">
+    <div class="settings-container">
+      <h2 style="margin-bottom:12px;">👥 ניהול לקוחות והיסטוריית הזמנות</h2>
+      <div class="cust-grid">
+        <div class="card">
+          <input type="text" id="custSearchInput" class="input" placeholder="חיפוש לקוח לפי שם, טלפון או מייל..." style="margin-bottom:10px;" />
+          <div id="customersList" style="max-height:65vh; overflow-y:auto;"></div>
+        </div>
+        <div class="card" id="customerDetailCard">
+          <div style="color:var(--muted); text-align:center; padding:40px;">בחר לקוח לצפייה בפרטים ובהיסטוריית ההזמנות</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS VIEW -->
   <div class="settings-view hidden" id="settingsView">
     <div class="settings-container">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h2>⚙️ הגדרות, דף נחיתה ושידור פוש</h2>
-        <button class="btn btn-outline" id="backFromSettingsBtn">→ חזרה להזמנות</button>
-      </div>
-
+      <h2 style="margin-bottom:14px;">⚙️ הגדרות, דף נחיתה ושידור פוש</h2>
       <div class="card" style="border-right:5px solid #f59e0b;">
         <h3>📢 שידור הודעת פוש לכל לקוחות האפליקציה</h3>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
@@ -193,30 +215,16 @@
         <div class="grid-2">
           <div class="field"><label>שם החנות</label><input type="text" id="lpStoreName" class="input" /></div>
           <div class="field"><label>כותרת משנה</label><input type="text" id="lpSubtitle" class="input" /></div>
-          <div class="field"><label>תג ב-Hero</label><input type="text" id="lpBadgeText" class="input" /></div>
           <div class="field"><label>כותרת ראשית (Hero)</label><input type="text" id="lpHeroTitle" class="input" /></div>
           <div class="field"><label>כתובת החנות</label><input type="text" id="lpAddress" class="input" /></div>
-          <div class="field"><label>שעות מענה (לתצוגה)</label><input type="text" id="lpHoursSummary" class="input" /></div>
           <div class="field"><label>טלפון / וואטסאפ</label><input type="text" id="lpPhone" class="input" /></div>
           <div class="field"><label>אימייל</label><input type="text" id="lpEmail" class="input" /></div>
         </div>
         <div class="field"><label>תיאור קצר בבאנר</label><input type="text" id="lpHeroDesc" class="input" /></div>
         <div class="field"><label>קישור לניווט (Google Maps / Waze)</label><input type="text" id="lpMapUrl" class="input" /></div>
-        <div class="field"><label>מידע ואודות החנות</label><textarea id="lpAbout" class="textarea" rows="2"></textarea></div>
-
-        <h3 style="margin-top:16px;">כרטיסי שירות (4 כרטיסים)</h3>
-        <div class="grid-2">
-          <div class="field"><label>שירות 1 — כותרת</label><input type="text" id="lpSrv1Title" class="input" /></div>
-          <div class="field"><label>שירות 1 — תיאור</label><input type="text" id="lpSrv1Desc" class="input" /></div>
-          <div class="field"><label>שירות 2 — כותרת</label><input type="text" id="lpSrv2Title" class="input" /></div>
-          <div class="field"><label>שירות 2 — תיאור</label><input type="text" id="lpSrv2Desc" class="input" /></div>
-          <div class="field"><label>שירות 3 — כותרת</label><input type="text" id="lpSrv3Title" class="input" /></div>
-          <div class="field"><label>שירות 3 — תיאור</label><input type="text" id="lpSrv3Desc" class="input" /></div>
-          <div class="field"><label>שירות 4 — כותרת</label><input type="text" id="lpSrv4Title" class="input" /></div>
-          <div class="field"><label>שירות 4 — תיאור</label><input type="text" id="lpSrv4Desc" class="input" /></div>
-        </div>
+        <div class="field"><label>מידע והוראות הגעה</label><textarea id="lpAbout" class="textarea" rows="2"></textarea></div>
         <button class="btn btn-primary" id="saveLandingBtn">שמור דף נחיתה</button>
-        <div id="landingSavedToast" class="save-toast hidden">דף הנחיתה עודכן וסונכרן לאפליקציה!</div>
+        <div id="landingSavedToast" class="save-toast hidden">דף הנחיתה עודכן!</div>
       </div>
 
       <div class="card">
@@ -281,177 +289,195 @@
     let currentEmployee = sessionStorage.getItem('meni_admin_employee') || 'מני (מנהל)';
 
     function notifyAdmin(title, body) {
-      if (!isLoggedIn) return;
-      playChime();
+      if (!isLoggedIn) return; playChime();
       const div = document.createElement('div'); div.className = 'toast';
       div.innerHTML = `<div><strong>${escapeHtml(title)}</strong><span>${escapeHtml(body)}</span></div><button>&times;</button>`;
       div.querySelector('button').onclick = () => div.remove();
       document.getElementById('toastStack').appendChild(div); setTimeout(() => div.remove(), 7000);
       if ('Notification' in window && Notification.permission === 'granted') { try { new Notification(title, { body }); } catch (e) {} }
     }
-
     const adminNotifBtn = document.getElementById('adminNotifBtn');
-    function updateNotifBtn() { if ('Notification' in window && Notification.permission === 'granted') { adminNotifBtn.textContent = '🔔 התראות פעילות'; adminNotifBtn.classList.add('active'); } }
-    updateNotifBtn();
-    adminNotifBtn.onclick = async () => { unlockAudio(); if ('Notification' in window) await Notification.requestPermission(); updateNotifBtn(); notifyAdmin('בית מרקחת מני', 'התראות וצליל הופעלו!'); };
+    adminNotifBtn.onclick = async () => { unlockAudio(); if ('Notification' in window) await Notification.requestPermission(); adminNotifBtn.textContent = '🔔 פעיל'; adminNotifBtn.classList.add('active'); notifyAdmin('בית מרקחת מני', 'התראות וצליל הופעלו!'); };
 
+    function setTab(tab) {
+      document.getElementById('ordersLayout').classList.toggle('hidden', tab !== 'orders');
+      document.getElementById('customersView').classList.toggle('hidden', tab !== 'customers');
+      document.getElementById('settingsView').classList.toggle('hidden', tab !== 'settings');
+      document.getElementById('tabOrdersBtn').classList.toggle('active', tab === 'orders');
+      document.getElementById('tabCustomersBtn').classList.toggle('active', tab === 'customers');
+      document.getElementById('tabSettingsBtn').classList.toggle('active', tab === 'settings');
+      if (tab === 'customers') renderCustomers();
+    }
+    document.getElementById('tabOrdersBtn').onclick = () => setTab('orders');
+    document.getElementById('tabCustomersBtn').onclick = () => setTab('customers');
+    document.getElementById('tabSettingsBtn').onclick = () => setTab('settings');
+
+    // Settings
     const defaultHours = { sun:{open:'08:00',close:'20:00',closed:false}, mon:{open:'08:00',close:'20:00',closed:false}, tue:{open:'08:00',close:'20:00',closed:false}, wed:{open:'08:00',close:'20:00',closed:false}, thu:{open:'08:00',close:'20:00',closed:false}, fri:{open:'08:00',close:'14:00',closed:false}, sat:{open:'09:00',close:'18:00',closed:true} };
     const dayLabels = { sun:'ראשון', mon:'שני', tue:'שלישי', wed:'רביעי', thu:'חמישי', fri:'שישי', sat:'שבת' };
     const dayOrder = ['sun','mon','tue','wed','thu','fri','sat'];
     let sysSettings = { username:'Admin', password:'1234', employees:['מני (מנהל)'], hours:{...defaultHours}, landing:{} };
 
     onSnapshot(doc(db, 'settings', 'general'), (snap) => {
-      if (snap.exists()) {
-        const d = snap.data();
-        sysSettings = { username:d.username||'Admin', password:d.password||'1234', employees:d.employees?.length?d.employees:['מני (מנהל)'], hours:d.hours||{...defaultHours}, landing:d.landing||{} };
-      }
+      if (snap.exists()) { const d = snap.data(); sysSettings = { username:d.username||'Admin', password:d.password||'1234', employees:d.employees?.length?d.employees:['מני (מנהל)'], hours:d.hours||{...defaultHours}, landing:d.landing||{} }; }
       const lp = sysSettings.landing || {};
+      ['lpStoreName','lpSubtitle','lpHeroTitle','lpHeroDesc','lpAddress','lpPhone','lpEmail','lpMapUrl','lpAbout'].forEach(id => {
+        const key = id.replace('lp','').replace(/^./, c => c.toLowerCase());
+        const map = { storeName:'storeName', subtitle:'subtitle', heroTitle:'heroTitle', heroDesc:'heroDesc', address:'address', phone:'phone', email:'email', mapUrl:'mapUrl', about:'about' };
+        document.getElementById(id).value = lp[map[id.replace('lp','')]] || '';
+      });
       document.getElementById('lpStoreName').value = lp.storeName || 'בית מרקחת מני';
       document.getElementById('lpSubtitle').value = lp.subtitle || 'הזמנות, מרשמים וייעוץ רוקחי';
-      document.getElementById('lpBadgeText').value = lp.badgeText || 'שירות רוקחי דיגיטלי • מענה מהיר';
-      document.getElementById('lpHeroTitle').value = lp.heroTitle || 'ברוכים הבאים לבית מרקחת מני';
-      document.getElementById('lpHeroDesc').value = lp.heroDesc || 'שירות אישי, ייעוץ מקצועי, העלאת מרשמים בקלות ומשלוחים עד הבית או איסוף מהחנות.';
-      document.getElementById('lpAddress').value = lp.address || 'רחוב הראשי 1';
-      document.getElementById('lpHoursSummary').value = lp.hoursSummary || "א'–ה' 08:00–20:00";
-      document.getElementById('lpPhone').value = lp.phone || '050-0000000';
-      document.getElementById('lpEmail').value = lp.email || 'info@meni-pharmacy.co.il';
+      document.getElementById('lpHeroTitle').value = lp.heroTitle || 'בריאות מדויקת.\nשירות אישי.';
+      document.getElementById('lpHeroDesc').value = lp.heroDesc || '';
+      document.getElementById('lpAddress').value = lp.address || '';
+      document.getElementById('lpPhone').value = lp.phone || '';
+      document.getElementById('lpEmail').value = lp.email || '';
       document.getElementById('lpMapUrl').value = lp.mapUrl || '';
       document.getElementById('lpAbout').value = lp.about || '';
-      document.getElementById('lpSrv1Title').value = lp.srv1Title || 'העלאת מרשמים דיגיטלית';
-      document.getElementById('lpSrv1Desc').value = lp.srv1Desc || 'צלם או צרף קובץ PDF של המרשם ישירות מהנייד ללא עמידה בתור.';
-      document.getElementById('lpSrv2Title').value = lp.srv2Title || 'משלוחים לפי אזור';
-      document.getElementById('lpSrv2Desc').value = lp.srv2Desc || 'הזן כתובת מדויקת וקבל עדכון מחיר משלוח שקוף בצ\'אט לפני האישור.';
-      document.getElementById('lpSrv3Title').value = lp.srv3Title || 'איסוף מהיר מהחנות';
-      document.getElementById('lpSrv3Desc').value = lp.srv3Desc || 'נכין את ההזמנה מראש ונשלח לך התראה ברגע שהיא מוכנה לאיסוף.';
-      document.getElementById('lpSrv4Title').value = lp.srv4Title || 'ליווי וייעוץ אישי';
-      document.getElementById('lpSrv4Desc').value = lp.srv4Desc || 'שאלות על מינונים, חלופות או מלאי? הצוות שלנו זמין בצ\'אט ובוואטסאפ.';
-
       document.getElementById('loginEmployeeSelect').innerHTML = sysSettings.employees.map(e => `<option value="${escapeHtml(e)}">${escapeHtml(e)}</option>`).join('');
       document.getElementById('employeesList').innerHTML = sysSettings.employees.map((e, i) => `<span class="emp-chip">${escapeHtml(e)} ${sysSettings.employees.length>1?`<button data-i="${i}">×</button>`:''}</span>`).join('');
-      document.querySelectorAll('#employeesList button').forEach(btn => btn.onclick = async () => {
-        await setDoc(doc(db, 'settings', 'general'), { ...sysSettings, employees: sysSettings.employees.filter((_, idx) => idx !== Number(btn.dataset.i)) }, { merge:true });
-      });
-      document.getElementById('hoursEditor').innerHTML = dayOrder.map(k => {
-        const h = sysSettings.hours[k] || { open:'08:00', close:'20:00', closed:false };
-        return `<div class="hours-row"><strong>${dayLabels[k]}</strong><label><input type="checkbox" class="h-closed" data-d="${k}" ${h.closed?'checked':''}/> סגור</label><input type="time" class="input h-open" data-d="${k}" value="${h.open}" ${h.closed?'disabled':''}/><input type="time" class="input h-close" data-d="${k}" value="${h.close}" ${h.closed?'disabled':''}/></div>`;
-      }).join('');
-      document.getElementById('setUsername').value = sysSettings.username;
-      document.getElementById('setPassword').value = sysSettings.password;
+      document.querySelectorAll('#employeesList button').forEach(btn => btn.onclick = async () => setDoc(doc(db,'settings','general'),{...sysSettings,employees:sysSettings.employees.filter((_,idx)=>idx!==Number(btn.dataset.i))},{merge:true}));
+      document.getElementById('hoursEditor').innerHTML = dayOrder.map(k => { const h = sysSettings.hours[k]||{open:'08:00',close:'20:00',closed:false}; return `<div class="hours-row"><strong>${dayLabels[k]}</strong><label><input type="checkbox" class="h-closed" data-d="${k}" ${h.closed?'checked':''}/> סגור</label><input type="time" class="input h-open" data-d="${k}" value="${h.open}" ${h.closed?'disabled':''}/><input type="time" class="input h-close" data-d="${k}" value="${h.close}" ${h.closed?'disabled':''}/></div>`; }).join('');
+      document.getElementById('setUsername').value = sysSettings.username; document.getElementById('setPassword').value = sysSettings.password;
     });
 
     document.getElementById('saveLandingBtn').onclick = async () => {
-      const landing = {
-        storeName:document.getElementById('lpStoreName').value.trim(), subtitle:document.getElementById('lpSubtitle').value.trim(),
-        badgeText:document.getElementById('lpBadgeText').value.trim(), heroTitle:document.getElementById('lpHeroTitle').value.trim(),
-        heroDesc:document.getElementById('lpHeroDesc').value.trim(), address:document.getElementById('lpAddress').value.trim(),
-        hoursSummary:document.getElementById('lpHoursSummary').value.trim(), phone:document.getElementById('lpPhone').value.trim(),
-        email:document.getElementById('lpEmail').value.trim(), mapUrl:document.getElementById('lpMapUrl').value.trim(),
-        about:document.getElementById('lpAbout').value.trim(),
-        srv1Title:document.getElementById('lpSrv1Title').value.trim(), srv1Desc:document.getElementById('lpSrv1Desc').value.trim(),
-        srv2Title:document.getElementById('lpSrv2Title').value.trim(), srv2Desc:document.getElementById('lpSrv2Desc').value.trim(),
-        srv3Title:document.getElementById('lpSrv3Title').value.trim(), srv3Desc:document.getElementById('lpSrv3Desc').value.trim(),
-        srv4Title:document.getElementById('lpSrv4Title').value.trim(), srv4Desc:document.getElementById('lpSrv4Desc').value.trim()
-      };
-      await setDoc(doc(db, 'settings', 'general'), { ...sysSettings, landing }, { merge:true });
-      const t = document.getElementById('landingSavedToast'); t.classList.remove('hidden'); setTimeout(() => t.classList.add('hidden'), 2500);
+      const landing = { storeName:lpStoreName.value.trim(), subtitle:lpSubtitle.value.trim(), heroTitle:lpHeroTitle.value.trim(), heroDesc:lpHeroDesc.value.trim(), address:lpAddress.value.trim(), phone:lpPhone.value.trim(), email:lpEmail.value.trim(), mapUrl:lpMapUrl.value.trim(), about:lpAbout.value.trim() };
+      await setDoc(doc(db,'settings','general'),{...sysSettings,landing},{merge:true}); const t = document.getElementById('landingSavedToast'); t.classList.remove('hidden'); setTimeout(()=>t.classList.add('hidden'),2500);
     };
+    document.getElementById('tplClosedToday').onclick = () => broadcastInput.value = 'היום בית המרקחת סגור. ניתן להשאיר הזמנות באפליקציה והן ייבדקו מחר.';
+    document.getElementById('tplOpenNow').onclick = () => broadcastInput.value = 'בית המרקחת פתוח כעת! נשמח לטפל בהזמנות ובמרשמים שלכם.';
+    document.getElementById('sendBroadcastBtn').onclick = async () => { if (!broadcastInput.value.trim()) return; await addDoc(collection(db,'broadcasts'),{text:broadcastInput.value.trim(),by:currentEmployee,createdAt:serverTimestamp()}); broadcastInput.value=''; const t = document.getElementById('broadcastToast'); t.classList.remove('hidden'); setTimeout(()=>t.classList.add('hidden'),3000); };
+    document.getElementById('addEmployeeBtn').onclick = async () => { if (!newEmployeeInput.value.trim()) return; await setDoc(doc(db,'settings','general'),{...sysSettings,employees:[...sysSettings.employees,newEmployeeInput.value.trim()]},{merge:true}); newEmployeeInput.value=''; };
+    document.getElementById('saveHoursBtn').onclick = async () => { const hours = {}; dayOrder.forEach(k => hours[k] = { closed:document.querySelector(`.h-closed[data-d="${k}"]`).checked, open:document.querySelector(`.h-open[data-d="${k}"]`).value, close:document.querySelector(`.h-close[data-d="${k}"]`).value }); await setDoc(doc(db,'settings','general'),{...sysSettings,hours},{merge:true}); const t = document.getElementById('hoursSavedToast'); t.classList.remove('hidden'); setTimeout(()=>t.classList.add('hidden'),2500); };
+    document.getElementById('saveCredsBtn').onclick = async () => { await setDoc(doc(db,'settings','general'),{...sysSettings,username:setUsername.value.trim(),password:setPassword.value.trim()},{merge:true}); const t = document.getElementById('credsSavedToast'); t.classList.remove('hidden'); setTimeout(()=>t.classList.add('hidden'),2500); };
 
-    document.getElementById('tplClosedToday').onclick = () => { document.getElementById('broadcastInput').value = 'היום בית המרקחת סגור. ניתן להשאיר הזמנות באפליקציה והן ייבדקו מחר.'; };
-    document.getElementById('tplOpenNow').onclick = () => { document.getElementById('broadcastInput').value = 'בית המרקחת פתוח כעת! נשמח לטפל בהזמנות ובמרשמים שלכם.'; };
-    document.getElementById('sendBroadcastBtn').onclick = async () => {
-      const inp = document.getElementById('broadcastInput'); if (!inp.value.trim()) return;
-      await addDoc(collection(db, 'broadcasts'), { text:inp.value.trim(), by:currentEmployee, createdAt:serverTimestamp() });
-      inp.value = ''; const t = document.getElementById('broadcastToast'); t.classList.remove('hidden'); setTimeout(() => t.classList.add('hidden'), 3000);
-    };
-    document.getElementById('addEmployeeBtn').onclick = async () => {
-      const inp = document.getElementById('newEmployeeInput'); if (!inp.value.trim()) return;
-      await setDoc(doc(db, 'settings', 'general'), { ...sysSettings, employees:[...sysSettings.employees, inp.value.trim()] }, { merge:true }); inp.value = '';
-    };
-    document.getElementById('saveHoursBtn').onclick = async () => {
-      const hours = {}; dayOrder.forEach(k => { hours[k] = { closed:document.querySelector(`.h-closed[data-d="${k}"]`).checked, open:document.querySelector(`.h-open[data-d="${k}"]`).value, close:document.querySelector(`.h-close[data-d="${k}"]`).value }; });
-      await setDoc(doc(db, 'settings', 'general'), { ...sysSettings, hours }, { merge:true });
-      const t = document.getElementById('hoursSavedToast'); t.classList.remove('hidden'); setTimeout(() => t.classList.add('hidden'), 2500);
-    };
-    document.getElementById('saveCredsBtn').onclick = async () => {
-      await setDoc(doc(db, 'settings', 'general'), { ...sysSettings, username:document.getElementById('setUsername').value.trim(), password:document.getElementById('setPassword').value.trim() }, { merge:true });
-      const t = document.getElementById('credsSavedToast'); t.classList.remove('hidden'); setTimeout(() => t.classList.add('hidden'), 2500);
-    };
-
-    function applyAuth() { document.getElementById('loginScreen').classList.toggle('hidden', isLoggedIn); document.getElementById('loggedInLabel').textContent = `מחובר: ${currentEmployee}`; }
+    function applyAuth() { loginScreen.classList.toggle('hidden', isLoggedIn); loggedInLabel.textContent = `מחובר: ${currentEmployee}`; }
     applyAuth();
-    document.getElementById('loginForm').onsubmit = (e) => {
-      e.preventDefault();
-      if (document.getElementById('loginUsername').value.trim() === sysSettings.username && document.getElementById('loginPassword').value.trim() === sysSettings.password) {
-        isLoggedIn = true; currentEmployee = document.getElementById('loginEmployeeSelect').value;
-        sessionStorage.setItem('meni_admin_logged_in', '1'); sessionStorage.setItem('meni_admin_employee', currentEmployee); applyAuth();
-      } else { const err = document.getElementById('loginError'); err.textContent = 'פרטים שגויים'; err.classList.remove('hidden'); }
-    };
-    document.getElementById('logoutBtn').onclick = () => { isLoggedIn = false; sessionStorage.clear(); applyAuth(); };
+    loginForm.onsubmit = (e) => { e.preventDefault(); if (loginUsername.value.trim()===sysSettings.username && loginPassword.value.trim()===sysSettings.password) { isLoggedIn=true; currentEmployee=loginEmployeeSelect.value; sessionStorage.setItem('meni_admin_logged_in','1'); sessionStorage.setItem('meni_admin_employee',currentEmployee); applyAuth(); } else { loginError.textContent='פרטים שגויים'; loginError.classList.remove('hidden'); } };
+    logoutBtn.onclick = () => { isLoggedIn=false; sessionStorage.clear(); applyAuth(); };
+    mobileBackBtn.onclick = () => ordersLayout.classList.remove('mobile-show-detail');
 
-    document.getElementById('toggleSettingsBtn').onclick = () => { const show = document.getElementById('settingsView').classList.contains('hidden'); document.getElementById('settingsView').classList.toggle('hidden', !show); document.getElementById('ordersLayout').classList.toggle('hidden', show); };
-    document.getElementById('backFromSettingsBtn').onclick = () => { document.getElementById('settingsView').classList.add('hidden'); document.getElementById('ordersLayout').classList.remove('hidden'); };
-    document.getElementById('mobileBackBtn').onclick = () => document.getElementById('ordersLayout').classList.remove('mobile-show-detail');
-
-    let allOrders = [], selectedOrderId = null, selectedOrder = null, unsubChat = null;
+    // Orders & Customers State
+    let allOrders = [], allUsers = [], selectedOrderId = null, selectedOrder = null, selectedCustomerKey = null, unsubChat = null;
     const knownOrderIds = new Set(); let firstOrdersSnap = true;
+
     onSnapshot(query(collection(db, 'orders'), orderBy('createdAt', 'desc')), (snap) => {
-      snap.docChanges().forEach(ch => { if (!firstOrdersSnap && ch.type === 'added' && !knownOrderIds.has(ch.doc.id)) { const o = ch.doc.data(); notifyAdmin('הזמנה חדשה!', `${o.fullName} (${o.orderCode})`); } });
+      snap.docChanges().forEach(ch => { if (!firstOrdersSnap && ch.type==='added' && !knownOrderIds.has(ch.doc.id)) { const o = ch.doc.data(); notifyAdmin('הזמנה חדשה!', `${o.fullName} (${o.orderCode})`); } });
       snap.docs.forEach(d => knownOrderIds.add(d.id)); firstOrdersSnap = false;
       allOrders = snap.docs.map(d => ({ id:d.id, ...d.data() }));
-      document.getElementById('statTotal').textContent = `סה"כ: ${allOrders.length}`;
-      document.getElementById('statNew').textContent = `חדשות: ${allOrders.filter(o => o.status === 'new').length}`;
+      statTotal.textContent = `סה"כ: ${allOrders.length}`;
+      statNew.textContent = `חדשות: ${allOrders.filter(o=>o.status==='new').length}`;
       renderList();
-      if (selectedOrderId) { const cur = allOrders.find(o => o.id === selectedOrderId); if (cur) { selectedOrder = cur; populateDetail(cur); } }
+      if (!customersView.classList.contains('hidden')) renderCustomers();
+      if (selectedOrderId) { const cur = allOrders.find(o=>o.id===selectedOrderId); if (cur) { selectedOrder=cur; populateDetail(cur); } }
     });
 
-    function renderList() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase(), f = document.getElementById('statusFilter').value;
-      const items = allOrders.filter(o => (f==='all'||o.status===f) && (!q||(o.fullName||'').toLowerCase().includes(q)||(o.phone||'').includes(q)||(o.orderCode||'').toLowerCase().includes(q)));
-      const list = document.getElementById('ordersList');
-      list.innerHTML = items.map(o => `<div class="order-item ${o.id===selectedOrderId?'active':''}" data-id="${o.id}"><strong>${escapeHtml(o.fullName)}</strong> <span style="float:left; font-size:12px;">${escapeHtml(o.orderCode)}</span><div style="font-size:12px; color:var(--muted);">${escapeHtml(o.phone)} • <span class="badge">${o.status}</span></div></div>`).join('');
-      list.querySelectorAll('.order-item').forEach(el => el.onclick = () => selectOrder(allOrders.find(x => x.id === el.dataset.id)));
+    onSnapshot(collection(db, 'users'), (snap) => {
+      allUsers = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+      if (!customersView.classList.contains('hidden')) renderCustomers();
+    });
+
+    function buildCustomers() {
+      const map = new Map();
+      allUsers.forEach(u => {
+        const key = u.uid || u.id;
+        map.set(key, { key, docId:u.id, name:`${u.firstName||''} ${u.lastName||''}`.trim()||u.email||key, phone:u.phone||'', email:u.email||'', defaultAddress:u.defaultAddress||'', adminNotes:u.adminNotes||'', orders:[] });
+      });
+      allOrders.forEach(o => {
+        const key = o.userId || `phone:${o.phone||o.fullName}`;
+        if (!map.has(key)) map.set(key, { key, docId:null, name:o.fullName||key, phone:o.phone||'', email:o.userEmail||'', defaultAddress:o.address||'', adminNotes:'', orders:[] });
+        const c = map.get(key);
+        if (!c.phone && o.phone) c.phone = o.phone;
+        if (!c.defaultAddress && o.address) c.defaultAddress = o.address;
+        c.orders.push(o);
+      });
+      return Array.from(map.values()).sort((a,b) => b.orders.length - a.orders.length);
     }
-    document.getElementById('searchInput').oninput = renderList; document.getElementById('statusFilter').onchange = renderList;
+
+    function renderCustomers() {
+      const list = buildCustomers();
+      statCustomers.textContent = `לקוחות: ${list.length}`;
+      const q = custSearchInput.value.trim().toLowerCase();
+      const filtered = list.filter(c => !q || c.name.toLowerCase().includes(q) || (c.phone||'').includes(q) || (c.email||'').toLowerCase().includes(q));
+      customersList.innerHTML = filtered.map(c => `<div class="cust-item ${c.key===selectedCustomerKey?'active':''}" data-k="${escapeHtml(c.key)}">
+        <strong>${escapeHtml(c.name)}</strong> <span class="badge" style="float:left;">${c.orders.length} הזמנות</span>
+        <div style="font-size:12px; color:var(--muted);">${escapeHtml(c.phone||'-')} • ${escapeHtml(c.email||'אורח')}</div>
+      </div>`).join('') || '<div style="color:var(--muted);">אין לקוחות תואמים</div>';
+      customersList.querySelectorAll('.cust-item').forEach(el => el.onclick = () => { selectedCustomerKey = el.dataset.k; renderCustomers(); renderCustomerDetail(list.find(x=>x.key===selectedCustomerKey)); });
+    }
+    custSearchInput.oninput = renderCustomers;
+
+    function renderCustomerDetail(c) {
+      if (!c) return;
+      const delCount = c.orders.filter(o=>o.deliveryType==='delivery').length;
+      const digits = (c.phone||'').replace(/\D/g,''); const waDigits = digits.startsWith('0')?'972'+digits.slice(1):digits;
+      customerDetailCard.innerHTML = `
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <div><h3>${escapeHtml(c.name)}</h3><div style="font-size:13px; color:var(--muted);">${escapeHtml(c.email||'ללא חשבון Google')}</div></div>
+          <div style="display:flex; gap:8px;">
+            ${digits?`<a class="btn btn-wa" href="https://wa.me/${waDigits}" target="_blank">וואטסאפ</a>`:''}
+          </div>
+        </div>
+        <div class="info-row"><span>טלפון:</span><strong>${escapeHtml(c.phone||'-')}</strong></div>
+        <div class="info-row"><span>כתובת ברירת מחדל:</span><strong>${escapeHtml(c.defaultAddress||'-')}</strong></div>
+        <div class="info-row"><span>סה"כ הזמנות / משלוחים:</span><strong>${c.orders.length} / ${delCount}</strong></div>
+        ${c.docId?`<div class="field" style="margin-top:12px;"><label>הערה פנימית ללקוח (CRM)</label><textarea id="custAdminNotes" class="textarea" rows="2">${escapeHtml(c.adminNotes)}</textarea><button class="btn btn-primary" style="margin-top:6px;" id="saveCustNotesBtn">שמור הערה</button></div>`:''}
+        <h3 style="margin-top:16px;">היסטוריית הזמנות</h3>
+        ${c.orders.map(o => `<div class="order-item" style="margin-bottom:8px;" data-oid="${o.id}">
+          <strong>${escapeHtml(o.orderCode)}</strong> • <span class="badge">${escapeHtml(o.status)}</span>
+          <div style="font-size:12px; color:var(--muted);">${escapeHtml(o.deliveryType==='delivery'?'משלוח: '+o.address:'איסוף')} • ${escapeHtml(o.notes||'')}</div>
+        </div>`).join('')}
+      `;
+      if (c.docId) {
+        document.getElementById('saveCustNotesBtn').onclick = async () => {
+          await setDoc(doc(db,'users',c.docId),{adminNotes:document.getElementById('custAdminNotes').value.trim()},{merge:true});
+          notifyAdmin('נשמר', `הערה עודכנה עבור ${c.name}`);
+        };
+      }
+      customerDetailCard.querySelectorAll('[data-oid]').forEach(el => el.onclick = () => { setTab('orders'); selectOrder(allOrders.find(x=>x.id===el.dataset.oid)); });
+    }
+
+    function renderList() {
+      const q = searchInput.value.trim().toLowerCase(), f = statusFilter.value;
+      const items = allOrders.filter(o => (f==='all'||o.status===f) && (!q||(o.fullName||'').toLowerCase().includes(q)||(o.phone||'').includes(q)||(o.orderCode||'').toLowerCase().includes(q)));
+      ordersList.innerHTML = items.map(o => `<div class="order-item ${o.id===selectedOrderId?'active':''}" data-id="${o.id}"><strong>${escapeHtml(o.fullName)}</strong> <span style="float:left; font-size:12px;">${escapeHtml(o.orderCode)}</span><div style="font-size:12px; color:var(--muted);">${escapeHtml(o.phone)} • <span class="badge">${o.status}</span></div></div>`).join('');
+      ordersList.querySelectorAll('.order-item').forEach(el => el.onclick = () => selectOrder(allOrders.find(x=>x.id===el.dataset.id)));
+    }
+    searchInput.oninput = renderList; statusFilter.onchange = renderList;
 
     function selectOrder(o) {
       if (!o) return; selectedOrderId = o.id; selectedOrder = o; renderList();
-      document.getElementById('ordersLayout').classList.add('mobile-show-detail');
-      document.getElementById('emptyState').style.display = 'none'; document.getElementById('orderDetail').style.display = 'block';
+      ordersLayout.classList.add('mobile-show-detail'); emptyState.style.display='none'; orderDetail.style.display='block';
       populateDetail(o); subscribeChat(o.id);
     }
     function populateDetail(o) {
-      document.getElementById('dCode').textContent = o.orderCode; document.getElementById('dName').textContent = o.fullName; document.getElementById('dPhone').textContent = o.phone;
-      document.getElementById('dDeliveryType').textContent = o.deliveryType==='delivery'?'🛵 משלוח':'🏪 איסוף';
-      document.getElementById('dAddressRow').style.display = o.deliveryType==='delivery'?'flex':'none';
-      document.getElementById('dAddress').textContent = o.address||'-'; document.getElementById('dNotes').textContent = o.notes||'-';
-      document.getElementById('dStatusBadge').textContent = o.status; document.getElementById('updateStatusSelect').value = o.status; document.getElementById('deliveryPriceInput').value = o.deliveryPrice||'';
-      const rx = document.getElementById('rxContainer');
-      if (o.prescription?.base64) rx.innerHTML = o.prescription.type?.startsWith('image/') ? `<img src="${o.prescription.base64}" style="max-width:100%; max-height:200px; border-radius:8px;" />` : `<a href="${o.prescription.base64}" download="prescription.pdf" class="btn btn-primary">הורד PDF</a>`;
-      else rx.textContent = 'אין מרשם';
+      dCode.textContent=o.orderCode; dName.textContent=o.fullName; dPhone.textContent=o.phone; dEmail.textContent=o.userEmail||'אורח';
+      dDeliveryType.textContent=o.deliveryType==='delivery'?'🛵 משלוח':'🏪 איסוף'; dAddressRow.style.display=o.deliveryType==='delivery'?'flex':'none';
+      dAddress.textContent=o.address||'-'; dNotes.textContent=o.notes||'-'; dStatusBadge.textContent=o.status;
+      updateStatusSelect.value=o.status; deliveryPriceInput.value=o.deliveryPrice||'';
+      if (o.prescription?.base64) rxContainer.innerHTML = o.prescription.type?.startsWith('image/') ? `<img src="${o.prescription.base64}" style="max-width:100%; max-height:200px; border-radius:8px;" />` : `<a href="${o.prescription.base64}" download="prescription.pdf" class="btn btn-primary">הורד PDF</a>`;
+      else rxContainer.textContent='אין מרשם';
     }
     function subscribeChat(orderId) {
       if (unsubChat) unsubChat(); const seen = new Set(); let firstSnap = true;
-      unsubChat = onSnapshot(query(collection(db, 'orders', orderId, 'messages'), orderBy('createdAt', 'asc')), (snap) => {
-        const box = document.getElementById('adminChatMessages'); box.innerHTML = '';
+      unsubChat = onSnapshot(query(collection(db,'orders',orderId,'messages'),orderBy('createdAt','asc')), (snap) => {
+        adminChatMessages.innerHTML = '';
         snap.forEach(d => {
-          const m = d.data(); if (!firstSnap && !seen.has(d.id) && m.sender === 'customer') notifyAdmin(`הודעה מ-${selectedOrder?.fullName||'לקוח'}`, m.text);
-          seen.add(d.id); const div = document.createElement('div'); div.className = `msg ${m.sender}`;
-          const t = m.createdAt ? new Date(m.createdAt.toMillis()).toLocaleTimeString('he-IL', { hour:'2-digit', minute:'2-digit' }) : '';
-          div.innerHTML = `${escapeHtml(m.text)}<span class="msg-meta">${escapeHtml(m.sender==='admin'?(m.senderName||'ניהול'):'לקוח')} • ${t}</span>`;
-          box.appendChild(div);
+          const m = d.data(); if (!firstSnap && !seen.has(d.id) && m.sender==='customer') notifyAdmin(`הודעה מ-${selectedOrder?.fullName||'לקוח'}`, m.text);
+          seen.add(d.id); const div = document.createElement('div'); div.className=`msg ${m.sender}`;
+          const tm = m.createdAt ? new Date(m.createdAt.toMillis()).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}) : '';
+          div.innerHTML = `${escapeHtml(m.text)}<span class="msg-meta">${escapeHtml(m.sender==='admin'?(m.senderName||'ניהול'):'לקוח')} • ${tm}</span>`;
+          adminChatMessages.appendChild(div);
         });
-        firstSnap = false; box.scrollTop = box.scrollHeight;
+        firstSnap=false; adminChatMessages.scrollTop=adminChatMessages.scrollHeight;
       });
     }
-    document.getElementById('adminChatForm').onsubmit = async (e) => { e.preventDefault(); const inp = document.getElementById('adminChatInput'); if (!inp.value.trim()||!selectedOrderId) return; await addDoc(collection(db,'orders',selectedOrderId,'messages'),{sender:'admin',senderName:`בית מרקחת מני (${currentEmployee})`,text:inp.value.trim(),createdAt:serverTimestamp()}); inp.value=''; };
-    document.getElementById('saveStatusBtn').onclick = async () => { if (selectedOrderId) await updateDoc(doc(db,'orders',selectedOrderId),{status:document.getElementById('updateStatusSelect').value,updatedAt:serverTimestamp()}); };
-    document.getElementById('savePriceBtn').onclick = async () => { const p = document.getElementById('deliveryPriceInput').value.trim(); if (!selectedOrderId||!p) return; await updateDoc(doc(db,'orders',selectedOrderId),{deliveryPrice:p,status:'waiting_price',updatedAt:serverTimestamp()}); await addDoc(collection(db,'orders',selectedOrderId,'messages'),{sender:'admin',senderName:`בית מרקחת מני (${currentEmployee})`,text:`עלות המשלוח לכתובת ${selectedOrder.address} היא ${p} ₪.`,createdAt:serverTimestamp()}); };
-    document.getElementById('openWaBtn').onclick = () => {
-      if (!selectedOrder) return;
-      let digits = (selectedOrder.phone||'').replace(/\D/g,''); if (digits.startsWith('0')) digits = '972'+digits.slice(1);
-      const map = { price:`שלום ${selectedOrder.firstName}, עלות המשלוח להזמנה ${selectedOrder.orderCode} היא ${selectedOrder.deliveryPrice||'XX'} ₪.`, ready_pickup:`שלום ${selectedOrder.firstName}, ההזמנה ${selectedOrder.orderCode} מוכנה לאיסוף!`, ready_delivery:`שלום ${selectedOrder.firstName}, ההזמנה ${selectedOrder.orderCode} יצאה למשלוח.`, missing_rx:`שלום ${selectedOrder.firstName}, נדרש צילום מרשם ברור יותר להזמנה ${selectedOrder.orderCode}.` };
-      window.open(`https://wa.me/${digits}?text=${encodeURIComponent(map[document.getElementById('waTemplateSelect').value]||'')}`, '_blank');
-    };
+    adminChatForm.onsubmit = async (e) => { e.preventDefault(); if (!adminChatInput.value.trim()||!selectedOrderId) return; await addDoc(collection(db,'orders',selectedOrderId,'messages'),{sender:'admin',senderName:`בית מרקחת מני (${currentEmployee})`,text:adminChatInput.value.trim(),createdAt:serverTimestamp()}); adminChatInput.value=''; };
+    saveStatusBtn.onclick = async () => { if (selectedOrderId) await updateDoc(doc(db,'orders',selectedOrderId),{status:updateStatusSelect.value,updatedAt:serverTimestamp()}); };
+    savePriceBtn.onclick = async () => { const p = deliveryPriceInput.value.trim(); if (!selectedOrderId||!p) return; await updateDoc(doc(db,'orders',selectedOrderId),{deliveryPrice:p,status:'waiting_price',updatedAt:serverTimestamp()}); await addDoc(collection(db,'orders',selectedOrderId,'messages'),{sender:'admin',senderName:`בית מרקחת מני (${currentEmployee})`,text:`עלות המשלוח לכתובת ${selectedOrder.address} היא ${p} ₪.`,createdAt:serverTimestamp()}); };
+    openWaBtn.onclick = () => { if (!selectedOrder) return; let digits=(selectedOrder.phone||'').replace(/\D/g,''); if(digits.startsWith('0')) digits='972'+digits.slice(1); const map={price:`שלום ${selectedOrder.firstName}, עלות המשלוח להזמנה ${selectedOrder.orderCode} היא ${selectedOrder.deliveryPrice||'XX'} ₪.`,ready_pickup:`שלום ${selectedOrder.firstName}, ההזמנה ${selectedOrder.orderCode} מוכנה לאיסוף!`,ready_delivery:`שלום ${selectedOrder.firstName}, ההזמנה ${selectedOrder.orderCode} יצאה למשלוח.`,missing_rx:`שלום ${selectedOrder.firstName}, נדרש צילום מרשם ברור יותר להזמנה ${selectedOrder.orderCode}.`}; window.open(`https://wa.me/${digits}?text=${encodeURIComponent(map[waTemplateSelect.value]||'')}`,'_blank'); };
     function escapeHtml(s) { return (s||'').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
   </script>
 </body>
