@@ -139,8 +139,8 @@
     .order-history-item { border:1.5px solid var(--border); border-radius:16px; padding:14px 16px; margin-bottom:10px; background:#f8fafc; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
     .order-banner { background:linear-gradient(135deg,#0f766e,#0284c7); color:#fff; border-radius:14px; padding:16px 18px; margin-bottom:14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
     .status-badge { background:rgba(255,255,255,0.22); padding:5px 12px; border-radius:99px; font-size:12px; font-weight:700; }
-    .price-pill { background:#fef3c7; color:#92400e; border:1px solid #fde68a; padding:12px 16px; border-radius:12px; font-size:15px; font-weight:700; margin-bottom:14px; display:flex; justify-content:space-between; }
-    .chat-box { border:1.5px solid var(--border); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; height:340px; background:#f8fafc; }
+    .price-pill { background:#fef3c7; color:#92400e; border:1px solid #fde68a; padding:12px 16px; border-radius:12px; font-size:14px; font-weight:800; margin-bottom:14px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; }
+    .chat-box { border:1.5px solid var(--border); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; height:360px; background:#f8fafc; }
     .chat-header { background:#fff; padding:11px 14px; border-bottom:1px solid var(--border); font-weight:700; font-size:14px; }
     .online-dot { width:9px; height:9px; border-radius:50%; background:var(--success); display:inline-block; margin-inline-end:6px; }
     .chat-messages { flex:1; padding:12px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; }
@@ -281,7 +281,7 @@
         </div>
         <div class="field"><label><span data-i18n="email">אימייל</span> <span class="req">*</span></label><input type="email" id="authEmail" class="input" required /></div>
         <div class="field"><label><span data-i18n="phone">טלפון</span> <span class="req">*</span></label><input type="tel" id="authPhone" class="input" required /></div>
-        <div class="field"><label><span data-i18n="defaultAddress">כתובת ברירת מחדל למשלוח</span></label><input type="text" id="authAddress" class="input" /></div>
+        <div class="field"><label data-i18n="defaultAddress">כתובת ברירת מחדל למשלוח</label><input type="text" id="authAddress" class="input" /></div>
         <button type="submit" class="btn-primary" data-i18n="continueAccount">המשך לחשבון</button>
       </form>
       <button type="button" class="btn-google" id="googleSignInBtn">G <span data-i18n="googleSignIn">התחברות עם Google</span></button>
@@ -376,7 +376,11 @@
         <div><div style="font-size:12px; opacity:0.85;" data-i18n="orderNum">מספר הזמנה</div><div style="font-size:20px; font-weight:800;" id="displayOrderCode">MN-0000</div></div>
         <div class="status-badge" id="displayStatus">חדשה</div>
       </div>
-      <div id="deliveryPriceBox" class="price-pill hidden"><span data-i18n="deliveryCost">🛵 עלות משלוח:</span><span id="displayDeliveryPrice"></span></div>
+      <div id="deliveryPriceBox" class="price-pill hidden"><span data-i18n="pricingSummary">סיכום מחירים:</span><span id="displayDeliveryPrice"></span></div>
+      <div id="receiptDownloadBar" class="alert alert-ok hidden" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span>🧾 קבלת PDF זמינה להורדה</span>
+        <a id="receiptDownloadLink" class="btn-chip" href="#" download="receipt.pdf">⬇ הורד קבלה</a>
+      </div>
       <div class="alert alert-info" id="orderSummaryText"></div>
       <div class="chat-box">
         <div class="chat-header"><span class="online-dot"></span><span data-i18n="chatTitle">צ'אט עם בית מרקחת מני</span></div>
@@ -438,7 +442,7 @@
         pickup:"איסוף מהחנות", delivery:"משלוח עד הבית", addressField:"כתובת למשלוח",
         uploadLabel:"העלאת מרשם (תמונה או PDF)", uploadHint:"לחץ להעלאת קובץ מרשם", removeFile:"הסר",
         notesLabel:"פירוט תרופות / הערות", submitOrder:"שלח הזמנה", orderNum:"מספר הזמנה",
-        deliveryCost:"🛵 עלות משלוח:", chatTitle:"צ'אט עם בית מרקחת מני", chatPlaceholder:"כתוב הודעה...", send:"שלח",
+        pricingSummary:"סיכום מחירים:", chatTitle:"צ'אט עם בית מרקחת מני", chatPlaceholder:"כתוב הודעה...", send:"שלח",
         you:"אתה", pharmacy:"בית מרקחת מני", noOrders:"עדיין אין הזמנות בחשבון.", openChat:"פתח צ'אט", reorder:"הזמן שוב",
         unauthorizedDomain:"הדומיין הנוכחי לא מורשה ב-Firebase ל-Google Sign-In.",
         days:{ sun:"ראשון", mon:"שני", tue:"שלישי", wed:"רביעי", thu:"חמישי", fri:"שישי", sat:"שבת" },
@@ -472,7 +476,7 @@
         pickup:"Store Pickup", delivery:"Home Delivery", addressField:"Delivery Address",
         uploadLabel:"Upload Prescription", uploadHint:"Click to upload file", removeFile:"Remove",
         notesLabel:"Medications / Notes", submitOrder:"Submit Order", orderNum:"Order Number",
-        deliveryCost:"🛵 Delivery Fee:", chatTitle:"Chat with Meni Pharmacy", chatPlaceholder:"Type a message...", send:"Send",
+        pricingSummary:"Pricing Summary:", chatTitle:"Chat with Meni Pharmacy", chatPlaceholder:"Type a message...", send:"Send",
         you:"You", pharmacy:"Meni Pharmacy", noOrders:"No orders yet.", openChat:"Open Chat", reorder:"Order Again",
         unauthorizedDomain:"This domain is not authorized in Firebase for Google Sign-In.",
         days:{ sun:"Sun", mon:"Mon", tue:"Tue", wed:"Wed", thu:"Thu", fri:"Fri", sat:"Sat" },
@@ -506,7 +510,7 @@
         pickup:"Retrait", delivery:"Livraison", addressField:"Adresse de livraison",
         uploadLabel:"Ordonnance", uploadHint:"Importer un fichier", removeFile:"Supprimer",
         notesLabel:"Médicaments / Remarques", submitOrder:"Envoyer", orderNum:"N° commande",
-        deliveryCost:"🛵 Livraison :", chatTitle:"Chat Pharmacie Meni", chatPlaceholder:"Message...", send:"Envoyer",
+        pricingSummary:"Tarif :", chatTitle:"Chat Pharmacie Meni", chatPlaceholder:"Message...", send:"Envoyer",
         you:"Vous", pharmacy:"Pharmacie Meni", noOrders:"Aucune commande.", openChat:"Ouvrir le chat", reorder:"Commander à nouveau",
         unauthorizedDomain:"Domaine non autorisé dans Firebase pour Google Sign-In.",
         days:{ sun:"Dim", mon:"Lun", tue:"Mar", wed:"Mer", thu:"Jeu", fri:"Ven", sat:"Sam" },
@@ -539,6 +543,13 @@
       if (latestSettingsDoc) renderSettingsUI(latestSettingsDoc);
     }
     document.querySelectorAll('.lang-btn').forEach(b => b.onclick = () => applyLanguage(b.dataset.lang));
+
+    enableNotifBtn.onclick = async () => {
+      if ('Notification' in window) {
+        const p = await Notification.requestPermission();
+        if (p === 'granted') { enableNotifBtn.textContent = t('notifActive'); enableNotifBtn.classList.add('enabled'); }
+      }
+    };
 
     function renderAvatarUI() {
       const logged = Boolean(account);
@@ -670,14 +681,18 @@
       const orders = Array.from(map.values()).sort((a,b) => (b.createdAt?.toMillis?.()||0) - (a.createdAt?.toMillis?.()||0));
       if (!orders.length) { box.innerHTML = `<div class="alert alert-info">${t('noOrders')}</div>`; return; }
       const byId = Object.fromEntries(orders.map(o => [o.id, o]));
-      box.innerHTML = orders.map(o => `<div class="order-history-item">
-        <div><strong>${escapeHtml(o.orderCode)}</strong> • <span class="status-badge" style="background:#e2e8f0; color:#0f172a;">${escapeHtml(t('statuses')[o.status]||o.status)}</span>
-        <div style="font-size:12px; color:var(--muted);">${escapeHtml(o.deliveryType==='delivery'?o.address:t('pickup'))}${o.notes?' • '+escapeHtml(o.notes):''}</div></div>
-        <div style="display:flex; gap:6px;">
-          <button class="btn-chip" data-open="${o.id}">${t('openChat')}</button>
-          <button class="btn-chip" data-reorder="${o.id}">${t('reorder')}</button>
-        </div>
-      </div>`).join('');
+      box.innerHTML = orders.map(o => {
+        const op = Number(o.orderPrice||0), dp = o.deliveryType==='delivery'?Number(o.deliveryPrice||0):0;
+        const priceTxt = (op||dp) ? ` • ${op+dp} ₪` : '';
+        return `<div class="order-history-item">
+          <div><strong>${escapeHtml(o.orderCode)}</strong> • <span class="status-badge" style="background:#e2e8f0; color:#0f172a;">${escapeHtml(t('statuses')[o.status]||o.status)}</span>
+          <div style="font-size:12px; color:var(--muted);">${escapeHtml(o.deliveryType==='delivery'?o.address:t('pickup'))}${priceTxt}</div></div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-chip" data-open="${o.id}">${t('openChat')}</button>
+            <button class="btn-chip" data-reorder="${o.id}">${t('reorder')}</button>
+          </div>
+        </div>`;
+      }).join('');
       box.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openOrderView(b.dataset.open));
       box.querySelectorAll('[data-reorder]').forEach(b => b.onclick = () => {
         const o = byId[b.dataset.reorder]; if (!o) return;
@@ -705,6 +720,15 @@
       const enc = encodeURIComponent(addr);
       lpWazeLink.href = `https://waze.com/ul?q=${enc}&navigate=yes`;
       lpMapLink.href = lp.mapUrl || `https://maps.google.com/?q=${enc}`;
+
+      // Show or hide broadcast banner based on admin toggle
+      if (d.broadcastActive && d.broadcastText) {
+        broadcastStrip.className = 'status-strip broadcast';
+        broadcastStrip.textContent = `📢 ${d.broadcastText}`;
+      } else {
+        broadcastStrip.classList.add('hidden');
+      }
+
       if (!d.hours) { closedStrip.classList.add('hidden'); return; }
       const now = new Date(), todayKey = dayKeys[now.getDay()];
       hoursList.innerHTML = dayKeys.map(k => { const h = d.hours[k]||{open:'08:00',close:'20:00',closed:false}; return `<li class="${k===todayKey?'today':''}"><span>${t('days')[k]}</span><span>${h.closed?t('closedDay'):`${h.open}–${h.close}`}</span></li>`; }).join('');
@@ -718,14 +742,6 @@
     }
     onSnapshot(doc(db,'settings','general'),(snap)=>{ if(snap.exists()){ latestSettingsDoc=snap.data(); renderSettingsUI(latestSettingsDoc); } });
     copyAddressBtn.onclick = async () => { try { await navigator.clipboard.writeText(lpAddressText.textContent.trim()); } catch (_) {} };
-
-    let firstBroadcast = true; const lastB = localStorage.getItem('meni_last_broadcast_id') || '';
-    onSnapshot(query(collection(db,'broadcasts'),orderBy('createdAt','desc'),limit(1)),(snap)=>{
-      if(snap.empty) return; const s = snap.docs[0], data = s.data();
-      broadcastStrip.className = 'status-strip broadcast'; broadcastStrip.textContent = `📢 ${data.text||''}`;
-      if(!firstBroadcast && s.id!==lastB){ const div = document.createElement('div'); div.className='toast broadcast'; div.innerHTML=`<div><strong>📢 ${escapeHtml(t('pharmacy'))}</strong><span>${escapeHtml(data.text||'')}</span></div><button>&times;</button>`; div.querySelector('button').onclick=()=>div.remove(); toastStack.appendChild(div); }
-      firstBroadcast=false; localStorage.setItem('meni_last_broadcast_id',s.id);
-    });
 
     // Order & Chat
     let selectedFileData = null, activeOrderId = null, unsubOrder = null, unsubMessages = null;
@@ -745,7 +761,7 @@
       const updatedAcc={...account,firstName:fn,lastName:ln,phone:ph,defaultAddress:(delType==='delivery'&&addr&&saveAddrToProfile.checked)?addr:account.defaultAddress};
       saveAccount(updatedAcc);
       try{ await setDoc(doc(db,'users',updatedAcc.uid),{...updatedAcc,updatedAt:serverTimestamp()},{merge:true}); }catch(_){}
-      const ref=await addDoc(collection(db,'orders'),{ userId:updatedAcc.uid, userEmail:(updatedAcc.email||'').toLowerCase(), orderCode, firstName:fn, lastName:ln, fullName:`${fn} ${ln}`, phone:ph, deliveryType:delType, address:addr, notes:notes.value.trim(), prescription:selectedFileData||null, status:'new', readByAdmin:false, deliveryPrice:'', createdAt:serverTimestamp(), updatedAt:serverTimestamp() });
+      const ref=await addDoc(collection(db,'orders'),{ userId:updatedAcc.uid, userEmail:(updatedAcc.email||'').toLowerCase(), orderCode, firstName:fn, lastName:ln, fullName:`${fn} ${ln}`, phone:ph, deliveryType:delType, address:addr, notes:notes.value.trim(), prescription:selectedFileData||null, status:'new', readByAdmin:false, orderPrice:'', deliveryPrice:'', createdAt:serverTimestamp(), updatedAt:serverTimestamp() });
       await addDoc(collection(db,'orders',ref.id,'messages'),{sender:'admin',senderName:t('pharmacy'),text:orderCode,createdAt:serverTimestamp()});
       openOrderView(ref.id);
     };
@@ -756,11 +772,34 @@
       unsubOrder=onSnapshot(doc(db,'orders',orderId),(snap)=>{
         if(!snap.exists()) return; const d=snap.data();
         displayOrderCode.textContent=d.orderCode; displayStatus.textContent=t('statuses')[d.status]||d.status;
-        if(d.deliveryType==='delivery'&&d.deliveryPrice){deliveryPriceBox.classList.remove('hidden');displayDeliveryPrice.textContent=d.deliveryPrice+' ₪';}else deliveryPriceBox.classList.add('hidden');
+        const op = Number(d.orderPrice||0), dp = d.deliveryType==='delivery'?Number(d.deliveryPrice||0):0;
+        if(op || dp){
+          deliveryPriceBox.classList.remove('hidden');
+          displayDeliveryPrice.textContent=`הזמנה ${op} ₪${d.deliveryType==='delivery'?` + משלוח ${dp} ₪`:''} (סה"כ ${op+dp} ₪)`;
+        } else {
+          deliveryPriceBox.classList.add('hidden');
+        }
+        if(d.receiptPdfBase64){
+          receiptDownloadBar.classList.remove('hidden');
+          receiptDownloadLink.href = d.receiptPdfBase64;
+          receiptDownloadLink.download = `receipt-${d.orderCode}.pdf`;
+        } else {
+          receiptDownloadBar.classList.add('hidden');
+        }
         orderSummaryText.textContent=`${d.fullName} | ${d.phone} | ${d.deliveryType==='delivery'?t('delivery')+': '+d.address:t('pickup')}`;
       });
       unsubMessages=onSnapshot(query(collection(db,'orders',orderId,'messages'),orderBy('createdAt','asc')),(snap)=>{
-        chatMessages.innerHTML=''; snap.forEach(d=>{ const m=d.data(), div=document.createElement('div'); div.className=`msg ${m.sender}`; const tm=m.createdAt?new Date(m.createdAt.toMillis()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):''; div.innerHTML=`${escapeHtml(m.text)}<span class="msg-meta">${escapeHtml(m.sender==='admin'?(m.senderName||t('pharmacy')):t('you'))} • ${tm}</span>`; chatMessages.appendChild(div); }); chatMessages.scrollTop=chatMessages.scrollHeight;
+        chatMessages.innerHTML='';
+        snap.forEach(d=>{
+          const m=d.data(), div=document.createElement('div'); div.className=`msg ${m.sender}`;
+          const tm=m.createdAt?new Date(m.createdAt.toMillis()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'';
+          const pdfLink = m.receiptPdfBase64
+            ? `<div style="margin-top:6px;"><a href="${m.receiptPdfBase64}" download="receipt-${escapeHtml(displayOrderCode.textContent)}.pdf" style="color:inherit; font-weight:800; text-decoration:underline;">⬇ הורד קבלת PDF</a></div>`
+            : '';
+          div.innerHTML=`${escapeHtml(m.text)}${pdfLink}<span class="msg-meta">${escapeHtml(m.sender==='admin'?(m.senderName||t('pharmacy')):t('you'))} • ${tm}</span>`;
+          chatMessages.appendChild(div);
+        });
+        chatMessages.scrollTop=chatMessages.scrollHeight;
       });
     }
     chatForm.onsubmit = async (e) => { e.preventDefault(); if(!chatInput.value.trim()||!activeOrderId) return; await addDoc(collection(db,'orders',activeOrderId,'messages'),{sender:'customer',text:chatInput.value.trim(),createdAt:serverTimestamp()}); chatInput.value=''; };
