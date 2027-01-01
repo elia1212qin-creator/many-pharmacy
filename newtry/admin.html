@@ -93,6 +93,7 @@
     @media (max-width:600px) { .grid-2 { grid-template-columns:1fr; } }
 
     .btn { padding:9px 14px; border:none; border-radius:11px; font-size:13px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px; text-decoration:none; }
+    .btn:disabled { opacity:0.6; cursor:not-allowed; }
     .btn-primary { background:linear-gradient(135deg,#14b8a6,#0d9488); color:#fff; }
     .btn-wa { background:var(--wa); color:#fff; }
     .btn-outline { background:#fff; border:1.5px solid #cbd5e1; color:var(--ink); }
@@ -299,7 +300,7 @@
               <div class="chat-messages" id="adminChatMessages"></div>
               <form class="chat-form" id="adminChatForm">
                 <input type="text" id="adminChatInput" placeholder="כתוב הודעה..." autocomplete="off" />
-                <button type="submit" class="btn btn-primary">שלח</button>
+                <button type="submit" class="btn btn-primary" id="adminChatSendBtn">שלח</button>
               </form>
             </div>
           </div>
@@ -508,18 +509,19 @@
 
     onSnapshot(doc(db,'settings','general'),(snap)=>{
       if(snap.exists()){ const d=snap.data(); sysSettings={ username:d.username||'Admin', password:d.password||'1234', employees:d.employees?.length?d.employees:['מני (מנהל)'], hours:d.hours||{...defaultHours}, landing:d.landing||{ phone:BUSINESS_PHONE }, broadcastActive:Boolean(d.broadcastActive), broadcastText:d.broadcastText||'' }; }
-      broadcastInput.value = sysSettings.broadcastText || '';
+      if (document.activeElement !== broadcastInput) broadcastInput.value = sysSettings.broadcastText || '';
       const lp = sysSettings.landing || {};
-      lpStoreName.value = lp.storeName || 'בית מרקחת מני';
-      lpSubtitle.value = lp.subtitle || '';
-      lpHeroTitle.value = lp.heroTitle || 'בריאות מדויקת.\nשירות אישי.';
-      lpHeroDesc.value = lp.heroDesc || '';
-      lpPhone.value = lp.phone || BUSINESS_PHONE;
+      if (document.activeElement !== lpStoreName) lpStoreName.value = lp.storeName || 'בית מרקחת מני';
+      if (document.activeElement !== lpSubtitle) lpSubtitle.value = lp.subtitle || '';
+      if (document.activeElement !== lpHeroTitle) lpHeroTitle.value = lp.heroTitle || 'בריאות מדויקת.\nשירות אישי.';
+      if (document.activeElement !== lpHeroDesc) lpHeroDesc.value = lp.heroDesc || '';
+      if (document.activeElement !== lpPhone) lpPhone.value = lp.phone || BUSINESS_PHONE;
       loginEmployeeSelect.innerHTML = sysSettings.employees.map(e=>`<option value="${escapeHtml(e)}">${escapeHtml(e)}</option>`).join('');
       employeesList.innerHTML = sysSettings.employees.map((e,i)=>`<span class="emp-chip">${escapeHtml(e)} ${sysSettings.employees.length>1?`<button data-i="${i}">×</button>`:''}</span>`).join('');
       document.querySelectorAll('#employeesList button').forEach(btn=>btn.onclick=async()=>setDoc(doc(db,'settings','general'),{...sysSettings,employees:sysSettings.employees.filter((_,idx)=>idx!==Number(btn.dataset.i))},{merge:true}));
       hoursEditor.innerHTML = dayOrder.map(k=>{ const h=sysSettings.hours[k]||{open:'08:00',close:'20:00',closed:false}; return `<div class="hours-row"><strong>${dayLabels[k]}</strong><label><input type="checkbox" class="h-closed" data-d="${k}" ${h.closed?'checked':''}/> סגור</label><input type="time" class="input h-open" data-d="${k}" value="${h.open}" ${h.closed?'disabled':''}/><input type="time" class="input h-close" data-d="${k}" value="${h.close}" ${h.closed?'disabled':''}/></div>`; }).join('');
-      setUsername.value=sysSettings.username; setPassword.value=sysSettings.password;
+      if (document.activeElement !== setUsername) setUsername.value=sysSettings.username;
+      if (document.activeElement !== setPassword) setPassword.value=sysSettings.password;
     });
 
     tplClosedToday.onclick = () => broadcastInput.value = 'היום בית המרקחת סגור. ניתן להשאיר הזמנות באפליקציה והן ייבדקו מחר.';
@@ -574,7 +576,16 @@
       renderList();
       if(!customersView.classList.contains('hidden')) renderCustomersAndCharts();
       if(!cashView.classList.contains('hidden')) renderCashClosing();
-      if(selectedOrderId){ const cur=allOrders.find(o=>o.id===selectedOrderId); if(cur){ selectedOrder=cur; populateDetail(cur); } else { selectedOrderId=null; selectedOrder=null; orderDetail.style.display='none'; emptyState.style.display='block'; } }
+      if(selectedOrderId){
+        const cur=allOrders.find(o=>o.id===selectedOrderId);
+        if(cur){
+          const prevId = selectedOrder?.id;
+          selectedOrder=cur;
+          populateDetail(cur, prevId === cur.id);
+        } else {
+          selectedOrderId=null; selectedOrder=null; orderDetail.style.display='none'; emptyState.style.display='block';
+        }
+      }
     });
 
     onSnapshot(collection(db,'users'),(snap)=>{ allUsers=snap.docs.map(d=>({id:d.id,...d.data()})); if(!customersView.classList.contains('hidden')) renderCustomersAndCharts(); });
@@ -605,7 +616,7 @@
     async function selectOrder(o) {
       if(!o) return; selectedOrderId=o.id; selectedOrder=o; rxRotation=0; rxZoom=1; renderList();
       ordersLayout.classList.add('mobile-show-detail'); emptyState.style.display='none'; orderDetail.style.display='block';
-      populateDetail(o); subscribeChat(o.id);
+      populateDetail(o, false); subscribeChat(o.id);
       if(!o.readByAdmin){ try{ await updateDoc(doc(db,'orders',o.id),{readByAdmin:true}); }catch(_){} }
     }
 
@@ -613,10 +624,12 @@
     deleteOrderBtn.onclick = async () => {
       if(!selectedOrder || role!=='manager') return;
       if(!confirm(`למחוק לצמיתות את ההזמנה ${selectedOrder.orderCode}?`)) return;
-      const msgs = await getDocs(collection(db,'orders',selectedOrder.id,'messages'));
-      await Promise.all(msgs.docs.map(m => deleteDoc(m.ref)));
-      await deleteDoc(doc(db,'orders',selectedOrder.id));
-      toastMsg('נמחק', `ההזמנה ${selectedOrder.orderCode} נמחקה`);
+      try {
+        const msgs = await getDocs(collection(db,'orders',selectedOrder.id,'messages'));
+        await Promise.all(msgs.docs.map(m => deleteDoc(m.ref)));
+        await deleteDoc(doc(db,'orders',selectedOrder.id));
+        toastMsg('נמחק', `ההזמנה ${selectedOrder.orderCode} נמחקה`);
+      } catch (err) { toastMsg('שגיאה במחיקה', err?.message || 'אין הרשאה'); }
     };
 
     copyPhoneCardBtn.onclick = () => { if(selectedOrder?.phone) navigator.clipboard?.writeText(selectedOrder.phone); toastMsg('הועתק', selectedOrder?.phone||''); };
@@ -625,16 +638,22 @@
       await updateDoc(doc(db,'orders',selectedOrder.id),{ phoneCardPaid:phonePaidCheck.checked, phoneCardPaidBy:phonePaidCheck.checked?currentEmployee:'' });
       toastMsg('עודכן', phonePaidCheck.checked ? `שולם טלפונית ע"י ${currentEmployee}` : 'הסימון הוסר');
     };
-    rotLeftBtn.onclick = () => { rxRotation -= 90; populateDetail(selectedOrder); };
-    rotRightBtn.onclick = () => { rxRotation += 90; populateDetail(selectedOrder); };
-    zoomBtn.onclick = () => { rxZoom = rxZoom === 1 ? 1.6 : 1; populateDetail(selectedOrder); };
+
+    function applyRxTransform() {
+      rxContainer.querySelectorAll('img').forEach(img => {
+        img.style.transform = `rotate(${rxRotation}deg) scale(${rxZoom})`;
+      });
+    }
+    rotLeftBtn.onclick = () => { rxRotation -= 90; applyRxTransform(); };
+    rotRightBtn.onclick = () => { rxRotation += 90; applyRxTransform(); };
+    zoomBtn.onclick = () => { rxZoom = rxZoom === 1 ? 1.6 : 1; applyRxTransform(); };
 
     function getUserFlags(o) {
       const u = allUsers.find(x => (o.userId && (x.uid===o.userId||x.id===o.userId)) || (o.phone && x.phone===o.phone));
       return u?.flags || [];
     }
 
-    function populateDetail(o) {
+    function populateDetail(o, preserveInputs = false) {
       dCode.textContent = o.orderCode; dName.textContent = o.fullName; dPhone.textContent = o.phone;
       dEmail.textContent = o.userEmail || 'אורח';
       dDeliveryType.textContent = o.deliveryType === 'delivery' ? '🛵 משלוח' : '🏪 איסוף';
@@ -646,9 +665,12 @@
       dNotes.textContent = o.notes || '-';
       dStatusBadge.textContent = statusLabels[o.status] || o.status;
       toggleReadBtn.textContent = o.readByAdmin ? 'סמן כלא נקרא' : 'סמן כנקרא';
-      updateStatusSelect.value = o.status;
-      orderPriceInput.value = o.orderPrice ?? '';
-      deliveryPriceInput.value = o.deliveryPrice ?? '';
+
+      if (!preserveInputs) {
+        updateStatusSelect.value = o.status;
+        orderPriceInput.value = o.orderPrice ?? '';
+        deliveryPriceInput.value = o.deliveryPrice ?? '';
+      }
 
       customerFlagsBar.innerHTML = getUserFlags(o).map(f => `<span class="flag-chip">⚑ ${escapeHtml(f)}</span>`).join('');
 
@@ -664,22 +686,29 @@
       orderPriceInput.disabled = locked; deliveryPriceInput.disabled = locked; sendReceiptBtn.disabled = locked;
       receiptLockedNote.classList.toggle('hidden', !locked);
 
-      const files = o.attachments?.length ? o.attachments : (o.prescription ? [o.prescription] : []);
-      if(!files.length) rxContainer.textContent = 'אין מרשם';
-      else rxContainer.innerHTML = files.map(f => f.type?.startsWith('image/')
-        ? `<img src="${f.base64}" style="max-width:100%; transform:rotate(${rxRotation}deg) scale(${rxZoom}); transition:0.2s; border-radius:8px; margin-bottom:8px;" />`
-        : `<a href="${f.base64}" download="${escapeHtml(f.name||'rx.pdf')}" class="btn btn-primary">הורד ${escapeHtml(f.name||'PDF')}</a>`
-      ).join('');
+      if (!preserveInputs) {
+        const files = o.attachments?.length ? o.attachments : (o.prescription ? [o.prescription] : []);
+        if(!files.length) rxContainer.textContent = 'אין מרשם';
+        else rxContainer.innerHTML = files.map(f => f.type?.startsWith('image/')
+          ? `<img src="${f.base64}" style="max-width:100%; transform:rotate(${rxRotation}deg) scale(${rxZoom}); transition:0.2s; border-radius:8px; margin-bottom:8px;" />`
+          : `<a href="${f.base64}" download="${escapeHtml(f.name||'rx.pdf')}" class="btn btn-primary">הורד ${escapeHtml(f.name||'PDF')}</a>`
+        ).join('');
+      }
     }
 
     function subscribeChat(orderId) {
-      if(unsubChat) unsubChat(); const seen=new Set(); let firstSnap=true;
-      unsubChat=onSnapshot(query(collection(db,'orders',orderId,'messages'),orderBy('createdAt','asc')),(snap)=>{
+      if(unsubChat){ unsubChat(); unsubChat=null; }
+      const seen=new Set(); let firstSnap=true;
+      unsubChat=onSnapshot(collection(db,'orders',orderId,'messages'), { includeMetadataChanges:true }, (snap)=>{
+        const rows = snap.docs.map(d => ({ id:d.id, ...d.data() }))
+          .sort((a,b) => (a.clientCreatedAt || a.createdAt?.toMillis?.() || 0) - (b.clientCreatedAt || b.createdAt?.toMillis?.() || 0));
         adminChatMessages.innerHTML='';
-        snap.forEach(d=>{
-          const m=d.data(); if(!firstSnap && !seen.has(d.id) && m.sender==='customer') notifyAdmin(`הודעה מ-${selectedOrder?.fullName||'לקוח'}`,m.text);
-          seen.add(d.id); const div=document.createElement('div'); div.className=`msg ${m.sender}`;
-          const tm=m.createdAt?new Date(m.createdAt.toMillis()).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}):'';
+        rows.forEach(m=>{
+          if(!firstSnap && !seen.has(m.id) && m.sender==='customer') notifyAdmin(`הודעה מ-${selectedOrder?.fullName||'לקוח'}`,m.text);
+          seen.add(m.id);
+          const div=document.createElement('div'); div.className=`msg ${m.sender}`;
+          const ms = m.createdAt?.toMillis?.() || m.clientCreatedAt || Date.now();
+          const tm = new Date(ms).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
           const receiptBtn = m.receiptHtml ? `<div style="margin-top:6px;"><button type="button" class="btn btn-outline" style="padding:4px 10px; font-size:11px;" data-r="1">פתח / הדפס קבלה</button></div>` : '';
           div.innerHTML=`${escapeHtml(m.text)}${receiptBtn}<span class="msg-meta">${escapeHtml(m.sender==='admin'?(m.senderName||'ניהול'):'לקוח')} • ${tm}</span>`;
           if(m.receiptHtml) div.querySelector('[data-r]').onclick = () => { const w=window.open('','_blank'); w.document.write(m.receiptHtml); w.document.close(); };
@@ -689,21 +718,44 @@
       });
     }
 
-    adminChatForm.onsubmit = async (e) => { e.preventDefault(); if(!adminChatInput.value.trim()||!selectedOrderId) return; await addDoc(collection(db,'orders',selectedOrderId,'messages'),{sender:'admin',senderName:`בית מרקחת מני (${currentEmployee})`,text:adminChatInput.value.trim(),createdAt:serverTimestamp()}); adminChatInput.value=''; };
-    saveStatusBtn.onclick = async () => { if(selectedOrderId) await updateDoc(doc(db,'orders',selectedOrderId),{status:updateStatusSelect.value,readByAdmin:true,updatedAt:serverTimestamp()}); };
+    adminChatForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const text = adminChatInput.value.trim();
+      if(!text||!selectedOrderId) return;
+      adminChatSendBtn.disabled = true;
+      try {
+        await addDoc(collection(db,'orders',selectedOrderId,'messages'),{ sender:'admin', senderName:`בית מרקחת מני (${currentEmployee})`, text, clientCreatedAt:Date.now(), createdAt:serverTimestamp() });
+        adminChatInput.value='';
+      } catch (err) {
+        toastMsg('שגיאה בשליחה', err?.message || 'בדוק חיבור לאינטרנט');
+      } finally {
+        adminChatSendBtn.disabled = false;
+        adminChatInput.focus();
+      }
+    };
+
+    saveStatusBtn.onclick = async () => {
+      if(!selectedOrderId) return;
+      try {
+        await updateDoc(doc(db,'orders',selectedOrderId),{status:updateStatusSelect.value,readByAdmin:true,updatedAt:serverTimestamp()});
+        toastMsg('עודכן', 'הסטטוס נשמר');
+      } catch (err) { toastMsg('שגיאה', err?.message || 'שמירה נכשלה'); }
+    };
 
     savePricingBtn.onclick = async () => {
       if(!selectedOrderId) return;
       const op = orderPriceInput.value.trim();
       const dp = selectedOrder?.deliveryType === 'delivery' ? deliveryPriceInput.value.trim() : '0';
-      await updateDoc(doc(db,'orders',selectedOrderId),{ orderPrice:op, deliveryPrice:dp, status:'waiting_price', priceApproved:false, readByAdmin:true, updatedAt:serverTimestamp() });
-      const total = (Number(op)||0) + (Number(dp)||0);
-      await addDoc(collection(db,'orders',selectedOrderId,'messages'),{
-        sender:'admin', senderName:`בית מרקחת מני (${currentEmployee})`,
-        text:`עדכון מחיר: הזמנה ${op||'0'} ₪${selectedOrder?.deliveryType==='delivery'?` | משלוח ${dp||'0'} ₪`:''} | סה"כ ${total} ₪.`,
-        createdAt:serverTimestamp()
-      });
-      toastMsg('עודכן', 'המחירים נשלחו לצ׳אט הלקוח');
+      try {
+        await updateDoc(doc(db,'orders',selectedOrderId),{ orderPrice:op, deliveryPrice:dp, status:'waiting_price', priceApproved:false, readByAdmin:true, updatedAt:serverTimestamp() });
+        const total = (Number(op)||0) + (Number(dp)||0);
+        await addDoc(collection(db,'orders',selectedOrderId,'messages'),{
+          sender:'admin', senderName:`בית מרקחת מני (${currentEmployee})`,
+          text:`עדכון מחיר: הזמנה ${op||'0'} ₪${selectedOrder?.deliveryType==='delivery'?` | משלוח ${dp||'0'} ₪`:''} | סה"כ ${total} ₪.`,
+          clientCreatedAt:Date.now(), createdAt:serverTimestamp()
+        });
+        toastMsg('עודכן', 'המחירים נשלחו לצ׳אט הלקוח');
+      } catch (err) { toastMsg('שגיאה', err?.message || 'עדכון מחירים נכשל'); }
     };
 
     sendReceiptBtn.onclick = async () => {
@@ -715,13 +767,15 @@
       const phone = sysSettings.landing?.phone || BUSINESS_PHONE;
       const storeName = sysSettings.landing?.storeName || 'בית מרקחת מני';
       const receiptHtml = `<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="UTF-8"><title>קבלה ${receiptNo}</title><style>body{font-family:'Heebo',Arial,sans-serif;padding:24px}.sheet{max-width:520px;margin:0 auto;border:1px solid #cbd5e1;padding:22px;border-radius:12px}h1,p{text-align:center}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border-bottom:1px solid #e2e8f0;padding:7px;text-align:right}</style></head><body><div class="sheet"><h1>${escapeHtml(storeName)}</h1><p>טלפון: <span dir="ltr">${escapeHtml(phone)}</span></p><p><strong>קבלה / חשבונית מס • מס' ${receiptNo}</strong></p><p>לקוח: ${escapeHtml(selectedOrder.fullName)} (${escapeHtml(selectedOrder.phone)}) | קופאי: ${escapeHtml(currentEmployee)}</p><table><tr><th>פריט</th><th>סכום</th></tr><tr><td>${escapeHtml(selectedOrder.notes||'הזמנה')}</td><td>${op.toFixed(2)} ₪</td></tr>${selectedOrder.deliveryType==='delivery'?`<tr><td>משלוח</td><td>${dp.toFixed(2)} ₪</td></tr>`:''}</table><div>סה"כ לפני מע"מ: ${beforeVat.toFixed(2)} ₪</div><div>מע"מ: ${vat.toFixed(2)} ₪</div><div><strong>סה"כ לתשלום: ${total.toFixed(2)} ₪</strong></div><div>אמצעי תשלום: <strong>${escapeHtml(paymentLabels[selectedOrder.paymentMethod]||'-')}</strong></div></div></body></html>`;
-      await updateDoc(doc(db,'orders',selectedOrder.id),{ orderPrice:String(op), deliveryPrice:String(dp), receiptHtml, receiptLocked:true, receiptNumber:receiptNo, updatedAt:serverTimestamp() });
-      await addDoc(collection(db,'orders',selectedOrder.id,'messages'),{
-        sender:'admin', senderName:`בית מרקחת מני (${currentEmployee})`,
-        text:`🧾 קבלה מס' ${receiptNo} הופקה וננעלה (סה"כ ${total.toFixed(2)} ₪).`,
-        receiptHtml, createdAt:serverTimestamp()
-      });
-      toastMsg('קבלה נשלחה', `קבלה מס' ${receiptNo} הופקה וננעלה`);
+      try {
+        await updateDoc(doc(db,'orders',selectedOrder.id),{ orderPrice:String(op), deliveryPrice:String(dp), receiptHtml, receiptLocked:true, receiptNumber:receiptNo, updatedAt:serverTimestamp() });
+        await addDoc(collection(db,'orders',selectedOrder.id,'messages'),{
+          sender:'admin', senderName:`בית מרקחת מני (${currentEmployee})`,
+          text:`🧾 קבלה מס' ${receiptNo} הופקה וננעלה (סה"כ ${total.toFixed(2)} ₪).`,
+          receiptHtml, clientCreatedAt:Date.now(), createdAt:serverTimestamp()
+        });
+        toastMsg('קבלה נשלחה', `קבלה מס' ${receiptNo} הופקה וננעלה`);
+      } catch (err) { toastMsg('שגיאה', err?.message || 'הפקת קבלה נכשלה'); }
     };
 
     openWaBtn.onclick = () => {
