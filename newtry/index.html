@@ -59,6 +59,7 @@
     .hero-title { font-size: clamp(36px, 5.8vw, 62px); font-weight:900; line-height:1.04; letter-spacing:-1.2px; color:var(--ink); margin-bottom:16px; }
     .hero-sub { font-size:16px; color:var(--muted); line-height:1.72; max-width:480px; margin-bottom:26px; }
     .btn-order-now { background:linear-gradient(135deg, #14b8a6, #0d9488); color:#fff; border:none; padding:14px 32px; border-radius:999px; font-size:15px; font-weight:800; cursor:pointer; box-shadow:0 14px 28px -10px rgba(13,148,136,0.65); }
+    .btn-order-now:disabled { opacity:0.6; cursor:not-allowed; }
 
     .visual-stage { position:relative; min-height:350px; display:flex; align-items:center; justify-content:center; }
     .bottle-main { width:170px; border-radius:36px; background:linear-gradient(160deg,#ccfbf1 0%,#5eead4 55%,#14b8a6 100%); padding:18px 14px 26px; box-shadow:0 28px 50px -18px rgba(15,118,110,0.45); transform:rotate(-24deg); position:relative; z-index:2; border:2px solid rgba(255,255,255,0.7); }
@@ -125,6 +126,7 @@
     .req { color:var(--danger); }
     .input, .select-input, .textarea { width:100%; padding:12px 14px; border:1.5px solid var(--border); border-radius:12px; font-size:15px; outline:none; background:#f8fafc; }
     .btn-primary { width:100%; padding:14px; border:none; border-radius:12px; background:linear-gradient(135deg,#14b8a6,#0d9488); color:#fff; font-size:16px; font-weight:800; cursor:pointer; }
+    .btn-primary:disabled { opacity:0.6; cursor:not-allowed; }
     .btn-google { width:100%; padding:12px; border-radius:12px; background:#fff; color:#0f172a; border:1.5px solid #cbd5e1; font-size:14px; font-weight:800; cursor:pointer; margin-top:10px; }
     .btn-danger-outline { background:#fff; color:var(--danger); border:1.5px solid #fecaca; padding:9px 14px; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer; }
     .btn-outline { background:#fff; color:var(--ink); border:1.5px solid #cbd5e1; padding:8px 14px; border-radius:11px; font-size:13px; font-weight:800; cursor:pointer; }
@@ -280,7 +282,6 @@
       </div>
     </header>
 
-    <!-- AUTH VIEW -->
     <div class="card hidden" id="authSection">
       <h2 style="font-size:20px; font-weight:800; margin-bottom:6px;" data-i18n="loginTitle">התחברות / יצירת חשבון</h2>
       <p style="font-size:13px; color:var(--muted); margin-bottom:14px;" data-i18n="loginSub">התחבר כדי לשמור פרטים, כתובת ברירת מחדל והיסטוריית הזמנות.</p>
@@ -298,7 +299,6 @@
       <button type="button" class="btn-google" id="googleSignInBtn">G <span data-i18n="googleSignIn">התחברות עם Google</span></button>
     </div>
 
-    <!-- PROFILE VIEW -->
     <div class="card hidden" id="profileSection">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
         <h2 style="font-size:20px; font-weight:800;" data-i18n="profileTab">החשבון שלי</h2>
@@ -330,7 +330,6 @@
       </div>
     </div>
 
-    <!-- FAMILY VIEW -->
     <div class="card hidden" id="familySection">
       <h2 style="font-size:20px; font-weight:800; margin-bottom:6px;">כרטיס משפחה / מטופלים</h2>
       <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">שמור בני משפחה או מטופלים להזמנה מהירה.</p>
@@ -342,14 +341,12 @@
       <div id="familyList"></div>
     </div>
 
-    <!-- HISTORY VIEW -->
     <div class="card hidden" id="historySection">
       <h2 style="font-size:20px; font-weight:800; margin-bottom:12px;" data-i18n="myOrders">ההזמנות שלי</h2>
       <div id="remindersBox"></div>
       <div id="historyList"></div>
     </div>
 
-    <!-- ORDER FORM VIEW -->
     <div class="card hidden" id="orderFormSection">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
         <h2 style="font-size:20px; font-weight:800;" data-i18n="newOrderTab">הזמנה חדשה</h2>
@@ -414,11 +411,10 @@
           <div class="files-list" id="filesList"></div>
         </div>
         <div class="field"><label data-i18n="notesLabel">פירוט תרופות / הערות</label><textarea id="notes" class="textarea"></textarea></div>
-        <button type="submit" class="btn-primary" data-i18n="submitOrder">שלח הזמנה</button>
+        <button type="submit" class="btn-primary" id="submitOrderBtn" data-i18n="submitOrder">שלח הזמנה</button>
       </form>
     </div>
 
-    <!-- STATUS & CHAT VIEW -->
     <div class="card hidden" id="orderStatusSection">
       <div class="order-banner">
         <div><div style="font-size:12px; opacity:0.85;" data-i18n="orderNum">מספר הזמנה</div><div style="font-size:20px; font-weight:800;" id="displayOrderCode">MN-0000</div></div>
@@ -448,7 +444,7 @@
         <div class="chat-messages" id="chatMessages"></div>
         <form class="chat-input-area" id="chatForm">
           <input type="text" id="chatInput" data-i18n-placeholder="chatPlaceholder" placeholder="כתוב הודעה..." autocomplete="off" />
-          <button type="submit" class="btn-send" data-i18n="send">שלח</button>
+          <button type="submit" class="btn-send" id="chatSendBtn" data-i18n="send">שלח</button>
         </form>
       </div>
     </div>
@@ -568,6 +564,12 @@
 
     function t(k) { return i18n[currentLang]?.[k] ?? i18n.he[k] ?? k; }
     function escapeHtml(s) { return (s||'').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+    function toastMsg(title, body) {
+      const div = document.createElement('div'); div.className = 'toast';
+      div.innerHTML = `<div><strong>${escapeHtml(title)}</strong><span>${escapeHtml(body)}</span></div><button>&times;</button>`;
+      div.querySelector('button').onclick = () => div.remove();
+      toastStack.appendChild(div); setTimeout(() => div.remove(), 5000);
+    }
 
     function applyLanguage(lang) {
       currentLang = i18n[lang] ? lang : 'he';
@@ -606,13 +608,15 @@
       profileEmailLabel.textContent = account?.email || '';
     }
 
-    function saveAccount(acc) {
+    function saveAccount(acc, syncForms = true) {
       account = acc;
       localStorage.setItem(SESSION_KEY, JSON.stringify(acc));
       renderAvatarUI();
-      fillOrderFromAccount();
-      fillProfileFromAccount();
-      renderFamilyUI();
+      if (syncForms) {
+        fillOrderFromAccount();
+        fillProfileFromAccount();
+        renderFamilyUI();
+      }
     }
 
     function fillProfileFromAccount() {
@@ -838,7 +842,7 @@
       if (isClosed) closedStrip.textContent = t('closedHours').replace('{o}',conf.open).replace('{c}',conf.close);
     }
     onSnapshot(doc(db,'settings','general'),(snap)=>{ if(snap.exists()){ latestSettingsDoc=snap.data(); renderSettingsUI(latestSettingsDoc); } });
-    copyAddressBtn.onclick = async () => { try { await navigator.clipboard.writeText(lpAddressText.textContent.trim()); } catch (_) {} };
+    copyAddressBtn.onclick = async () => { try { await navigator.clipboard.writeText(lpAddressText.textContent.trim()); toastMsg('הועתק', 'הכתובת הועתקה'); } catch (_) {} };
 
     function syncPaymentOptions() {
       const isDel = document.querySelector('input[name="deliveryType"]:checked').value === 'delivery';
@@ -862,11 +866,47 @@
     document.querySelectorAll('input[name="deliveryType"]').forEach(r => r.addEventListener('change', syncPaymentOptions));
     syncPaymentOptions();
 
+    async function fileToCompressedBase64(file, maxSide = 1280, quality = 0.72) {
+      if (file.type === 'application/pdf') {
+        return await new Promise((res, rej) => {
+          const r = new FileReader();
+          r.onload = () => res(r.result);
+          r.onerror = rej;
+          r.readAsDataURL(file);
+        });
+      }
+      const imgUrl = URL.createObjectURL(file);
+      try {
+        const img = await new Promise((res, rej) => {
+          const el = new Image();
+          el.onload = () => res(el);
+          el.onerror = rej;
+          el.src = imgUrl;
+        });
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        return canvas.toDataURL('image/jpeg', quality);
+      } finally {
+        URL.revokeObjectURL(imgUrl);
+      }
+    }
+
     let attachments = [];
     async function handleFilesInput(files) {
       for (const f of Array.from(files || [])) {
-        const base64 = await new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(f); });
-        attachments.push({ name:f.name, type:f.type, base64 });
+        try {
+          const base64 = await fileToCompressedBase64(f);
+          if (base64.length > 980_000) {
+            toastMsg('קובץ גדול מדי', `הקובץ ${f.name} חורג ממגבלת השליחה הישירה.`);
+            continue;
+          }
+          attachments.push({ name:f.name, type:f.type === 'application/pdf' ? f.type : 'image/jpeg', base64 });
+        } catch (err) {
+          toastMsg('שגיאת קובץ', `לא ניתן לקרוא את ${f.name}`);
+        }
       }
       renderAttachments();
     }
@@ -882,40 +922,59 @@
       `).join('');
       filesList.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { attachments.splice(Number(b.dataset.i), 1); renderAttachments(); });
     }
-    prescriptionFiles.onchange = (e) => handleFilesInput(e.target.files);
-    cameraFiles.onchange = (e) => handleFilesInput(e.target.files);
+    prescriptionFiles.onchange = async (e) => { await handleFilesInput(e.target.files); e.target.value = ''; };
+    cameraFiles.onchange = async (e) => { await handleFilesInput(e.target.files); e.target.value = ''; };
 
     orderForm.onsubmit = async (e) => {
-      e.preventDefault(); if(!account){ pendingAfterAuth='order'; openApp('auth'); return; }
+      e.preventDefault();
+      if(!account){ pendingAfterAuth='order'; openApp('auth'); return; }
       const fn=firstName.value.trim(), ln=lastName.value.trim(), ph=phone.value.trim();
       const delType=document.querySelector('input[name="deliveryType"]:checked').value;
       const addr=delType==='delivery'?address.value.trim():'';
       const pm=delType==='pickup'?'pickup_store':paymentMethod.value;
       const orderCode='MN-'+Math.floor(1000+Math.random()*9000);
-      const updatedAcc={...account,firstName:fn,lastName:ln,phone:ph,defaultAddress:(delType==='delivery'&&addr&&saveAddrToProfile.checked)?addr:account.defaultAddress};
-      saveAccount(updatedAcc);
-      try{ await setDoc(doc(db,'users',updatedAcc.uid),{...updatedAcc,updatedAt:serverTimestamp()},{merge:true}); }catch(_){}
-      const ref=await addDoc(collection(db,'orders'),{
-        userId:updatedAcc.uid, userEmail:(updatedAcc.email||'').toLowerCase(), orderCode,
-        firstName:fn, lastName:ln, fullName:`${fn} ${ln}`, phone:ph,
-        deliveryType:delType, address:addr, paymentMethod:pm,
-        urgentConsult:urgentConsultCheck.checked,
-        refillReminderDays:Number(refillReminderDays.value||0),
-        notes:notes.value.trim(), prescription:attachments[0]||null, attachments,
-        status:'new', readByAdmin:false, orderPrice:'', deliveryPrice:'',
-        createdAt:serverTimestamp(), updatedAt:serverTimestamp()
-      });
-      attachments = []; renderAttachments();
-      await addDoc(collection(db,'orders',ref.id,'messages'),{sender:'admin',senderName:t('pharmacy'),text:orderCode,createdAt:serverTimestamp()});
-      openOrderView(ref.id);
+
+      submitOrderBtn.disabled = true;
+      const prevBtnText = submitOrderBtn.textContent;
+      submitOrderBtn.textContent = 'שולח הזמנה...';
+      try {
+        const updatedAcc={...account,firstName:fn,lastName:ln,phone:ph,defaultAddress:(delType==='delivery'&&addr&&saveAddrToProfile.checked)?addr:account.defaultAddress};
+        saveAccount(updatedAcc, false);
+        try{ await setDoc(doc(db,'users',updatedAcc.uid),{...updatedAcc,updatedAt:serverTimestamp()},{merge:true}); }catch(_){}
+
+        const ref=await addDoc(collection(db,'orders'),{
+          userId:updatedAcc.uid, userEmail:(updatedAcc.email||'').toLowerCase(), orderCode,
+          firstName:fn, lastName:ln, fullName:`${fn} ${ln}`, phone:ph,
+          deliveryType:delType, address:addr, paymentMethod:pm,
+          urgentConsult:urgentConsultCheck.checked,
+          refillReminderDays:Number(refillReminderDays.value||0),
+          notes:notes.value.trim(), prescription:attachments[0]||null, attachments,
+          status:'new', readByAdmin:false, orderPrice:'', deliveryPrice:'',
+          createdAt:serverTimestamp(), updatedAt:serverTimestamp()
+        });
+        attachments = []; renderAttachments(); notes.value = '';
+        await addDoc(collection(db,'orders',ref.id,'messages'),{
+          sender:'admin', senderName:t('pharmacy'), text:`הזמנה ${orderCode} התקבלה. נשמח לעזור כאן בצ'אט.`,
+          clientCreatedAt:Date.now(), createdAt:serverTimestamp()
+        });
+        openOrderView(ref.id);
+        toastMsg('ההזמנה נשלחה', `מספר הזמנה: ${orderCode}`);
+      } catch (err) {
+        console.error(err);
+        toastMsg('שגיאה בשליחה', err?.message || 'בדוק חיבור או גודל קבצים');
+      } finally {
+        submitOrderBtn.disabled = false;
+        submitOrderBtn.textContent = prevBtnText;
+      }
     };
 
     let activeOrderId = null, unsubOrder = null, unsubMessages = null, latestReceiptHtml = '';
 
     function openOrderView(orderId) {
       activeOrderId=orderId; openApp('chat');
-      if(unsubOrder) unsubOrder(); if(unsubMessages) unsubMessages();
-      unsubOrder=onSnapshot(doc(db,'orders',orderId), async (snap)=>{
+      if(unsubOrder){ unsubOrder(); unsubOrder=null; }
+      if(unsubMessages){ unsubMessages(); unsubMessages=null; }
+      unsubOrder=onSnapshot(doc(db,'orders',orderId), { includeMetadataChanges:true }, async (snap)=>{
         if(!snap.exists()) return; const d=snap.data();
         displayOrderCode.textContent=d.orderCode; displayStatus.textContent=t('statuses')[d.status]||d.status;
         displayUrgentBadge.classList.toggle('hidden', !d.urgentConsult);
@@ -932,13 +991,18 @@
         if(d.receiptHtml){ receiptDownloadBar.classList.remove('hidden'); latestReceiptHtml = d.receiptHtml; }
         else receiptDownloadBar.classList.add('hidden');
         orderSummaryText.textContent=`${d.fullName} | ${d.phone} | ${d.deliveryType==='delivery'?t('delivery')+': '+d.address:t('pickup')} | ${paymentLabels[d.paymentMethod]||''}`;
-        try{ await updateDoc(doc(db,'orders',orderId),{ lastCustomerSeenAt:serverTimestamp() }); }catch(_){}
+        if (!snap.metadata.hasPendingWrites) {
+          try{ await updateDoc(doc(db,'orders',orderId),{ lastCustomerSeenAt:serverTimestamp() }); }catch(_){}
+        }
       });
-      unsubMessages=onSnapshot(query(collection(db,'orders',orderId,'messages'),orderBy('createdAt','asc')),(snap)=>{
+      unsubMessages=onSnapshot(collection(db,'orders',orderId,'messages'), { includeMetadataChanges:true }, (snap)=>{
+        const rows = snap.docs.map(d => ({ id:d.id, ...d.data() }))
+          .sort((a,b) => (a.clientCreatedAt || a.createdAt?.toMillis?.() || 0) - (b.clientCreatedAt || b.createdAt?.toMillis?.() || 0));
         chatMessages.innerHTML='';
-        snap.forEach(d=>{
-          const m=d.data(), div=document.createElement('div'); div.className=`msg ${m.sender}`;
-          const tm=m.createdAt?new Date(m.createdAt.toMillis()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'';
+        rows.forEach(m=>{
+          const div=document.createElement('div'); div.className=`msg ${m.sender}`;
+          const ms = m.createdAt?.toMillis?.() || m.clientCreatedAt || Date.now();
+          const tm = new Date(ms).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
           div.innerHTML=`${escapeHtml(m.text)}<span class="msg-meta">${escapeHtml(m.sender==='admin'?(m.senderName||t('pharmacy')):t('you'))} • ${tm}</span>`;
           chatMessages.appendChild(div);
         });
@@ -948,15 +1012,34 @@
 
     approvePriceBtn.onclick = async () => {
       if(!activeOrderId) return;
-      await updateDoc(doc(db,'orders',activeOrderId),{ priceApproved:true, status:'preparing', updatedAt:serverTimestamp() });
-      await addDoc(collection(db,'orders',activeOrderId,'messages'),{ sender:'customer', text:'✓ אישרתי את הצעת המחיר, אפשר להמשיך להכנה.', createdAt:serverTimestamp() });
+      try {
+        await updateDoc(doc(db,'orders',activeOrderId),{ priceApproved:true, status:'preparing', updatedAt:serverTimestamp() });
+        await addDoc(collection(db,'orders',activeOrderId,'messages'),{ sender:'customer', text:'✓ אישרתי את הצעת המחיר, אפשר להמשיך להכנה.', clientCreatedAt:Date.now(), createdAt:serverTimestamp() });
+        toastMsg('אושר', 'הצעת המחיר אושרה והועברה להכנה');
+      } catch (err) { toastMsg('שגיאה', err?.message || 'לא ניתן לאשר כעת'); }
     };
     askPriceQuestionBtn.onclick = async () => {
       if(!activeOrderId) return;
-      await addDoc(collection(db,'orders',activeOrderId,'messages'),{ sender:'customer', text:'❓ יש לי שאלה לגבי הצעת המחיר.', createdAt:serverTimestamp() });
+      try {
+        await addDoc(collection(db,'orders',activeOrderId,'messages'),{ sender:'customer', text:'❓ יש לי שאלה לגבי הצעת המחיר.', clientCreatedAt:Date.now(), createdAt:serverTimestamp() });
+      } catch (err) { toastMsg('שגיאה', err?.message || 'שליחה נכשלה'); }
     };
     openReceiptBtn.onclick = () => { if(!latestReceiptHtml) return; const w=window.open('','_blank'); w.document.write(latestReceiptHtml); w.document.close(); w.print(); };
-    chatForm.onsubmit = async (e) => { e.preventDefault(); if(!chatInput.value.trim()||!activeOrderId) return; await addDoc(collection(db,'orders',activeOrderId,'messages'),{sender:'customer',text:chatInput.value.trim(),createdAt:serverTimestamp()}); chatInput.value=''; };
+    chatForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if(!text || !activeOrderId) return;
+      chatSendBtn.disabled = true;
+      try {
+        await addDoc(collection(db,'orders',activeOrderId,'messages'),{ sender:'customer', text, clientCreatedAt:Date.now(), createdAt:serverTimestamp() });
+        chatInput.value='';
+      } catch (err) {
+        toastMsg('שגיאה בשליחת הודעה', err?.message || 'בדוק חיבור לאינטרנט');
+      } finally {
+        chatSendBtn.disabled = false;
+        chatInput.focus();
+      }
+    };
 
     renderAvatarUI();
     applyLanguage(currentLang);
